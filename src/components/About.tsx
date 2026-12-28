@@ -229,12 +229,12 @@ const About = () => {
                                     <div className="font-bold text-xs md:text-sm mb-1" style={{ color: 'var(--text-main)' }}>
                                         {edu.degree}
                                     </div>
-                                    <div className="flex justify-between items-end gap-2">
+                                    <div className="flex flex-wrap justify-between items-center gap-2">
                                         <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                                             {edu.institution}
                                         </div>
-                                        <div className="text-[10px] bg-primary-500/10 text-primary-500 px-2 py-0.5 rounded-md font-bold shrink-0">
-                                            {edu.period.split(' ')[0]}
+                                        <div className="text-[10px] bg-primary-500/10 text-primary-500 px-2 py-0.5 rounded-md font-bold shrink-0 whitespace-nowrap">
+                                            {edu.period}
                                         </div>
                                     </div>
                                 </div>
@@ -401,7 +401,25 @@ const About = () => {
                                 </section>
 
                                 <section>
-                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-3">Experience</h3>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Core Skills</h3>
+                                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                                        {profile.coreSkills.join(' • ')}
+                                    </p>
+                                </section>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Hard Skills</h3>
+                                    <div className="space-y-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+                                        {profile.hardSkills.map((group) => (
+                                            <div key={group.label}>
+                                                <strong style={{ color: 'var(--text-main)' }}>{group.label}:</strong> {group.value}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-3">Work Experience</h3>
                                     <div className="space-y-3">
                                         {profile.experience.map((job) => (
                                             <div key={`${job.title}-${job.company}`}>
@@ -416,7 +434,7 @@ const About = () => {
                                 </section>
 
                                 <section>
-                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Technical Skills</h3>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Technical Skills Summary</h3>
                                     <div className="grid sm:grid-cols-2 gap-3 text-xs">
                                         {skills.map((group) => (
                                             <div key={group.category}>
@@ -428,12 +446,12 @@ const About = () => {
                                 </section>
 
                                 <section>
-                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Education & Training</h3>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Education & Certifications</h3>
                                     <div className="space-y-1.5 text-xs">
                                         {profile.education.map((edu) => (
                                             <div key={edu.degree} className="flex justify-between gap-2">
                                                 <span><strong>{edu.degree}</strong> — {edu.institution}</span>
-                                                <span style={{ color: 'var(--text-muted)' }}>{edu.period}</span>
+                                                <span className="shrink-0" style={{ color: 'var(--text-muted)' }}>{edu.period}</span>
                                             </div>
                                         ))}
                                     </div>
@@ -448,6 +466,30 @@ const About = () => {
                                             </li>
                                         ))}
                                     </ul>
+                                </section>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Languages & Interests</h3>
+                                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                                        <strong style={{ color: 'var(--text-main)' }}>Languages:</strong> {profile.languages.join(', ')}
+                                        {' · '}
+                                        <strong style={{ color: 'var(--text-main)' }}>Interests:</strong> {profile.interests.join(', ')}
+                                    </p>
+                                </section>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-3">References</h3>
+                                    <div className="grid sm:grid-cols-3 gap-4 text-xs">
+                                        {profile.references.map((ref) => (
+                                            <div key={ref.email} className="space-y-0.5">
+                                                <div className="font-bold" style={{ color: 'var(--text-main)' }}>{ref.name}</div>
+                                                <div style={{ color: 'var(--text-muted)' }}>{ref.title}</div>
+                                                <div style={{ color: 'var(--text-muted)' }}>{ref.organization}</div>
+                                                <div className="text-primary-500 break-all">{ref.email}</div>
+                                                <div style={{ color: 'var(--text-muted)' }}>{ref.phone}</div>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </section>
                             </div>
                         </motion.div>

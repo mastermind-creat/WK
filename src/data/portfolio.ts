@@ -34,6 +34,19 @@ export interface TestimonialItem {
     image: string;
 }
 
+export interface ReferenceItem {
+    name: string;
+    title: string;
+    organization: string;
+    email: string;
+    phone: string;
+}
+
+export interface HardSkillGroup {
+    label: string;
+    value: string;
+}
+
 export interface ServiceDetailFeature {
     name: string;
     price: string;
@@ -96,9 +109,9 @@ export interface BlogPost {
 
 export const profile = {
     name: "Wambia Kennedy",
-    role: "Full-Stack Developer | Graphic Designer | ICT Trainer",
-    summary: "I build fast, dependable web applications, software systems, and brand identities that help businesses and institutions grow online.",
-    about: "I'm a full-stack web developer and graphic designer based in Kisumu, Kenya with over 5 years of combined experience in visual design and software engineering. I focus on turning practical business and institutional problems into responsive, maintainable products — from neighborhood marketplaces with M-Pesa payments to learning management systems.",
+    role: "Software Developer & Freelancer | Laravel, React, Android, AI | Graphic Designer | ICT Trainer",
+    summary: "Full-stack and mobile developer building fast web apps, Android/Progressive Web Apps, AI-powered solutions, and brand identities for businesses, NGOs, colleges, and startups.",
+    about: "I'm a Full-Stack and Mobile Developer and Graphic Designer based in Kisumu, Kenya with 4+ years of software engineering experience and 5+ years in visual design. My primary backend stack is PHP/Laravel, alongside Node.js (Express), Python (FastAPI), and Go, paired with React, Next.js, and Tailwind CSS on the frontend. I build Android apps and Progressive Web Apps (including ChezaDM), AI-powered features (conversational assistants, semantic search, and workflow automation), M-Pesa Daraja integrations, AutoCAD designs, data analysis, and 2D/3D data annotation. Currently an ICT Trainer and Departmental Attachment Contact Person (DACP) at Seme Technical and Vocational College, I bring clear communication, mentorship, and teamwork to every project.",
     funFact: "I once redesigned my own portfolio so carefully that I almost forgot to push the client project sitting next to it.",
     email: "kennyleyy0@gmail.com",
     phone: "+254 743 394 373",
@@ -106,8 +119,57 @@ export const profile = {
     githubUsername: "mastermind-creat",
     avatar: "/images/profile.webp",
     resumeUrl: "/resume.pdf",
-    skills: ["PHP/Laravel", "React/Next.js", "MySQL/PostgreSQL", "Node.js", "UI/UX Design"],
-    languages: ["English", "Swahili"],
+    skills: ["PHP/Laravel", "React/Next.js", "Android / PWA", "AI & Automation", "FastAPI / Go", "PostgreSQL / MySQL", "M-Pesa Daraja API", "UI/UX Design"],
+    languages: ["English", "Kiswahili"],
+    interests: ["AI and automation", "Web and mobile development", "UI/UX", "Digital creativity", "Travel"],
+    coreSkills: [
+        "Full-stack web development",
+        "Mobile and Progressive Web Apps",
+        "Responsive UI/UX",
+        "Graphic design",
+        "Database design and management",
+        "Computer-aided design (CAD)",
+        "Data analysis",
+        "2D and 3D data annotation (LiDARLite)",
+        "REST API design and integration",
+        "Authentication and role management",
+        "AI-powered features",
+        "Computer network setup"
+    ],
+    hardSkills: [
+        { label: "Frontend", value: "HTML5, CSS3, JavaScript (ES6+), React, Next.js, Tailwind, Bootstrap, Figma" },
+        { label: "Backend", value: "PHP/Laravel (primary), Node.js/Express, Python/FastAPI, Go" },
+        { label: "AI", value: "Conversational AI and NLP, semantic search, AI image generation, workflow automation" },
+        { label: "Databases", value: "MySQL, PostgreSQL, SQLite, Supabase" },
+        { label: "Mobile", value: "Android development, Trusted Web Activity (Bubblewrap), PWAs, GitHub Actions builds" },
+        { label: "Tools & Deployment", value: "Git, GitHub, Linux, Vite, Vercel, Render, Docker" },
+        { label: "Integrations", value: "M-Pesa Daraja API, WebSockets, LiveKit, REST APIs" },
+        { label: "Design & CAD", value: "AutoCAD, Adobe Photoshop, Canva, Figma" },
+        { label: "Data", value: "Data analysis, Microsoft Excel, 2D and 3D data annotation (LiDARLite)" }
+    ] as HardSkillGroup[],
+    references: [
+        {
+            name: "Gideon O. Ayieko",
+            title: "Head of Department",
+            organization: "Seme TVC",
+            email: "gaonduru@gmail.com",
+            phone: "+254 708 060810"
+        },
+        {
+            name: "Kevin Kinyanjui",
+            title: "CEO & Supervisor",
+            organization: "Elimutech.com",
+            email: "elimutech1@gmail.com",
+            phone: "+254 758 258170"
+        },
+        {
+            name: "Samuel Onyach",
+            title: "Trainer",
+            organization: "Google",
+            email: "franonya@gmail.com",
+            phone: "+254 725 700160"
+        }
+    ] as ReferenceItem[],
     socials: {
         github: "https://github.com/mastermind-creat",
         linkedin: "https://www.linkedin.com/in/mastermind-5799bb398",
@@ -137,45 +199,70 @@ export const profile = {
             icon: "laptop-code"
         },
         {
+            degree: "Android Development Certification",
+            institution: "Programming Hub",
+            period: "Certification",
+            icon: "certificate"
+        },
+        {
+            degree: "Web Development (Frontend) Certification",
+            institution: "Programming Hub",
+            period: "Certification",
+            icon: "certificate"
+        },
+        {
             degree: "Advanced HTML Certification",
             institution: "Programming Hub",
             period: "2022",
             icon: "certificate"
         },
         {
-            degree: "Kenya Certificate of Secondary Education (KCSE)",
+            degree: "Kenya Certificate of Secondary Education (KCSE, C+)",
             institution: "Friends School Mbale",
             period: "2017 – 2020",
+            icon: "school"
+        },
+        {
+            degree: "Kenya Certificate of Primary Education (KCPE, 362 marks)",
+            institution: "Our Lady of Grace",
+            period: "2009 – 2016",
             icon: "school"
         }
     ] as EducationItem[],
     experience: [
         {
-            title: "Trainer of Trainees (ToT)",
-            company: "Seme TVC",
-            period: "Jan 2026 – Present",
-            description: "Delivering hands-on technical instruction and practical mentorship in ICT, web development, and digital skills at Seme Technical and Vocational College.",
+            title: "Trainer, ICT (ToT) & Departmental Attachment Contact Person (DACP)",
+            company: "Seme Technical and Vocational College",
+            period: "January 2026 – Present",
+            description: "Teach Computer Programming, Software Development, Database Development & Management, and Computer Network Setup. Serve as Departmental Attachment Contact Person (DACP). Built an e-portfolio of evidence system for the Computing and Informatics Department to fit CDACC requirements (Laravel, React, MySQL).",
             icon: "chalkboard-teacher"
         },
         {
-            title: "Intern Frontend Developer",
-            company: "Elimu Tech",
-            period: "Dec 2025 – Feb 2026",
-            description: "Built frontend interfaces for a Learning Management System (LMS) startup using React and modern UI/UX principles to improve course delivery.",
+            title: "Software Developer (LMS)",
+            company: "ElimuTech",
+            period: "December 2025 – Present",
+            description: "Update and maintain the ElimuTech Learning Management System. Led React frontend work converting Laravel Blade views into React components, integrated APIs with backend developers, and managed version control and deployments with Git and GitHub.",
             icon: "laptop-code"
         },
         {
-            title: "Freelance Web & Software Developer",
+            title: "Freelance Web Developer & Systems Designer",
             company: "Self-employed",
-            period: "2023 – Present",
-            description: "Designing and building custom websites, web portals, and database-backed software solutions for businesses, organizations, and entrepreneurs.",
+            period: "2022 – Present",
+            description: "Build web and mobile systems for NGOs, colleges, businesses, and startups using React, Tailwind, PHP, Laravel, and MySQL. Provide UI/UX design, branding, SEO, and automation tools; mentor students in full-stack development; handle data annotation, AI training, posters, logos, and graphics.",
             icon: "briefcase"
         },
         {
+            title: "Web Development Trainer",
+            company: "Ajira Digital Club / Full Stack Foundry",
+            period: "2025",
+            description: "Taught HTML, CSS, JavaScript, PHP, Git, and GitHub through practical sessions building a full-stack system from scratch. Tracked student progress and certification eligibility using online tools.",
+            icon: "chalkboard-teacher"
+        },
+        {
             title: "ICT Attachment",
-            company: "Mariakani Sub County Hospital",
-            period: "Jan – Apr 2024",
-            description: "Handled technical support, computer maintenance, OS deployment, and LAN networking tasks including cabling, configuration, and troubleshooting.",
+            company: "Mariakani Sub-County Hospital",
+            period: "September – December 2024",
+            description: "Managed digital patient documentation and provided on-site support for hospital management software. Troubleshot network faults by crimping and replacing faulty cables, investigated server outages, restored service, handled printer repairs, OS deployment, and data entry.",
             icon: "tool"
         },
         {
@@ -262,38 +349,38 @@ export const skills = [
         items: [
             { name: "PHP & Laravel", level: 95, color: "from-purple-500 to-pink-500" },
             { name: "Node.js & Express", level: 88, color: "from-green-600 to-green-400" },
-            { name: "Python & Django", level: 82, color: "from-orange-500 to-yellow-500" },
-            { name: "RESTful APIs", level: 92, color: "from-indigo-600 to-purple-500" }
+            { name: "Python (FastAPI / Django)", level: 85, color: "from-orange-500 to-yellow-500" },
+            { name: "Go & RESTful APIs", level: 82, color: "from-indigo-600 to-purple-500" }
         ]
     },
     {
-        category: "Frontend Development",
+        category: "Frontend & Mobile",
         icon: "code",
         items: [
             { name: "React & Next.js", level: 94, color: "from-purple-500 to-blue-500" },
-            { name: "Vue.js & Nuxt", level: 85, color: "from-green-500 to-emerald-400" },
-            { name: "TypeScript", level: 86, color: "from-blue-600 to-blue-400" },
-            { name: "Tailwind CSS", level: 94, color: "from-cyan-500 to-blue-500" }
+            { name: "TypeScript & JavaScript (ES6+)", level: 88, color: "from-blue-600 to-blue-400" },
+            { name: "Tailwind CSS & Bootstrap", level: 94, color: "from-cyan-500 to-blue-500" },
+            { name: "Android (TWA / Bubblewrap) & PWAs", level: 84, color: "from-green-500 to-emerald-400" }
         ]
     },
     {
-        category: "Database & Cloud",
+        category: "Database, AI & Cloud",
         icon: "database",
         items: [
-            { name: "MySQL & PostgreSQL", level: 92, color: "from-blue-500 to-cyan-500" },
-            { name: "MongoDB", level: 84, color: "from-green-500 to-emerald-600" },
-            { name: "AWS & Vercel", level: 86, color: "from-orange-600 to-orange-400" },
-            { name: "Docker & Linux", level: 78, color: "from-blue-600 to-indigo-600" }
+            { name: "MySQL, PostgreSQL, SQLite & Supabase", level: 92, color: "from-blue-500 to-cyan-500" },
+            { name: "M-Pesa Daraja, WebSockets & LiveKit", level: 88, color: "from-green-500 to-emerald-600" },
+            { name: "Conversational AI, NLP & Automation", level: 86, color: "from-orange-600 to-orange-400" },
+            { name: "Vercel, Render, Docker & GitHub Actions", level: 84, color: "from-blue-600 to-indigo-600" }
         ]
     },
     {
-        category: "Design & Tools",
+        category: "Design, CAD & Data",
         icon: "palette",
         items: [
-            { name: "Figma & Adobe XD", level: 90, color: "from-purple-500 to-pink-500" },
-            { name: "Photoshop & Illustrator", level: 88, color: "from-blue-500 to-rose-500" },
-            { name: "Git & GitHub", level: 92, color: "from-gray-600 to-gray-400" },
-            { name: "VS Code & Terminal", level: 95, color: "from-blue-500 to-cyan-400" }
+            { name: "Figma, Canva & UI/UX", level: 90, color: "from-purple-500 to-pink-500" },
+            { name: "Photoshop & AutoCAD", level: 86, color: "from-blue-500 to-rose-500" },
+            { name: "2D/3D Annotation (LiDARLite) & Excel", level: 85, color: "from-gray-600 to-gray-400" },
+            { name: "Git, GitHub & Linux", level: 92, color: "from-blue-500 to-cyan-400" }
         ]
     }
 ];
@@ -451,9 +538,9 @@ export const projects: Project[] = [
     {
         slug: "sokomtaa",
         title: "Sokomtaa",
-        description: "A digital neighborhood marketplace connecting local traders with buyers — browse fresh produce, reserve items instantly, and pay securely via M-Pesa.",
+        description: "A digital neighborhood marketplace connecting residents with local market traders — browse fresh produce, reserve with M-Pesa, and collect at the stall using a code.",
         image: "/images/projects/sokomtaa.webp",
-        tags: ["Next.js", "Laravel", "Tailwind CSS", "M-Pesa"],
+        tags: ["Next.js", "Laravel", "FastAPI", "Go", "PostgreSQL", "M-Pesa"],
         liveUrl: "https://sokomtaa.co.ke",
         githubUrl: "https://github.com/mastermind-creat/sokomtaa",
         category: "web",
@@ -461,10 +548,10 @@ export const projects: Project[] = [
         role: "Full-Stack Developer & Product Designer",
         status: "Live",
         challenge: "Local neighborhood vendors lacked an affordable online storefront where nearby shoppers could check availability, reserve produce, and pay without friction.",
-        solution: "Built a decoupled Next.js frontend backed by a Laravel REST API, integrating M-Pesa STK Push checkout, vendor product dashboards, and mobile-first browsing.",
+        solution: "Built a decoupled Next.js frontend backed by Laravel, FastAPI, Go, and PostgreSQL with M-Pesa Daraja API checkout and stall pickup codes. Actively developing a conversational AI shopping assistant and semantic product search.",
         outcomes: [
             "Awarded 2nd Place at the 2026 TVET Fair Regionals",
-            "End-to-end M-Pesa reservation and payment workflow",
+            "End-to-end M-Pesa reservation, payment, and stall collection-code workflow",
             "Fast mobile-first interface tailored for local shoppers"
         ]
     },
@@ -697,6 +784,83 @@ export const projects: Project[] = [
         outcomes: [
             "Interactive trend charts for environmental metrics",
             "Simple data-entry interface for field logging"
+        ]
+    },
+    {
+        slug: "chezadm",
+        title: "ChezaDM Chat Platform (Web & Mobile)",
+        description: "A real-time chat platform with voice/video calls and push notifications, shipped as both a web app and an Android app via Trusted Web Activity (Bubblewrap).",
+        image: "/images/graphics/systemdev.webp",
+        tags: ["React", "Express", "WebSockets", "PostgreSQL", "Supabase", "LiveKit"],
+        liveUrl: "https://chezadm.onrender.com",
+        githubUrl: "#",
+        category: "web",
+        year: "2026",
+        role: "Full-Stack & Android Developer",
+        status: "Live",
+        challenge: "Users needed real-time messaging, calls, and instant notifications accessible smoothly across both desktop browsers and Android devices.",
+        solution: "Built with React, Express, WebSockets, PostgreSQL (Supabase), and LiveKit for real-time media, then packaged the ChezaDM Android app using Bubblewrap TWA with automated GitHub Actions builds.",
+        outcomes: [
+            "Live web deployment on Render with real-time WebSocket messaging",
+            "Automated Android app release pipeline using GitHub Actions and TWA",
+            "Integrated calls and push notifications via LiveKit"
+        ]
+    },
+    {
+        slug: "qrforge",
+        title: "QRForge QR Generator & Scanner",
+        description: "A mobile-first Progressive Web App for generating and scanning QR codes directly in the browser, built with React 19, Vite, Tailwind CSS, and jsQR.",
+        image: "/images/graphics/projecttracko.webp",
+        tags: ["React 19", "Vite", "Tailwind CSS", "jsQR", "PWA"],
+        liveUrl: "https://qrcode-seven-eta.vercel.app",
+        githubUrl: "https://github.com/mastermind-creat",
+        category: "web",
+        year: "2026",
+        role: "Frontend & PWA Developer",
+        status: "Live",
+        challenge: "Quickly creating and scanning QR codes on mobile without installing bloated ad-supported apps.",
+        solution: "Engineered a lightweight, installable Progressive Web App with instant client-side QR generation and live camera scanning via jsQR.",
+        outcomes: [
+            "Deployed live on Vercel with mobile-first PWA support",
+            "Zero-backend instant scanning and generation"
+        ]
+    },
+    {
+        slug: "electronic-poll-station",
+        title: "Electronic Poll Station & Voting System",
+        description: "An offline touchscreen voting system for academic institutions featuring real-time turnout reports and a results dashboard powered by PHP and SQLite.",
+        image: "/images/graphics/digitalskills.webp",
+        tags: ["PHP", "SQLite", "Dashboard", "Offline"],
+        liveUrl: "#",
+        githubUrl: "#",
+        category: "software",
+        year: "2025",
+        role: "Full-Stack Developer",
+        status: "Private / Academic",
+        challenge: "Conducting transparent, reliable student elections on campuses with unreliable internet access.",
+        solution: "Created a self-contained offline touchscreen polling interface using PHP and SQLite with automated turnout tracking and live results dashboards.",
+        outcomes: [
+            "Works reliably completely offline on local institutional hardware",
+            "Accurate turnout reporting and instant results tallying"
+        ]
+    },
+    {
+        slug: "ai-assistant-system",
+        title: "AI Assistant System (Ongoing)",
+        description: "An automation dashboard designed to streamline Gmail, social posting, planning, weather checks, and AI image generation from one workspace.",
+        image: "/images/graphics/new.webp",
+        tags: ["React", "Automation", "AI", "REST APIs"],
+        liveUrl: "#",
+        githubUrl: "#",
+        category: "software",
+        year: "2026",
+        role: "Full-Stack & AI Developer",
+        status: "Prototype",
+        challenge: "Managing repetitive daily communications, content planning, weather checks, and asset generation across disconnected tools.",
+        solution: "Building a unified React dashboard connected to backend APIs to automate Gmail, social media scheduling, task planning, weather lookups, and AI image generation.",
+        outcomes: [
+            "Modular React frontend connected to workflow automation APIs",
+            "Actively expanding conversational and image-generation features"
         ]
     }
 ];
