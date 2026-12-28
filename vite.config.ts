@@ -10,6 +10,7 @@ export default defineConfig({
     allowedHosts: true,
   },
   build: {
+    target: 'es2020',
     rollupOptions: {
       output: {
         manualChunks: {

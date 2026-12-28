@@ -104,7 +104,7 @@ export const profile = {
     phone: "+254 743 394 373",
     location: "Kisumu, Kenya",
     githubUsername: "mastermind-creat",
-    avatar: "/images/profile.jpg",
+    avatar: "/images/profile.webp",
     resumeUrl: "/resume.pdf",
     skills: ["PHP/Laravel", "React/Next.js", "MySQL/PostgreSQL", "Node.js", "UI/UX Design"],
     languages: ["English", "Swahili"],
@@ -250,7 +250,7 @@ export const profile = {
             name: "Joseph O. Ngode",
             role: "Welding Fabrication Engineer",
             content: "I am so grateful to Kennedy for the wonderful website he built for my business — clean work, great communication, and delivered on time.",
-            image: "/images/clients/joseph.jpg"
+            image: "/images/clients/joseph.webp"
         }
     ] as TestimonialItem[]
 };
@@ -452,7 +452,7 @@ export const projects: Project[] = [
         slug: "sokomtaa",
         title: "Sokomtaa",
         description: "A digital neighborhood marketplace connecting local traders with buyers — browse fresh produce, reserve items instantly, and pay securely via M-Pesa.",
-        image: "/images/projects/sokomtaa.png",
+        image: "/images/projects/sokomtaa.webp",
         tags: ["Next.js", "Laravel", "Tailwind CSS", "M-Pesa"],
         liveUrl: "https://sokomtaa.co.ke",
         githubUrl: "https://github.com/mastermind-creat/sokomtaa",
@@ -472,7 +472,7 @@ export const projects: Project[] = [
         slug: "masomo-bora-lms",
         title: "Masomo Bora LMS",
         description: "A modern Learning Management System designed to streamline online education with structured courses, progress tracking, and intuitive dashboards.",
-        image: "/images/projects/elimutech.png",
+        image: "/images/projects/elimutech.webp",
         tags: ["React", "Tailwind CSS", "Laravel"],
         liveUrl: "https://lms-z445.vercel.app/",
         githubUrl: "https://github.com/mastermind-creat/Lms",
@@ -492,7 +492,7 @@ export const projects: Project[] = [
         slug: "techsafi",
         title: "TechSafi",
         description: "A technology-driven platform built to showcase and manage digital services, focusing on performance, responsiveness, and crisp UI design.",
-        image: "/images/projects/techsafi.png",
+        image: "/images/projects/techsafi.webp",
         tags: ["React", "Tailwind CSS", "PHP/Laravel"],
         liveUrl: "https://tech-safi-k21q.vercel.app/",
         githubUrl: "https://github.com/mastermind-creat/tech.safi",
@@ -512,7 +512,7 @@ export const projects: Project[] = [
         slug: "launchverse",
         title: "LaunchVerse",
         description: "A startup-oriented platform supporting product launches and digital onboarding workflows, built for speed and clean extensibility.",
-        image: "/images/projects/launchverse.png",
+        image: "/images/projects/launchverse.webp",
         tags: ["React", "Tailwind CSS", "PHP/Laravel"],
         liveUrl: "https://launch-verse.vercel.app/#/login",
         githubUrl: "https://github.com/mastermind-creat/LaunchVerse",
@@ -531,7 +531,7 @@ export const projects: Project[] = [
         slug: "kodiero-business-center",
         title: "Kodiero Business Center",
         description: "A corporate multi-page website built for a registered business enterprise, prioritizing clarity, speed, and mobile responsiveness.",
-        image: "/images/projects/kodiero.png",
+        image: "/images/projects/kodiero.webp",
         tags: ["React", "Tailwind CSS"],
         liveUrl: "https://kodiero-investments.vercel.app/",
         githubUrl: "https://github.com/techsafi/Kodiero_Investments",
@@ -550,7 +550,7 @@ export const projects: Project[] = [
         slug: "welding-fabrication-portal",
         title: "Welding Fabrication Portal",
         description: "A showcase and inquiry website for a welding fabrication engineer, featuring service galleries and direct consultation booking.",
-        image: "/images/projects/welding.png",
+        image: "/images/projects/welding.webp",
         tags: ["React", "Tailwind CSS", "Framer Motion"],
         liveUrl: "https://welding-flax.vercel.app/",
         githubUrl: "https://github.com/mastermind-creat/Welding",
@@ -569,7 +569,7 @@ export const projects: Project[] = [
         slug: "ajira-job-portal",
         title: "Ajira Digital Job Portal",
         description: "A digital employment and club management platform connecting specialized talent and students with opportunities across Kenya.",
-        image: "/images/projects/ajira.png",
+        image: "/images/projects/ajira.webp",
         tags: ["Next.js", "TypeScript", "PostgreSQL"],
         liveUrl: "https://seme-tvc-ajira.vercel.app/",
         githubUrl: "https://github.com/mastermind-creat/Seme_TVC_Ajira",
@@ -589,7 +589,7 @@ export const projects: Project[] = [
         slug: "e-commerce-website",
         title: "Core PHP E-Commerce Store",
         description: "A full-featured e-commerce web application built with core PHP and Tailwind CSS, covering product catalogs, carts, and order handling.",
-        image: "/images/projects/ecommerce.png",
+        image: "/images/projects/ecommerce.webp",
         tags: ["PHP", "Tailwind CSS", "MySQL"],
         liveUrl: "#",
         githubUrl: "https://github.com/mastermind-creat/E-Commerce",
@@ -608,7 +608,7 @@ export const projects: Project[] = [
         slug: "portfolio-architecture-v1",
         title: "Portfolio Architecture v1",
         description: "An earlier interactive portfolio exploring glassmorphism, scroll choreography, and responsive UI patterns.",
-        image: "/images/projects/portfolio1.png",
+        image: "/images/projects/portfolio1.webp",
         tags: ["React", "Framer Motion", "Tailwind"],
         liveUrl: "https://lates-portfolio-v1.vercel.app/portfolio.html",
         githubUrl: "https://github.com/mastermind-creat/mastermind-creat",
@@ -627,7 +627,7 @@ export const projects: Project[] = [
         slug: "industrial-sacco-system",
         title: "Industrial SACCO System",
         description: "A financial management system concept for credit cooperatives covering member accounts, transaction tracking, and dividend calculations.",
-        image: "/images/projects/sacco.png",
+        image: "/images/projects/sacco.webp",
         tags: ["Java", "Spring Boot", "MySQL"],
         liveUrl: "#",
         githubUrl: "#",
@@ -646,7 +646,7 @@ export const projects: Project[] = [
         slug: "online-library-ecosystem",
         title: "Online Library System",
         description: "A digital resource management platform for academic institutions supporting cataloging, borrowing queues, and member tracking.",
-        image: "/images/projects/online_library.png",
+        image: "/images/projects/online_library.webp",
         tags: ["Python", "Django", "PostgreSQL"],
         liveUrl: "#",
         githubUrl: "#",
@@ -665,7 +665,7 @@ export const projects: Project[] = [
         slug: "workstation-reservation",
         title: "Workstation Reservation System",
         description: "A resource allocation platform for booking shared lab workstations and managing real-time scheduling conflicts.",
-        image: "/images/projects/wrs.png",
+        image: "/images/projects/wrs.webp",
         tags: ["C#", "ASP.NET Core", "SQL Server"],
         liveUrl: "#",
         githubUrl: "#",
@@ -684,7 +684,7 @@ export const projects: Project[] = [
         slug: "springs-environmental-system",
         title: "Springs Environmental System",
         description: "A monitoring and reporting tool for tracking water quality readings and environmental conservation records.",
-        image: "/images/projects/springs.png",
+        image: "/images/projects/springs.webp",
         tags: ["Python", "Flask", "Chart.js"],
         liveUrl: "#",
         githubUrl: "#",
@@ -706,147 +706,147 @@ export const galleryItems: GalleryItem[] = [
         title: "Logo Design",
         category: "logo",
         description: "Professional logo for brand identity",
-        image: "/images/graphics/logo.png",
+        image: "/images/graphics/logo_png.webp",
         icon: "palette"
     },
     {
         title: "Branding Logo",
         category: "logo",
         description: "Alternative branding concept",
-        image: "/images/graphics/logo.jpg",
+        image: "/images/graphics/logo_jpg.webp",
         icon: "palette"
     },
     {
         title: "Fullstack Foundry",
         category: "logo",
         description: "Identity design for a tech collective",
-        image: "/images/graphics/Fullstack Foundry.png",
+        image: "/images/graphics/fullstack_foundry.webp",
         icon: "palette"
     },
     {
         title: "Birthday Card",
         category: "card",
         description: "Celebratory card for special occasions",
-        image: "/images/graphics/Birthday.jpg",
+        image: "/images/graphics/birthday.webp",
         icon: "cake"
     },
     {
         title: "Success Card",
         category: "card",
         description: "Motivational card for achievements",
-        image: "/images/graphics/success.jpg",
+        image: "/images/graphics/success.webp",
         icon: "trophy"
     },
     {
         title: "Digital Skills",
         category: "poster",
         description: "Training poster for digital skills development",
-        image: "/images/graphics/digitalskills.png",
+        image: "/images/graphics/digitalskills.webp",
         icon: "laptop-code"
     },
     {
         title: "African Cup",
         category: "poster",
         description: "Cultural cup design with African themes",
-        image: "/images/graphics/African_cup.png",
+        image: "/images/graphics/african_cup.webp",
         icon: "trophy"
     },
     {
         title: "African Heritage",
         category: "poster",
         description: "Traditional themed cultural poster",
-        image: "/images/graphics/african.png",
+        image: "/images/graphics/african.webp",
         icon: "palette"
     },
     {
         title: "Ajira Digital",
         category: "poster",
         description: "Professional poster for digital opportunities",
-        image: "/images/graphics/ajira.jpg",
+        image: "/images/graphics/ajira.webp",
         icon: "briefcase"
     },
     {
         title: "STVC Ajira",
         category: "poster",
         description: "Academic digital skills banner",
-        image: "/images/graphics/stvcAjira.jpg",
+        image: "/images/graphics/stvcajira.webp",
         icon: "briefcase"
     },
     {
         title: "Training Banner",
         category: "poster",
         description: "Professional technical training announcement",
-        image: "/images/graphics/training.png",
+        image: "/images/graphics/training.webp",
         icon: "laptop-code"
     },
     {
         title: "System Dev",
         category: "infographic",
         description: "Infrastructure development flow chart",
-        image: "/images/graphics/systemdev.png",
+        image: "/images/graphics/systemdev.webp",
         icon: "laptop-code"
     },
     {
         title: "Project Tracko",
         category: "ui",
         description: "Modern task management interface concept",
-        image: "/images/graphics/projectTracko.jpg",
+        image: "/images/graphics/projecttracko.webp",
         icon: "laptop-code"
     },
     {
         title: "Worship Event",
         category: "poster",
         description: "Spiritual and community gathering flyer",
-        image: "/images/graphics/worship.jpg",
+        image: "/images/graphics/worship.webp",
         icon: "palette"
     },
     {
         title: "Portrait Design",
         category: "art",
         description: "High-fidelity digital portrait composition",
-        image: "/images/graphics/Alicia.jpg",
+        image: "/images/graphics/alicia.webp",
         icon: "palette"
     },
     {
         title: "Modern Layout",
         category: "design",
         description: "Contemporary digital publication design",
-        image: "/images/graphics/new.png",
+        image: "/images/graphics/new.webp",
         icon: "palette"
     },
     {
         title: "Plum Branding",
         category: "logo",
         description: "Experimental fruit-themed branding",
-        image: "/images/graphics/plum.png",
+        image: "/images/graphics/plum.webp",
         icon: "palette"
     },
     {
         title: "Vector Abstract",
         category: "art",
         description: "Clean mathematical vector illustration",
-        image: "/images/graphics/graphic1.png",
+        image: "/images/graphics/graphic1.webp",
         icon: "palette"
     },
     {
         title: "Floral Art",
         category: "art",
         description: "Nature-inspired pattern design",
-        image: "/images/graphics/flower.jpg",
+        image: "/images/graphics/flower.webp",
         icon: "palette"
     },
     {
         title: "Elite Composition",
         category: "design",
         description: "Mixed media digital artwork",
-        image: "/images/graphics/Designer (1).jpeg",
+        image: "/images/graphics/designer_1.webp",
         icon: "palette"
     },
     {
         title: "Social Branding",
         category: "branding",
         description: "LinkedIn-optimized professional identity",
-        image: "/images/graphics/linkedin.png",
+        image: "/images/graphics/linkedin.webp",
         icon: "briefcase"
     }
 ];

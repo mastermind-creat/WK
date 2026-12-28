@@ -1,10 +1,10 @@
 import { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 import ScrollProgress from './components/ScrollProgress';
-import AIChatbot from './components/AIChatbot';
 import { ThemeProvider } from './context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -15,6 +15,7 @@ const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const AIChatbot = lazy(() => import('./components/AIChatbot'));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -62,7 +63,9 @@ function AppContent() {
       <Footer />
       <FloatingActions />
       <ScrollProgress />
-      <AIChatbot />
+      <Suspense fallback={null}>
+        <AIChatbot />
+      </Suspense>
       <Navbar />
       <ScrollToTop />
     </div>
@@ -72,13 +75,15 @@ function AppContent() {
 function App() {
   return (
     <ErrorBoundary>
-      <Router>
-        <ThemeProvider>
-          <CurrencyProvider>
-            <AppContent />
-          </CurrencyProvider>
-        </ThemeProvider>
-      </Router>
+      <MotionConfig reducedMotion="user">
+        <Router>
+          <ThemeProvider>
+            <CurrencyProvider>
+              <AppContent />
+            </CurrencyProvider>
+          </ThemeProvider>
+        </Router>
+      </MotionConfig>
     </ErrorBoundary>
   );
 }

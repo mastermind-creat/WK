@@ -28,7 +28,10 @@ const AIChatbot = () => {
     const [showReminder, setShowReminder] = useState(false);
     // Voice settings
     const [voiceEnabled, setVoiceEnabled] = useState(false);
-    const synth = window.speechSynthesis;
+    const synth =
+        typeof window !== 'undefined' && 'speechSynthesis' in window
+            ? window.speechSynthesis
+            : null;
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
