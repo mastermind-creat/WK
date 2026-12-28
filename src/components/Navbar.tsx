@@ -12,9 +12,6 @@ const Navbar = () => {
     const location = useLocation();
     const { currency, setCurrency } = useCurrency();
     const [activeIndex, setActiveIndex] = useState(0);
-    const [isMobile, setIsMobile] = useState(() =>
-        typeof window !== 'undefined' ? window.innerWidth < 1024 : false
-    );
 
     const navLinks = useMemo(
         () => [
@@ -31,9 +28,6 @@ const Navbar = () => {
     );
 
     useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-        window.addEventListener('resize', checkMobile);
-
         const handleScroll = () => {
             if (location.pathname === '/' || location.pathname === '') {
                 const headerOffset = 120;
@@ -74,7 +68,6 @@ const Navbar = () => {
 
         return () => {
             cancelAnimationFrame(frame);
-            window.removeEventListener('resize', checkMobile);
             window.removeEventListener('scroll', handleScroll);
         };
     }, [location, navLinks]);
@@ -90,68 +83,60 @@ const Navbar = () => {
         }
     };
 
-    const itemWidth = isMobile ? 40 : 66;
+    const ActiveIcon = navLinks[activeIndex].icon;
 
     return (
-        <nav aria-label="Main navigation" className="no-print fixed top-0 left-0 right-0 z-[100] flex justify-center pointer-events-none">
+        <nav aria-label="Main navigation" className="no-print fixed top-0 left-0 right-0 z-[100] flex justify-center md:pt-2 pointer-events-none">
             <div
-                className="relative h-[64px] lg:h-[74px] rounded-b-[2rem] lg:rounded-full shadow-2xl flex items-center justify-between px-3 lg:px-6 pointer-events-auto border-b lg:border border-white/10 backdrop-blur-3xl transition-all duration-300 overflow-visible"
+                className="relative h-[62px] sm:h-[66px] md:h-[70px] lg:h-[74px] w-full md:w-[95%] lg:w-[92%] md:max-w-[1040px] xl:max-w-[1140px] 2xl:max-w-[1240px] rounded-b-[2rem] md:rounded-full shadow-2xl flex items-center justify-between gap-2 md:gap-3 lg:gap-4 px-2 sm:px-4 md:px-5 lg:px-6 pointer-events-auto border-b md:border border-white/10 backdrop-blur-3xl transition-all duration-300 overflow-visible"
                 style={{
                     backgroundColor: 'rgba(15, 15, 15, 0.78)',
-                    width: isMobile ? '100%' : '92%',
-                    maxWidth: isMobile ? 'none' : '1040px',
                     boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.35)'
                 }}
             >
-                {/* Desktop Branding */}
-                {!isMobile && (
-                    <Link to="/" className="flex items-center gap-3 group mr-2 shrink-0" aria-label="Wambia Kennedy Home">
-                        <div className="w-10 h-10 rounded-full border-2 border-primary-600 p-0.5 overflow-hidden group-hover:scale-105 transition-transform">
-                            <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-full" />
-                        </div>
-                        <div className="hidden xl:flex flex-col">
-                            <span className="text-[11px] font-black uppercase tracking-tight leading-none text-white">Wambia</span>
-                            <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-primary-400 leading-none">Kennedy</span>
-                        </div>
-                    </Link>
-                )}
-
-                {/* Navigation Core */}
-                <div className="relative flex flex-1 justify-center h-full">
-                    <div className="absolute inset-x-0 h-full flex justify-center pointer-events-none">
-                        <motion.div
-                            className="relative h-full"
-                            animate={{ x: (activeIndex - (navLinks.length - 1) / 2) * itemWidth }}
-                            transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                            style={{ width: `${itemWidth}px` }}
-                        >
-                            <div
-                                className="absolute -bottom-[20px] lg:-bottom-[28px] left-1/2 -translate-x-1/2 w-[44px] h-[44px] lg:w-[60px] lg:h-[60px] rounded-full border-[4px] lg:border-[5px] z-20 flex items-center justify-center shadow-[0_12px_28px_rgba(225,29,72,0.4)]"
-                                style={{
-                                    backgroundColor: 'var(--primary-main)',
-                                    borderColor: 'var(--bg-main)',
-                                }}
-                            >
-                                <motion.div
-                                    key={activeIndex}
-                                    initial={{ scale: 0.6, y: -6 }}
-                                    animate={{ scale: 1, y: 0 }}
-                                    className="text-white"
-                                >
-                                    {(() => {
-                                        const Icon = navLinks[activeIndex].icon;
-                                        return <Icon size={isMobile ? 16 : 22} strokeWidth={2.5} />;
-                                    })()}
-                                </motion.div>
-                            </div>
-                        </motion.div>
+                {/* Tablet / Desktop Branding */}
+                <Link to="/" className="hidden md:flex items-center gap-2.5 lg:gap-3 group shrink-0" aria-label="Wambia Kennedy Home">
+                    <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-full border-2 border-primary-600 p-0.5 overflow-hidden group-hover:scale-105 transition-transform shrink-0">
+                        <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-full" />
                     </div>
+                    <div className="hidden lg:flex flex-col">
+                        <span className="text-[11px] font-black uppercase tracking-tight leading-none text-white">Wambia</span>
+                        <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-primary-400 leading-none">Kennedy</span>
+                    </div>
+                </Link>
 
-                    <ul className="flex items-center justify-center list-none p-0 m-0 z-10 w-full">
+                {/* Navigation Core - Fluid Equal-Width Grid */}
+                <div className="relative flex-1 h-full max-w-[440px] sm:max-w-[540px] md:max-w-[600px] lg:max-w-[620px] xl:max-w-[700px] 2xl:max-w-[760px] mx-auto">
+                    {/* Sliding Active Bubble */}
+                    <motion.div
+                        className="absolute top-0 bottom-0 left-0 pointer-events-none z-20"
+                        style={{ width: `${100 / navLinks.length}%` }}
+                        animate={{ x: `${activeIndex * 100}%` }}
+                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                    >
+                        <div
+                            className="absolute -bottom-[20px] sm:-bottom-[22px] md:-bottom-[25px] lg:-bottom-[28px] left-1/2 -translate-x-1/2 w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] md:w-[54px] md:h-[54px] lg:w-[60px] lg:h-[60px] rounded-full border-[4px] lg:border-[5px] flex items-center justify-center shadow-[0_12px_28px_rgba(225,29,72,0.4)]"
+                            style={{
+                                backgroundColor: 'var(--primary-main)',
+                                borderColor: 'var(--bg-main)',
+                            }}
+                        >
+                            <motion.div
+                                key={activeIndex}
+                                initial={{ scale: 0.6, y: -6 }}
+                                animate={{ scale: 1, y: 0 }}
+                                className="text-white flex items-center justify-center"
+                            >
+                                <ActiveIcon className="w-4 h-4 sm:w-[17px] sm:h-[17px] md:w-[20px] md:h-[20px] lg:w-[22px] lg:h-[22px]" strokeWidth={2.5} />
+                            </motion.div>
+                        </div>
+                    </motion.div>
+
+                    <ul className="grid grid-cols-8 h-full w-full list-none p-0 m-0 relative z-10">
                         {navLinks.map((link, idx) => {
                             const isActive = activeIndex === idx;
                             return (
-                                <li key={link.name} style={{ width: `${itemWidth}px` }} className="h-full">
+                                <li key={link.name} className="h-full min-w-0">
                                     <Link
                                         to={link.href}
                                         onClick={() => handleNavClick(link.href, idx)}
@@ -169,12 +154,10 @@ const Navbar = () => {
                                             transition={{ duration: 0.25, ease: "easeOut" }}
                                             className="text-white group-hover:opacity-100 transition-opacity flex flex-col items-center gap-0.5"
                                         >
-                                            <link.icon size={isMobile ? 15 : 18} strokeWidth={2.2} />
-                                            {!isMobile && (
-                                                <span className="text-[8px] font-bold uppercase tracking-wider leading-none opacity-80">
-                                                    {link.name}
-                                                </span>
-                                            )}
+                                            <link.icon className="w-[15px] h-[15px] sm:w-[17px] sm:h-[17px] lg:w-[18px] lg:h-[18px]" strokeWidth={2.2} />
+                                            <span className="hidden md:block text-[8px] font-bold uppercase tracking-wider leading-none opacity-80 whitespace-nowrap">
+                                                {link.name}
+                                            </span>
                                         </motion.div>
                                     </Link>
                                 </li>
@@ -183,25 +166,23 @@ const Navbar = () => {
                     </ul>
                 </div>
 
-                {/* Desktop Currency Switch */}
-                {!isMobile && (
-                    <div className="flex items-center gap-2 shrink-0 ml-2">
-                        <div className="flex items-center p-1 rounded-full bg-white/10 border border-white/10" role="group" aria-label="Currency selector">
-                            {(['KES', 'USD'] as const).map((code) => (
-                                <button
-                                    key={code}
-                                    type="button"
-                                    onClick={() => setCurrency(code)}
-                                    className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors ${
-                                        currency === code ? 'bg-primary-600 text-white' : 'text-zinc-300 hover:text-white'
-                                    }`}
-                                >
-                                    {code}
-                                </button>
-                            ))}
-                        </div>
+                {/* Tablet / Desktop Currency Switch */}
+                <div className="hidden md:flex items-center gap-2 shrink-0">
+                    <div className="flex items-center p-1 rounded-full bg-white/10 border border-white/10" role="group" aria-label="Currency selector">
+                        {(['KES', 'USD'] as const).map((code) => (
+                            <button
+                                key={code}
+                                type="button"
+                                onClick={() => setCurrency(code)}
+                                className={`px-2 lg:px-2.5 py-1 rounded-full text-[9px] lg:text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                                    currency === code ? 'bg-primary-600 text-white' : 'text-zinc-300 hover:text-white'
+                                }`}
+                            >
+                                {code}
+                            </button>
+                        ))}
                     </div>
-                )}
+                </div>
             </div>
         </nav>
     );
