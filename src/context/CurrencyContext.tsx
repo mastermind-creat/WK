@@ -24,12 +24,20 @@ function convertKesNumber(kes: number): number {
 export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
     const [currency, setCurrencyState] = useState<Currency>(() => {
         if (typeof window === 'undefined') return 'KES';
-        const saved = localStorage.getItem('currency');
-        return saved === 'USD' ? 'USD' : 'KES';
+        try {
+            const saved = localStorage.getItem('currency');
+            return saved === 'USD' ? 'USD' : 'KES';
+        } catch {
+            return 'KES';
+        }
     });
 
     useEffect(() => {
-        localStorage.setItem('currency', currency);
+        try {
+            localStorage.setItem('currency', currency);
+        } catch {
+            // Storage may be unavailable in private browsing or restricted webviews
+        }
     }, [currency]);
 
     const formatFromKes = (kes: number, plus = false) => {

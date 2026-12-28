@@ -7,6 +7,7 @@ import ScrollProgress from './components/ScrollProgress';
 import AIChatbot from './components/AIChatbot';
 import { ThemeProvider } from './context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
+import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
@@ -70,13 +71,15 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
-      <ThemeProvider>
-        <CurrencyProvider>
-          <AppContent />
-        </CurrencyProvider>
-      </ThemeProvider>
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <ThemeProvider>
+          <CurrencyProvider>
+            <AppContent />
+          </CurrencyProvider>
+        </ThemeProvider>
+      </Router>
+    </ErrorBoundary>
   );
 }
 
