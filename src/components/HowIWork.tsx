@@ -1,6 +1,15 @@
 import { motion, useInView } from 'framer-motion';
-import { MessageSquare, FileCheck, Wallet, Code, Rocket, Sparkles, DollarSign } from 'lucide-react';
+import { MessageSquare, FileCheck, Wallet, Code, Rocket, Sparkles, DollarSign, type LucideIcon } from 'lucide-react';
 import { useRef } from 'react';
+
+interface ProcessStepItem {
+    icon: LucideIcon;
+    title: string;
+    number: string;
+    description: string;
+    duration: string;
+    highlight?: boolean;
+}
 
 const HowIWork = () => {
     const steps = [
@@ -161,7 +170,7 @@ const HowIWork = () => {
 };
 
 // Desktop Process Step
-const ProcessStep = ({ step, index }: any) => {
+const ProcessStep = ({ step, index }: { step: ProcessStepItem; index: number }) => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true });
 
@@ -221,7 +230,7 @@ const ProcessStep = ({ step, index }: any) => {
 };
 
 // Mobile Process Step
-const MobileProcessStep = ({ step, index }: any) => {
+const MobileProcessStep = ({ step, index }: { step: ProcessStepItem; index: number }) => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true });
 

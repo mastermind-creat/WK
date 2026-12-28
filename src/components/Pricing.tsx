@@ -1,99 +1,119 @@
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { Check, Shield, Star, Zap, Cpu, ArrowRight, X } from 'lucide-react';
-import { pricing } from '../data/portfolio';
-import { useRef } from 'react';
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Check, Shield, Star, Zap, Cpu, ArrowRight, Calculator, MessageCircle } from 'lucide-react';
+import { pricing, type PricingTier } from '../data/portfolio';
+import { useCurrency } from '../context/CurrencyContext';
+import { buildWhatsAppUrl } from '../utils/contact';
 
-const PricingCard = ({ tier, idx, isPopular, Icon, scrollXProgress }: any) => {
-    // 3D Scroll Rotation Effect (Mobile Only)
-    // We calculate the card's rotation based on its index relative to the scroll progress
-    const range = [(idx - 1) / 3, idx / 3, (idx + 1) / 3];
-    const rotateY = useTransform(scrollXProgress, range, [30, 0, -30]);
-    const scale = useTransform(scrollXProgress, range, [0.85, 1, 0.85]);
-    const opacity = useTransform(scrollXProgress, range, [0.4, 1, 0.4]);
+const PROJECT_TYPES = [
+    { id: 'landing', label: 'Landing / Portfolio Site', baseKes: 15000, weeks: '1–2 weeks' },
+    { id: 'business', label: 'Business / Multi-Page Site', baseKes: 30000, weeks: '2–3 weeks' },
+    { id: 'ecommerce', label: 'E-Commerce Store', baseKes: 60000, weeks: '3–5 weeks' },
+    { id: 'custom', label: 'Custom Web App / Portal', baseKes: 95000, weeks: '5–8 weeks' },
+    { id: 'branding', label: 'Logo & Brand Identity', baseKes: 8000, weeks: '3–5 days' },
+] as const;
 
-    const springRotateY = useSpring(rotateY, { stiffness: 100, damping: 30 });
-    const springScale = useSpring(scale, { stiffness: 100, damping: 30 });
+const ADDONS = [
+    { id: 'mpesa', label: 'M-Pesa STK Push', costKes: 15000 },
+    { id: 'cms', label: 'Admin Dashboard / CMS', costKes: 15000 },
+    { id: 'seo', label: 'SEO & Analytics Setup', costKes: 6000 },
+    { id: 'hosting', label: 'Domain & Cloud Deployment', costKes: 4500 },
+    { id: 'branding', label: 'Logo & Color Palette', costKes: 6000 },
+    { id: 'training', label: 'Team Handover Training', costKes: 5000 },
+] as const;
 
+const TIMELINES = [
+    { id: 'standard', label: 'Standard Timeline', multiplier: 1, note: 'Balanced pacing' },
+    { id: 'priority', label: 'Priority Delivery', multiplier: 1.25, note: '+25% rush fee' },
+] as const;
+
+function prefillAndScrollToContact(subject: string, message: string) {
+    window.dispatchEvent(new CustomEvent('prefillContact', { detail: { subject, message } }));
+    const el = document.getElementById('contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+const PricingCard = ({
+    tier,
+    idx,
+    Icon,
+    formattedPrice,
+    onSelect,
+}: {
+    tier: PricingTier;
+    idx: number;
+    Icon: typeof Cpu;
+    formattedPrice: string;
+    onSelect: () => void;
+}) => {
     return (
         <motion.div
-            className={`group relative p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] border flex flex-col h-full transition-all duration-500 shrink-0 w-[75vw] sm:w-[400px] lg:w-auto ${isPopular
-                ? 'bg-zinc-900/50 border-primary-600 shadow-[0_30px_60px_-12px_rgba(225,29,72,0.25)] scale-100 lg:scale-[1.08] z-20'
-                : 'bg-zinc-900/30 border-white/5 hover:border-white/10'
-                }`}
-            style={{
-                backgroundColor: 'var(--bg-surface)',
-                rotateY: typeof window !== 'undefined' && window.innerWidth < 1024 ? springRotateY : 0,
-                scale: typeof window !== 'undefined' && window.innerWidth < 1024 ? springScale : 1,
-                opacity: typeof window !== 'undefined' && window.innerWidth < 1024 ? opacity : 1,
-            }}
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: idx * 0.1 }}
+            transition={{ duration: 0.45, delay: idx * 0.06 }}
+            className={`relative p-6 md:p-8 rounded-3xl border flex flex-col h-full transition-all ${
+                tier.popular
+                    ? 'border-primary-600 shadow-[0_24px_48px_-12px_rgba(225,29,72,0.22)] lg:-translate-y-2'
+                    : 'hover:border-primary-500/40'
+            }`}
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: tier.popular ? undefined : 'var(--border-main)' }}
         >
-            {/* Industrial Badging */}
-            {isPopular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-600 text-white text-[7px] md:text-[8px] font-black uppercase tracking-[0.3em] px-4 md:px-6 py-1.5 md:py-2 rounded-full shadow-lg z-30">
-                    Primary_Protocol
+            {tier.popular && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-full shadow">
+                    Most Popular
                 </div>
             )}
 
-            {tier.plan === "Enterprise" && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-black text-[7px] md:text-[8px] font-black uppercase tracking-[0.3em] px-4 md:px-6 py-1.5 md:py-2 rounded-full shadow-lg z-30">
-                    Enterprise_Level
+            <div className="mb-6">
+                <div
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${
+                        tier.popular ? 'bg-primary-600 text-white shadow-md' : 'bg-primary-600/10 text-primary-500'
+                    }`}
+                >
+                    <Icon size={22} />
                 </div>
-            )}
-
-            {/* Icon & Header */}
-            <div className="mb-6 md:mb-10">
-                <div className={`w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 ${isPopular ? 'bg-primary-600 text-white shadow-glow' : 'bg-white/5 text-primary-500 border border-white/5'
-                    }`}>
-                    <Icon size={typeof window !== 'undefined' && window.innerWidth < 768 ? 20 : 28} />
-                </div>
-                <h3 className="text-lg md:text-2xl font-black uppercase italic tracking-tighter" style={{ color: 'var(--text-main)' }}>
+                <h3 className="text-xl font-black tracking-tight" style={{ color: 'var(--text-main)' }}>
                     {tier.plan}
                 </h3>
-                <div className="flex items-baseline gap-1 mt-2 md:mt-4">
-                    <span className="text-xl md:text-3xl font-black" style={{ color: 'var(--text-main)' }}>{tier.price}</span>
-                    {tier.price !== 'Quote' && <span className="text-[8px] md:text-[10px] font-bold text-zinc-500">/UNIT</span>}
+                <div className="mt-2 text-2xl md:text-3xl font-black text-primary-500">
+                    {formattedPrice}
                 </div>
             </div>
 
-            <p className="text-[9px] md:text-xs leading-relaxed font-bold opacity-60 mb-6 md:mb-10 h-10 md:h-12 italic" style={{ color: 'var(--text-main)' }}>
-                "{tier.description}"
+            <p className="text-sm leading-relaxed mb-6 min-h-[40px]" style={{ color: 'var(--text-muted)' }}>
+                {tier.description}
             </p>
 
-            {/* Features List */}
-            <div className="space-y-3 md:space-y-4 mb-8 md:mb-10 flex-grow">
-                <div className="text-[7px] md:text-[8px] font-black uppercase tracking-widest text-zinc-500 mb-2">Enabled_Capabilities:</div>
-                {tier.features.map((feature: string) => (
-                    <div key={feature} className="flex items-start gap-2 md:gap-3 group/feature">
-                        <div className="mt-1 w-3 h-3 md:w-4 md:h-4 rounded-full bg-primary-600/10 border border-primary-500/20 flex items-center justify-center text-primary-500 shrink-0 group-hover/feature:bg-primary-600 group-hover/feature:text-white transition-colors">
-                            <Check size={8} className="md:w-2.5 md:h-2.5" />
+            <div className="space-y-3 mb-8 flex-grow">
+                {tier.features.map((feature) => (
+                    <div key={feature} className="flex items-start gap-2.5">
+                        <div className="mt-0.5 w-4 h-4 rounded-full bg-primary-600/15 flex items-center justify-center text-primary-500 shrink-0">
+                            <Check size={11} strokeWidth={3} />
                         </div>
-                        <span className="text-[9px] md:text-[11px] font-medium opacity-70 group-hover/feature:opacity-100 transition-opacity" style={{ color: 'var(--text-main)' }}>
+                        <span className="text-sm" style={{ color: 'var(--text-main)' }}>
                             {feature}
                         </span>
                     </div>
                 ))}
-                {tier.plan === "Basic" && (
-                    <div className="flex items-start gap-2 md:gap-3 opacity-30">
-                        <div className="mt-1 w-3 h-3 md:w-4 md:h-4 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-500 shrink-0">
-                            <X size={8} className="md:w-2.5 md:h-2.5" />
-                        </div>
-                        <span className="text-[9px] md:text-[11px] font-medium italic">No CMS integration</span>
-                    </div>
-                )}
             </div>
 
-            {/* CTA */}
-            <button className={`w-full py-4 md:py-5 rounded-xl md:rounded-2xl font-black text-[9px] md:text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-2 md:gap-3 transition-all active:scale-95 ${isPopular
-                ? 'bg-primary-600 text-white hover:bg-primary-700 shadow-xl shadow-primary-600/20'
-                : 'bg-white/5 border border-white/10 text-white hover:bg-white/10'
+            <button
+                type="button"
+                onClick={onSelect}
+                className={`w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors ${
+                    tier.popular
+                        ? 'bg-primary-600 text-white hover:bg-primary-700'
+                        : 'border hover:border-primary-500 hover:text-primary-500'
                 }`}
-                style={{ color: !isPopular ? 'var(--text-main)' : undefined }}>
-                Initialize Protocol
-                <ArrowRight size={12} className="md:w-3.5 md:h-3.5" />
+                style={
+                    tier.popular
+                        ? undefined
+                        : { borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-main)' }
+                }
+            >
+                Choose {tier.plan}
+                <ArrowRight size={15} />
             </button>
         </motion.div>
     );
@@ -101,80 +121,289 @@ const PricingCard = ({ tier, idx, isPopular, Icon, scrollXProgress }: any) => {
 
 const Pricing = () => {
     const icons = [Cpu, Star, Zap, Shield];
-    const scrollRef = useRef<HTMLDivElement>(null);
-    const { scrollXProgress } = useScroll({
-        container: scrollRef,
-        offset: ["start start", "end end"]
-    });
+    const { currency, setCurrency, formatFromKes } = useCurrency();
+
+    // Interactive Quote Estimator state
+    const [projectType, setProjectType] = useState<string>('business');
+    const [selectedAddons, setSelectedAddons] = useState<string[]>(['seo']);
+    const [timeline, setTimeline] = useState<'standard' | 'priority'>('standard');
+
+    const toggleAddon = (id: string) => {
+        setSelectedAddons((prev) =>
+            prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+        );
+    };
+
+    const estimate = useMemo(() => {
+        const typeObj = PROJECT_TYPES.find((p) => p.id === projectType) || PROJECT_TYPES[0];
+        const addonsCost = selectedAddons.reduce((sum, id) => {
+            const addon = ADDONS.find((a) => a.id === id);
+            return sum + (addon ? addon.costKes : 0);
+        }, 0);
+        const timelineObj = TIMELINES.find((t) => t.id === timeline) || TIMELINES[0];
+        const totalKes = Math.round((typeObj.baseKes + addonsCost) * timelineObj.multiplier);
+        const depositKes = Math.round(totalKes * 0.4);
+        const addonLabels = selectedAddons
+            .map((id) => ADDONS.find((a) => a.id === id)?.label)
+            .filter(Boolean) as string[];
+
+        return {
+            typeObj,
+            timelineObj,
+            totalKes,
+            depositKes,
+            addonLabels,
+        };
+    }, [projectType, selectedAddons, timeline]);
+
+    const estimateSummary = `Project Quote Request:\n- Type: ${estimate.typeObj.label}\n- Add-ons: ${
+        estimate.addonLabels.length ? estimate.addonLabels.join(', ') : 'None'
+    }\n- Timeline: ${estimate.timelineObj.label} (${estimate.typeObj.weeks})\n- Estimated Total: ${formatFromKes(estimate.totalKes)} (${currency})`;
 
     return (
         <section id="pricing" className="section-padding relative overflow-hidden" style={{ backgroundColor: 'var(--bg-main)' }}>
-            {/* Background elements */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary-600/5 rounded-full blur-[120px]" />
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary-900/5 rounded-full blur-[120px]" />
-            <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: 'radial-gradient(var(--primary-main) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-
             <div className="container-custom relative z-10">
                 {/* Header */}
                 <motion.div
-                    className="text-center mb-16 md:mb-24"
-                    initial={{ opacity: 0, y: 30 }}
+                    className="text-center mb-12 md:mb-16"
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-600/10 border border-primary-500/20 mb-6 font-black text-[9px] md:text-[11px] uppercase tracking-[0.3em] text-primary-500">
-                        <Zap size={14} />
-                        <span>Investment Protocols</span>
+                    <div
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border mb-4"
+                        style={{ borderColor: 'var(--border-main)' }}
+                    >
+                        <Zap className="w-3.5 h-3.5 text-primary-500" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                            Transparent Pricing
+                        </span>
                     </div>
-                    <h2 className="text-4xl md:text-6xl lg:text-7xl font-black gradient-text mb-6 uppercase italic tracking-tighter leading-[0.85]">
-                        Strategic <span className="text-white dark:text-white">Tiering</span>
+                    <h2 className="text-3xl md:text-5xl font-black mb-4" style={{ color: 'var(--text-main)' }}>
+                        Packages & <span className="gradient-text">Estimates</span>
                     </h2>
-                    <p className="max-w-xl mx-auto text-xs md:text-lg font-medium opacity-60 leading-relaxed uppercase tracking-widest" style={{ color: 'var(--text-main)' }}>
-                        Precision-crafted pricing models for high-impact digital systems.
+                    <p className="max-w-xl mx-auto text-sm md:text-base mb-6" style={{ color: 'var(--text-muted)' }}>
+                        Clear starting rates for websites, e-commerce stores, and custom systems — switch currency anytime.
                     </p>
+
+                    {/* Currency Switch */}
+                    <div
+                        className="inline-flex p-1 rounded-full border gap-1"
+                        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
+                        role="group"
+                        aria-label="Currency toggle"
+                    >
+                        {(['KES', 'USD'] as const).map((code) => (
+                            <button
+                                key={code}
+                                type="button"
+                                onClick={() => setCurrency(code)}
+                                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
+                                    currency === code ? 'bg-primary-600 text-white' : 'hover:text-primary-500'
+                                }`}
+                                style={{ color: currency === code ? '#fff' : 'var(--text-muted)' }}
+                            >
+                                {code === 'KES' ? 'KES (Ksh)' : 'USD ($)'}
+                            </button>
+                        ))}
+                    </div>
                 </motion.div>
 
-                {/* Horizontal Scroll Progress Indicator (Mobile Only) */}
-                <div className="md:hidden flex justify-center gap-1.5 mb-10">
-                    {pricing.map((_, i) => (
-                        <motion.div
-                            key={i}
-                            className="h-1 rounded-full bg-primary-600"
-                            style={{
-                                width: 16,
-                                opacity: useTransform(scrollXProgress, [(i - 0.5) / 3, i / 3, (i + 0.5) / 3], [0.2, 1, 0.2])
-                            }}
+                {/* Pricing Grid */}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+                    {pricing.map((tier, idx) => (
+                        <PricingCard
+                            key={tier.plan}
+                            tier={tier}
+                            idx={idx}
+                            Icon={icons[idx] || Star}
+                            formattedPrice={formatFromKes(tier.basePriceKes, true)}
+                            onSelect={() =>
+                                prefillAndScrollToContact(
+                                    `${tier.plan} Package Inquiry`,
+                                    `Hi Wambia, I'm interested in the ${tier.plan} package (${formatFromKes(tier.basePriceKes, true)}). Here is a quick overview of my project:`
+                                )
+                            }
                         />
                     ))}
                 </div>
 
-                {/* Pricing Grid / Horizontal Scroll */}
-                <div
-                    ref={scrollRef}
-                    className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 overflow-x-auto md:overflow-visible pb-12 md:pb-0 snap-x snap-mandatory scrollbar-hide perspective-[1000px] px-[12.5vw] md:px-0"
-                    style={{ WebkitOverflowScrolling: 'touch' }}
+                {/* Interactive Quote Estimator */}
+                <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="rounded-3xl border p-6 md:p-10 shadow-xl"
+                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
                 >
-                    {pricing.map((tier, idx) => (
-                        <div key={tier.plan} className="snap-center">
-                            <PricingCard
-                                tier={tier}
-                                idx={idx}
-                                isPopular={tier.popular}
-                                Icon={icons[idx] || Star}
-                                scrollXProgress={scrollXProgress}
-                            />
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b" style={{ borderColor: 'var(--border-main)' }}>
+                        <div>
+                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-500 mb-2">
+                                <Calculator size={15} /> Interactive Quote Estimator
+                            </div>
+                            <h3 className="text-2xl md:text-3xl font-black" style={{ color: 'var(--text-main)' }}>
+                                Estimate Your Project Budget
+                            </h3>
                         </div>
-                    ))}
-                </div>
+                        <p className="text-xs max-w-xs" style={{ color: 'var(--text-muted)' }}>
+                            Approximate figures only. Final pricing depends on exact scope and integrations.
+                        </p>
+                    </div>
 
-                {/* Professional Note */}
-                <motion.p
-                    className="mt-16 text-center text-[9px] font-bold uppercase tracking-[0.3em] opacity-30"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 0.3 }}
-                >
-                    Custom industrial frameworks available upon direct request. Standard SLA applies to all tiers.
-                </motion.p>
+                    <div className="grid lg:grid-cols-12 gap-8 items-start">
+                        <div className="lg:col-span-8 space-y-6">
+                            {/* Project Type */}
+                            <div>
+                                <div className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                                    1. Project Type
+                                </div>
+                                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                    {PROJECT_TYPES.map((type) => {
+                                        const active = projectType === type.id;
+                                        return (
+                                            <button
+                                                key={type.id}
+                                                type="button"
+                                                onClick={() => setProjectType(type.id)}
+                                                className={`p-3.5 rounded-2xl border text-left transition-colors ${
+                                                    active ? 'bg-primary-600/10 border-primary-600' : 'hover:border-primary-500/40'
+                                                }`}
+                                                style={{
+                                                    backgroundColor: active ? undefined : 'var(--bg-main)',
+                                                    borderColor: active ? undefined : 'var(--border-main)',
+                                                }}
+                                            >
+                                                <div className="text-sm font-bold" style={{ color: 'var(--text-main)' }}>{type.label}</div>
+                                                <div className="text-xs mt-1 text-primary-500 font-bold">{formatFromKes(type.baseKes)}</div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            {/* Add-ons */}
+                            <div>
+                                <div className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                                    2. Optional Add-ons
+                                </div>
+                                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                    {ADDONS.map((addon) => {
+                                        const checked = selectedAddons.includes(addon.id);
+                                        return (
+                                            <button
+                                                key={addon.id}
+                                                type="button"
+                                                onClick={() => toggleAddon(addon.id)}
+                                                aria-pressed={checked}
+                                                className={`p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors ${
+                                                    checked ? 'bg-primary-600/10 border-primary-600' : 'hover:border-primary-500/40'
+                                                }`}
+                                                style={{
+                                                    backgroundColor: checked ? undefined : 'var(--bg-main)',
+                                                    borderColor: checked ? undefined : 'var(--border-main)',
+                                                }}
+                                            >
+                                                <div className="min-w-0">
+                                                    <div className="text-xs font-bold truncate" style={{ color: 'var(--text-main)' }}>{addon.label}</div>
+                                                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>+{formatFromKes(addon.costKes)}</div>
+                                                </div>
+                                                <div
+                                                    className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${
+                                                        checked ? 'bg-primary-600 border-primary-600 text-white' : ''
+                                                    }`}
+                                                    style={checked ? undefined : { borderColor: 'var(--border-main)' }}
+                                                >
+                                                    {checked && <Check size={12} strokeWidth={3} />}
+                                                </div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            {/* Timeline */}
+                            <div>
+                                <div className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                                    3. Delivery Speed
+                                </div>
+                                <div className="grid sm:grid-cols-2 gap-2.5">
+                                    {TIMELINES.map((t) => {
+                                        const active = timeline === t.id;
+                                        return (
+                                            <button
+                                                key={t.id}
+                                                type="button"
+                                                onClick={() => setTimeline(t.id)}
+                                                className={`p-3.5 rounded-xl border text-left transition-colors ${
+                                                    active ? 'bg-primary-600/10 border-primary-600' : 'hover:border-primary-500/40'
+                                                }`}
+                                                style={{
+                                                    backgroundColor: active ? undefined : 'var(--bg-main)',
+                                                    borderColor: active ? undefined : 'var(--border-main)',
+                                                }}
+                                            >
+                                                <div className="text-sm font-bold" style={{ color: 'var(--text-main)' }}>{t.label}</div>
+                                                <div className="text-xs" style={{ color: 'var(--text-muted)' }}>{t.note}</div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Estimate Summary Box */}
+                        <div
+                            className="lg:col-span-4 rounded-2xl border p-6 space-y-5"
+                            style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-main)' }}
+                        >
+                            <div>
+                                <div className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                                    Estimated Total
+                                </div>
+                                <div className="text-3xl md:text-4xl font-black text-primary-500">
+                                    {formatFromKes(estimate.totalKes)}
+                                </div>
+                                <div className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
+                                    40% deposit to start: <strong style={{ color: 'var(--text-main)' }}>{formatFromKes(estimate.depositKes)}</strong>
+                                </div>
+                            </div>
+
+                            <div className="space-y-2 text-xs pt-4 border-t" style={{ borderColor: 'var(--border-main)' }}>
+                                <div className="flex justify-between gap-2">
+                                    <span style={{ color: 'var(--text-muted)' }}>Scope</span>
+                                    <span className="font-bold text-right" style={{ color: 'var(--text-main)' }}>{estimate.typeObj.label}</span>
+                                </div>
+                                <div className="flex justify-between gap-2">
+                                    <span style={{ color: 'var(--text-muted)' }}>Est. Duration</span>
+                                    <span className="font-bold" style={{ color: 'var(--text-main)' }}>{estimate.typeObj.weeks}</span>
+                                </div>
+                                <div className="flex justify-between gap-2">
+                                    <span style={{ color: 'var(--text-muted)' }}>Add-ons</span>
+                                    <span className="font-bold" style={{ color: 'var(--text-main)' }}>{estimate.addonLabels.length}</span>
+                                </div>
+                            </div>
+
+                            <div className="space-y-2.5 pt-2">
+                                <a
+                                    href={buildWhatsAppUrl(estimateSummary)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full py-3.5 bg-primary-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-primary-700 transition-colors"
+                                >
+                                    <MessageCircle size={16} /> Send via WhatsApp
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={() => prefillAndScrollToContact(`Quote: ${estimate.typeObj.label}`, estimateSummary)}
+                                    className="w-full py-3.5 rounded-xl border font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:border-primary-500 transition-colors"
+                                    style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)' }}
+                                >
+                                    Prefill Contact Form <ArrowRight size={14} />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
             </div>
         </section>
     );

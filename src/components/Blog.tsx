@@ -1,88 +1,91 @@
 import { motion } from 'framer-motion';
-import { Calendar, User, ArrowRight } from 'lucide-react';
-import { blogPosts } from '../data/portfolio';
+import { Link } from 'react-router-dom';
+import { Calendar, Clock, ArrowRight } from 'lucide-react';
+import { blogPosts, profile } from '../data/portfolio';
+import { estimateReadTime } from '../utils/contact';
 
 const Blog = () => {
     return (
         <section id="blog" className="section-padding relative border-t" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-main)' }}>
             <div className="container-custom">
                 <motion.div
-                    className="text-center mb-12 md:mb-16"
+                    className="text-center mb-12 md:mb-14"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-2xl md:text-5xl font-black mb-3 md:mb-4 gradient-text uppercase tracking-tighter italic">Technical Archives</h2>
-                    <p className="max-w-xl mx-auto text-sm md:text-base font-medium" style={{ color: 'var(--text-muted)' }}>
-                        Deconstructing complexity through high-level technical documentation and strategic insights.
+                    <h2 className="text-3xl md:text-5xl font-black mb-3 gradient-text">Latest Articles</h2>
+                    <p className="max-w-xl mx-auto text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
+                        Practical notes on web architecture, interface design, and building scalable applications.
                     </p>
                 </motion.div>
 
-                <div className="relative overflow-hidden -mx-4 px-4 py-8">
-                    {/* Infinite Marquee Container */}
-                    <motion.div
-                        className="flex gap-4 md:gap-8 w-max"
-                        animate={{ x: ["0%", "-50%"] }}
-                        transition={{
-                            duration: 30,
-                            repeat: Infinity,
-                            ease: "linear"
-                        }}
-                    >
-                        {/* Duplicate the list twice for seamless looping */}
-                        {[...blogPosts, ...blogPosts].map((post, idx) => (
-                            <motion.div
-                                key={`${post.title}-${idx}`}
-                                className="w-[280px] md:w-[450px] rounded-2xl md:rounded-[3rem] overflow-hidden shadow-2xl group cursor-pointer hover:border-primary-600/30 transition-all duration-500 border shrink-0"
-                                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
-                                whileHover={{ y: -10, scale: 1.02 }}
-                            >
-                                <div className="relative h-32 md:h-64 overflow-hidden">
+                <div className="grid md:grid-cols-3 gap-6">
+                    {blogPosts.map((post, idx) => (
+                        <motion.article
+                            key={post.slug}
+                            initial={{ opacity: 0, y: 18 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: idx * 0.08 }}
+                            className="group rounded-3xl overflow-hidden border hover:border-primary-500/40 transition-all shadow-sm hover:shadow-xl flex flex-col"
+                            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
+                        >
+                            <Link to={`/blog?post=${encodeURIComponent(post.slug)}`} className="flex flex-col h-full">
+                                <div className="relative h-48 overflow-hidden">
                                     <img
                                         src={post.image}
                                         alt={post.title}
-                                        className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[0.4] group-hover:grayscale-0"
+                                        loading="lazy"
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
-                                    <div className="absolute top-2 left-2 md:top-6 md:left-6 bg-primary-600 text-white text-[6px] md:text-[9px] font-black px-2 md:px-4 py-0.5 md:py-1.5 rounded-full uppercase tracking-[0.2em] shadow-xl">
+                                    <span className="absolute top-3 left-3 bg-primary-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
                                         {post.category}
-                                    </div>
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+                                    </span>
                                 </div>
 
-                                <div className="p-3 md:p-10">
-                                    <div className="hidden md:flex items-center gap-6 text-[10px] font-black uppercase tracking-widest mb-6 opacity-60" style={{ color: 'var(--text-main)' }}>
-                                        <div className="flex items-center gap-2">
-                                            <Calendar size={14} className="text-primary-600" />
+                                <div className="p-6 flex flex-col flex-1">
+                                    <div className="flex items-center gap-4 text-[11px] font-medium mb-3" style={{ color: 'var(--text-muted)' }}>
+                                        <span className="inline-flex items-center gap-1.5">
+                                            <Calendar size={13} className="text-primary-500" />
                                             {post.date}
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <User size={14} className="text-primary-600" />
-                                            AUTH_ROOT
-                                        </div>
+                                        </span>
+                                        <span className="inline-flex items-center gap-1.5">
+                                            <Clock size={13} className="text-primary-500" />
+                                            {estimateReadTime(post.content)}
+                                        </span>
                                     </div>
-                                    <h3 className="text-xs md:text-2xl font-black mb-1.5 md:mb-6 group-hover:text-primary-500 transition-colors leading-tight tracking-tighter uppercase italic line-clamp-2" style={{ color: 'var(--text-main)' }}>
+
+                                    <h3 className="text-lg font-black mb-2 group-hover:text-primary-500 transition-colors" style={{ color: 'var(--text-main)' }}>
                                         {post.title}
                                     </h3>
-                                    <p className="text-[9px] md:text-sm mb-2 md:mb-10 line-clamp-2 leading-relaxed font-medium" style={{ color: 'var(--text-muted)' }}>
+                                    <p className="text-sm leading-relaxed mb-5 line-clamp-2 flex-1" style={{ color: 'var(--text-muted)' }}>
                                         {post.excerpt}
                                     </p>
-                                    <div className="hidden md:flex items-center text-[10px] font-black uppercase tracking-[0.3em] group-hover:text-primary-500 group-hover:gap-4 transition-all border-t pt-8 opacity-40 group-hover:opacity-100" style={{ color: 'var(--text-main)', borderColor: 'var(--border-main)' }}>
-                                        Extract Intel <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+
+                                    <div
+                                        className="pt-4 border-t flex items-center justify-between text-xs font-bold"
+                                        style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)' }}
+                                    >
+                                        <span style={{ color: 'var(--text-muted)' }}>By {profile.name}</span>
+                                        <span className="inline-flex items-center gap-1 text-primary-500">
+                                            Read <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                        </span>
                                     </div>
                                 </div>
-                            </motion.div>
-                        ))}
-                    </motion.div>
+                            </Link>
+                        </motion.article>
+                    ))}
                 </div>
 
-                <div className="mt-12 md:mt-20 text-center">
-                    <motion.button
-                        className="glass px-6 md:px-12 py-3 md:py-4 rounded-xl md:rounded-2xl font-bold text-[10px] md:text-sm uppercase tracking-wider hover:border-primary-500/50 transition-all"
-                        style={{ color: 'var(--text-main)', borderColor: 'var(--border-main)' }}
-                        whileHover={{ scale: 1.05 }}
+                <div className="mt-10 text-center">
+                    <Link
+                        to="/blog"
+                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border font-bold text-xs md:text-sm uppercase tracking-wider hover:border-primary-500 hover:text-primary-500 transition-colors"
+                        style={{ color: 'var(--text-main)', borderColor: 'var(--border-main)', backgroundColor: 'var(--bg-surface)' }}
                     >
-                        Access Full Library <ArrowRight size={16} className="ml-2 group-hover:translate-x-2 transition-transform" />
-                    </motion.button>
+                        Browse All Articles <ArrowRight size={16} />
+                    </Link>
                 </div>
             </div>
         </section>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
     Home, User, Zap, Layers, Image,
     BookOpen, Tag, Mail
@@ -6,98 +6,82 @@ import {
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { profile } from '../data/portfolio';
+import { useCurrency } from '../context/CurrencyContext';
 
 const Navbar = () => {
     const location = useLocation();
+    const { currency, setCurrency } = useCurrency();
     const [activeIndex, setActiveIndex] = useState(0);
-    const [isMobile, setIsMobile] = useState(false);
+    const [isMobile, setIsMobile] = useState(() =>
+        typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+    );
 
-    const navLinks = [
-        { name: 'Home', href: '/#home', icon: Home },
-        { name: 'About', href: '/#about', icon: User },
-        { name: 'Services', href: '/#services', icon: Zap },
-        { name: 'Projects', href: '/projects', icon: Layers },
-        { name: 'Gallery', href: '/gallery', icon: Image },
-        { name: 'Blog', href: '/blog', icon: BookOpen },
-        { name: 'Pricing', href: '/#pricing', icon: Tag },
-        { name: 'Contact', href: '/#contact', icon: Mail },
-    ];
+    const navLinks = useMemo(
+        () => [
+            { name: 'Home', href: '/#home', icon: Home },
+            { name: 'About', href: '/#about', icon: User },
+            { name: 'Services', href: '/#services', icon: Zap },
+            { name: 'Projects', href: '/projects', icon: Layers },
+            { name: 'Gallery', href: '/gallery', icon: Image },
+            { name: 'Blog', href: '/blog', icon: BookOpen },
+            { name: 'Pricing', href: '/#pricing', icon: Tag },
+            { name: 'Contact', href: '/#contact', icon: Mail },
+        ],
+        []
+    );
 
     useEffect(() => {
         const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-        checkMobile();
         window.addEventListener('resize', checkMobile);
 
         const handleScroll = () => {
-            // Only enable scroll spy on the home page
             if (location.pathname === '/' || location.pathname === '') {
-                // Get all sections corresponding to nav links
-                // We'll iterate in reverse to find the last one that has been passed or is currently active
-                // or just standard check: top <= offset && bottom > offset
-                const headerOffset = 100;
+                const headerOffset = 120;
                 const scrollPosition = window.scrollY + headerOffset;
 
-                // Iterate through links to find the active section
-                for (let i = 0; i < navLinks.length; i++) {
+                for (let i = navLinks.length - 1; i >= 0; i--) {
                     const link = navLinks[i];
                     const sectionId = link.name.toLowerCase();
                     const section = document.getElementById(sectionId);
-
                     if (section) {
                         const { offsetTop, offsetHeight } = section;
                         if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
                             setActiveIndex(i);
-                            return; // Stop checking once we find the active one
+                            return;
                         }
                     }
                 }
             }
         };
 
-        // Determine initial state
-        if (location.pathname !== '/' && location.pathname !== '') {
-            // Standard route matching for non-home pages
-            const currentPath = location.pathname + location.hash;
-            const index = navLinks.findIndex(link =>
-                link.href === '/' ? (location.pathname === '/' && !location.hash) : currentPath.includes(link.href)
-            );
-            if (index !== -1) setActiveIndex(index);
-        } else {
-            // On home page, use scrolling logic immediately
-            handleScroll();
-        }
+        const routeIndex =
+            location.pathname !== '/' && location.pathname !== ''
+                ? navLinks.findIndex((link) => {
+                      if (link.href.startsWith('/#')) return false;
+                      return location.pathname.startsWith(link.href);
+                  })
+                : -1;
 
-        window.addEventListener('scroll', handleScroll);
+        const frame = requestAnimationFrame(() => {
+            if (routeIndex !== -1) {
+                setActiveIndex(routeIndex);
+            } else {
+                handleScroll();
+            }
+        });
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
 
         return () => {
+            cancelAnimationFrame(frame);
             window.removeEventListener('resize', checkMobile);
             window.removeEventListener('scroll', handleScroll);
         };
-    }, [location]);
-
-    const playClick = () => {
-        try {
-            const context = new (window.AudioContext || (window as any).webkitAudioContext)();
-            const oscillator = context.createOscillator();
-            const gainNode = context.createGain();
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(800, context.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(0.01, context.currentTime + 0.1);
-            gainNode.gain.setValueAtTime(0.05, context.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.1);
-            oscillator.connect(gainNode);
-            gainNode.connect(context.destination);
-            oscillator.start();
-            oscillator.stop(context.currentTime + 0.1);
-        } catch (e) {
-            // Audio context might be blocked or not supported
-        }
-    };
+    }, [location, navLinks]);
 
     const handleNavClick = (href: string, index: number) => {
-        playClick();
         setActiveIndex(index);
-        if (href.startsWith('/#')) {
+        if (href.startsWith('/#') && location.pathname === '/') {
             const id = href.split('#')[1];
             const element = document.getElementById(id);
             if (element) {
@@ -106,45 +90,43 @@ const Navbar = () => {
         }
     };
 
-    const itemWidth = isMobile ? 40 : 70;
+    const itemWidth = isMobile ? 40 : 66;
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-[100] flex justify-center pointer-events-none">
+        <nav aria-label="Main navigation" className="no-print fixed top-0 left-0 right-0 z-[100] flex justify-center pointer-events-none">
             <div
-                className="relative h-[65px] lg:h-[75px] rounded-b-[2rem] lg:rounded-full shadow-2xl flex items-center justify-between px-4 lg:px-8 pointer-events-auto border-b lg:border border-white/10 backdrop-blur-3xl transition-all duration-300 overflow-visible"
+                className="relative h-[64px] lg:h-[74px] rounded-b-[2rem] lg:rounded-full shadow-2xl flex items-center justify-between px-3 lg:px-6 pointer-events-auto border-b lg:border border-white/10 backdrop-blur-3xl transition-all duration-300 overflow-visible"
                 style={{
-                    backgroundColor: 'rgba(15, 15, 15, 0.4)',
-                    width: isMobile ? '100%' : '90%',
-                    maxWidth: isMobile ? 'none' : '1000px',
-                    boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.8)'
+                    backgroundColor: 'rgba(15, 15, 15, 0.78)',
+                    width: isMobile ? '100%' : '92%',
+                    maxWidth: isMobile ? 'none' : '1040px',
+                    boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.35)'
                 }}
             >
-                {/* Desktop Branding (Left) */}
+                {/* Desktop Branding */}
                 {!isMobile && (
-                    <Link to="/" className="flex items-center gap-3 group mr-4">
-                        <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full border-2 border-primary-600 p-0.5 overflow-hidden group-hover:scale-110 transition-transform">
-                            <img src={profile.avatar || "/images/logo/logo.png"} alt="Wambia Kennedy" className="w-full h-full object-cover rounded-full" />
+                    <Link to="/" className="flex items-center gap-3 group mr-2 shrink-0" aria-label="Wambia Kennedy Home">
+                        <div className="w-10 h-10 rounded-full border-2 border-primary-600 p-0.5 overflow-hidden group-hover:scale-105 transition-transform">
+                            <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-full" />
                         </div>
                         <div className="hidden xl:flex flex-col">
-                            <span className="text-[10px] font-black uppercase tracking-tighter leading-none" style={{ color: 'var(--text-main)' }}>Wambia</span>
-                            <span className="text-[8px] font-bold tracking-[0.2em] uppercase text-primary-600 leading-none">Kennedy</span>
+                            <span className="text-[11px] font-black uppercase tracking-tight leading-none text-white">Wambia</span>
+                            <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-primary-400 leading-none">Kennedy</span>
                         </div>
                     </Link>
                 )}
 
                 {/* Navigation Core */}
                 <div className="relative flex flex-1 justify-center h-full">
-                    {/* The Active Notch (Pointing Down) */}
-                    <div className="absolute inset-x-0 h-full flex justify-center">
+                    <div className="absolute inset-x-0 h-full flex justify-center pointer-events-none">
                         <motion.div
                             className="relative h-full"
                             animate={{ x: (activeIndex - (navLinks.length - 1) / 2) * itemWidth }}
                             transition={{ type: "spring", stiffness: 350, damping: 30 }}
                             style={{ width: `${itemWidth}px` }}
                         >
-                            {/* The Floating Circle Indicator (POPS DOWN) */}
                             <div
-                                className="absolute -bottom-[22px] lg:-bottom-[30px] left-1/2 -translate-x-1/2 w-[48px] h-[48px] lg:w-[65px] lg:h-[65px] rounded-full border-[4px] lg:border-[6px] z-20 flex items-center justify-center shadow-[0_15px_35px_rgba(225,29,72,0.4)]"
+                                className="absolute -bottom-[20px] lg:-bottom-[28px] left-1/2 -translate-x-1/2 w-[44px] h-[44px] lg:w-[60px] lg:h-[60px] rounded-full border-[4px] lg:border-[5px] z-20 flex items-center justify-center shadow-[0_12px_28px_rgba(225,29,72,0.4)]"
                                 style={{
                                     backgroundColor: 'var(--primary-main)',
                                     borderColor: 'var(--bg-main)',
@@ -152,25 +134,20 @@ const Navbar = () => {
                             >
                                 <motion.div
                                     key={activeIndex}
-                                    initial={{ scale: 0, y: -10 }}
+                                    initial={{ scale: 0.6, y: -6 }}
                                     animate={{ scale: 1, y: 0 }}
-                                    whileTap={{ scale: 0.9, x: [-1, 2, -1, 0] }}
-                                    className="text-white drop-shadow-lg"
+                                    className="text-white"
                                 >
                                     {(() => {
                                         const Icon = navLinks[activeIndex].icon;
-                                        return <Icon size={isMobile ? 18 : 24} strokeWidth={3} />;
+                                        return <Icon size={isMobile ? 16 : 22} strokeWidth={2.5} />;
                                     })()}
                                 </motion.div>
                             </div>
-
-                            {/* Downward Notch Curves */}
-                            <div className="absolute -bottom-[1px] left-[-16px] lg:left-[-20px] w-[16px] lg:w-[20px] h-[16px] lg:h-[20px] bg-transparent rounded-br-[16px] lg:rounded-br-[20px] pointer-events-none" style={{ boxShadow: '8px 8px 0 0 var(--bg-main)' }} />
-                            <div className="absolute -bottom-[1px] right-[-16px] lg:right-[-20px] w-[16px] lg:w-[20px] h-[16px] lg:h-[20px] bg-transparent rounded-bl-[16px] lg:rounded-bl-[20px] pointer-events-none" style={{ boxShadow: '-8px 8px 0 0 var(--bg-main)' }} />
                         </motion.div>
                     </div>
 
-                    <ul className="flex items-center justify-center list-none p-0 m-0 z-10 w-full overflow-hidden">
+                    <ul className="flex items-center justify-center list-none p-0 m-0 z-10 w-full">
                         {navLinks.map((link, idx) => {
                             const isActive = activeIndex === idx;
                             return (
@@ -178,23 +155,26 @@ const Navbar = () => {
                                     <Link
                                         to={link.href}
                                         onClick={() => handleNavClick(link.href, idx)}
+                                        aria-label={link.name}
+                                        title={link.name}
+                                        aria-current={isActive ? 'page' : undefined}
                                         className="flex flex-col items-center justify-center w-full h-full group relative"
                                     >
                                         <motion.div
                                             animate={{
-                                                y: isActive ? -100 : 8, // Pressing deeper into the bar
-                                                opacity: isActive ? 0 : 0.6,
+                                                y: isActive ? -80 : 4,
+                                                opacity: isActive ? 0 : 0.72,
                                                 scale: isActive ? 0.3 : 1
                                             }}
-                                            whileTap={{
-                                                x: [-1, 2, -2, 1, 0],
-                                                y: isActive ? -100 : [8, 10, 6, 8],
-                                                transition: { duration: 0.15 }
-                                            }}
-                                            transition={{ duration: 0.35, ease: "easeOut" }}
-                                            className="text-white group-hover:opacity-100 transition-opacity"
+                                            transition={{ duration: 0.25, ease: "easeOut" }}
+                                            className="text-white group-hover:opacity-100 transition-opacity flex flex-col items-center gap-0.5"
                                         >
-                                            <link.icon size={isMobile ? 14 : 20} strokeWidth={2.5} />
+                                            <link.icon size={isMobile ? 15 : 18} strokeWidth={2.2} />
+                                            {!isMobile && (
+                                                <span className="text-[8px] font-bold uppercase tracking-wider leading-none opacity-80">
+                                                    {link.name}
+                                                </span>
+                                            )}
                                         </motion.div>
                                     </Link>
                                 </li>
@@ -203,20 +183,26 @@ const Navbar = () => {
                     </ul>
                 </div>
 
-                {/* Right Area (Status on desktop) */}
+                {/* Desktop Currency Switch */}
                 {!isMobile && (
-                    <div className="flex items-center gap-4">
-                        <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-                            <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
-                            <span className="text-[7px] font-black uppercase tracking-widest text-zinc-400">System.Online</span>
+                    <div className="flex items-center gap-2 shrink-0 ml-2">
+                        <div className="flex items-center p-1 rounded-full bg-white/10 border border-white/10" role="group" aria-label="Currency selector">
+                            {(['KES', 'USD'] as const).map((code) => (
+                                <button
+                                    key={code}
+                                    type="button"
+                                    onClick={() => setCurrency(code)}
+                                    className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                                        currency === code ? 'bg-primary-600 text-white' : 'text-zinc-300 hover:text-white'
+                                    }`}
+                                >
+                                    {code}
+                                </button>
+                            ))}
                         </div>
                     </div>
                 )}
             </div>
-
-            <style>{`
-                html { scroll-behavior: smooth; }
-            `}</style>
         </nav>
     );
 };

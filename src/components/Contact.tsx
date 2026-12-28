@@ -1,7 +1,8 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, MessageSquare } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle2, UserPlus } from 'lucide-react';
 import { profile } from '../data/portfolio';
-import { useState } from 'react';
+import { buildMailtoUrl, buildWhatsAppUrl, downloadVCard } from '../utils/contact';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -10,166 +11,251 @@ const Contact = () => {
         subject: '',
         message: ''
     });
+    const [savedNotice, setSavedNotice] = useState(false);
 
+    useEffect(() => {
+        const handlePrefill = (event: Event) => {
+            const detail = (event as CustomEvent<{ subject?: string; message?: string }>).detail;
+            if (!detail) return;
+            setFormData((prev) => ({
+                ...prev,
+                subject: detail.subject || prev.subject,
+                message: detail.message || prev.message,
+            }));
+        };
 
+        window.addEventListener('prefillContact', handlePrefill);
+        return () => window.removeEventListener('prefillContact', handlePrefill);
+    }, []);
 
-    const handleWhatsAppSubmit = (e: React.FormEvent) => {
+    const formattedMessage = `New Portfolio Inquiry\n\nName: ${formData.name || 'Visitor'}\nEmail: ${formData.email || 'Not provided'}\nSubject: ${formData.subject || 'Project Inquiry'}\n\n${formData.message}`;
+
+    const handleSaveDraft = (e: React.FormEvent) => {
         e.preventDefault();
-        const text = `*New Lead from Portfolio*%0A%0A*Name:* ${formData.name}%0A*Email:* ${formData.email}%0A*Subject:* ${formData.subject}%0A*Message:* ${formData.message}`;
-        window.open(`https://wa.me/254743394373?text=${text}`, '_blank');
+        try {
+            const existing = JSON.parse(localStorage.getItem('wk_contact_inquiries') || '[]');
+            existing.push({ ...formData, createdAt: new Date().toISOString() });
+            localStorage.setItem('wk_contact_inquiries', JSON.stringify(existing));
+        } catch {
+            // ignore storage errors
+        }
+        setSavedNotice(true);
     };
 
     return (
         <section id="contact" className="section-padding relative overflow-hidden" style={{ backgroundColor: 'var(--bg-main)' }}>
-            {/* Decorative background shape */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary-600/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary-900/5 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2" />
-
             <div className="container-custom relative z-10">
                 <motion.div
-                    className="text-center mb-10 md:mb-16"
+                    className="text-center mb-10 md:mb-14"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-2xl md:text-5xl font-black mb-3 md:mb-4 gradient-text italic uppercase tracking-tighter">Available For Projects</h2>
-                    <p className="max-w-xl mx-auto text-sm md:text-base font-medium" style={{ color: 'var(--text-muted)' }}>
-                        Ready to design your digital future. Let's start the dialogue.
+                    <h2 className="text-3xl md:text-5xl font-black mb-3 gradient-text">Get In Touch</h2>
+                    <p className="max-w-xl mx-auto text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
+                        Have a website, web app, or branding project in mind? Reach out via WhatsApp or email.
                     </p>
                 </motion.div>
 
-                <div className="grid lg:grid-cols-2 gap-8 items-start">
-                    {/* Contact Info Column */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="space-y-4 md:space-y-6"
-                    >
-                        <div className="p-5 md:p-10 rounded-2xl md:rounded-[3rem] shadow-2xl border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}>
-                            <h3 className="text-base md:text-2xl font-black mb-6 md:mb-12 tracking-tight border-l-4 border-primary-600 pl-4 md:pl-6 uppercase italic" style={{ color: 'var(--text-main)' }}>Contact Intel</h3>
+                <div className="grid lg:grid-cols-12 gap-8 items-start">
+                    {/* Info Column */}
+                    <div className="lg:col-span-5 space-y-5">
+                        <div
+                            className="p-6 md:p-8 rounded-3xl shadow-lg border"
+                            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
+                        >
+                            <h3 className="text-xl font-black mb-6 border-l-4 border-primary-600 pl-4" style={{ color: 'var(--text-main)' }}>
+                                Direct Contact
+                            </h3>
 
-                            <div className="space-y-6 md:space-y-10">
-                                {[
-                                    { icon: Mail, label: "Direct Email", value: "kennyleyy0@gmail.com", href: `mailto:kennyleyy0@gmail.com` },
-                                    { icon: Phone, label: "Call / WhatsApp", value: "+254 743 394 373", href: `https://wa.me/254743394373` },
-                                    { icon: MapPin, label: "Base Logic", value: profile.location, href: "#" }
-                                ].map((item, idx) => (
-                                    <a
-                                        key={idx}
-                                        href={item.href}
-                                        className="flex items-center gap-3 md:gap-6 group"
+                            <div className="space-y-5">
+                                <a href={`mailto:${profile.email}`} className="flex items-center gap-4 group">
+                                    <div
+                                        className="w-12 h-12 rounded-xl flex items-center justify-center border text-primary-500 group-hover:bg-primary-600 group-hover:text-white transition-colors"
+                                        style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-main)' }}
                                     >
-                                        <div className={`w-9 h-9 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center transition-all group-hover:bg-primary-600 group-hover:text-white border shadow-inner`} style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-main)', color: 'var(--primary-main)' }}>
-                                            <item.icon size={16} className="md:w-6 md:h-6" />
-                                        </div>
-                                        <div className="flex-1 overflow-hidden">
-                                            <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-0.5 md:mb-2 opacity-50" style={{ color: 'var(--text-main)' }}>{item.label}</p>
-                                            <p className="text-xs md:text-lg font-bold truncate transition-colors group-hover:text-primary-500" style={{ color: 'var(--text-main)' }}>{item.value}</p>
-                                        </div>
-                                    </a>
-                                ))}
+                                        <Mail size={20} />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Email</p>
+                                        <p className="text-sm md:text-base font-bold truncate group-hover:text-primary-500 transition-colors" style={{ color: 'var(--text-main)' }}>
+                                            {profile.email}
+                                        </p>
+                                    </div>
+                                </a>
+
+                                <a href={buildWhatsAppUrl("Hi Wambia! I'd like to discuss a project.")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                                    <div
+                                        className="w-12 h-12 rounded-xl flex items-center justify-center border text-primary-500 group-hover:bg-primary-600 group-hover:text-white transition-colors"
+                                        style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-main)' }}
+                                    >
+                                        <Phone size={20} />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Call / WhatsApp</p>
+                                        <p className="text-sm md:text-base font-bold truncate group-hover:text-primary-500 transition-colors" style={{ color: 'var(--text-main)' }}>
+                                            {profile.phone}
+                                        </p>
+                                    </div>
+                                </a>
+
+                                <div className="flex items-center gap-4">
+                                    <div
+                                        className="w-12 h-12 rounded-xl flex items-center justify-center border text-primary-500"
+                                        style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-main)' }}
+                                    >
+                                        <MapPin size={20} />
+                                    </div>
+                                    <div>
+                                        <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Location</p>
+                                        <p className="text-sm md:text-base font-bold" style={{ color: 'var(--text-main)' }}>
+                                            {profile.location}
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
 
+                            <button
+                                type="button"
+                                onClick={downloadVCard}
+                                className="mt-6 w-full py-3 rounded-xl border text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:border-primary-500 hover:text-primary-500 transition-colors"
+                                style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-main)' }}
+                            >
+                                <UserPlus size={15} /> Save Contact Card (.vcf)
+                            </button>
                         </div>
 
-                        {/* Status Card */}
-                        <motion.div
-                            className="bg-primary-600 p-5 md:p-12 rounded-2xl md:rounded-[3.5rem] shadow-2xl text-white relative overflow-hidden group"
-                            whileHover={{ scale: 1.02 }}
-                        >
-                            <div className="absolute top-[-20px] right-[-20px] w-48 h-48 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000" />
-                            <MessageSquare className="mb-3 md:mb-8 opacity-30 group-hover:rotate-12 transition-transform w-8 h-8 md:w-14 md:h-14" />
-                            <h3 className="text-lg md:text-3xl font-black mb-1.5 md:mb-4 tracking-tighter uppercase italic">Phase 1: Discovery</h3>
-                            <p className="opacity-90 text-[10px] md:text-sm leading-relaxed max-w-xs font-bold uppercase tracking-wider mb-3 md:mb-8">
-                                I'm actively integrating new projects into my roadmap.
+                        <div className="bg-primary-600 p-6 md:p-8 rounded-3xl shadow-xl text-white">
+                            <MessageSquare className="mb-4 opacity-80" size={32} />
+                            <h3 className="text-xl font-black mb-2">Typical Response Time</h3>
+                            <p className="text-sm opacity-90 leading-relaxed mb-4">
+                                I usually reply to new project inquiries within 24 hours on WhatsApp and email.
                             </p>
-                            <div className="inline-flex items-center gap-2 md:gap-3 px-3 md:px-6 py-1 md:py-2.5 bg-black/20 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-wider md:tracking-widest border border-white/10">
-                                <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white animate-pulse shadow-[0_0_10px_white]" />
-                                Server Status: Online
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-black/20 rounded-full text-[11px] font-bold uppercase tracking-wider">
+                                <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
+                                Currently Accepting Projects
                             </div>
-                        </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
 
-                    {/* Contact Form Column */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="p-5 md:p-14 rounded-2xl md:rounded-[3.5rem] shadow-2xl border h-full"
+                    {/* Form Column */}
+                    <div
+                        className="lg:col-span-7 p-6 md:p-10 rounded-3xl shadow-lg border"
                         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
                     >
-                        <form className="space-y-5 md:space-y-8" onSubmit={handleWhatsAppSubmit}>
-                            <div className="grid md:grid-cols-2 gap-5 md:gap-8">
-                                <div className="space-y-3 md:space-y-4">
-                                    <label className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] ml-2 opacity-50" style={{ color: 'var(--text-main)' }}>Operator Name</label>
+                        <form className="space-y-5" onSubmit={handleSaveDraft}>
+                            <div className="grid sm:grid-cols-2 gap-5">
+                                <div className="space-y-2">
+                                    <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                                        Your Name
+                                    </label>
                                     <input
+                                        id="contact-name"
                                         type="text"
-                                        placeholder="Identification Required"
                                         required
+                                        placeholder="Jane Doe"
                                         value={formData.name}
-                                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                        className="w-full px-4 md:px-8 py-3 md:py-5 border rounded-2xl md:rounded-3xl focus:outline-none focus:ring-2 focus:ring-primary-600 transition-all font-bold placeholder:text-zinc-500 text-sm md:text-base"
+                                        onChange={(e) => {
+                                            setFormData({ ...formData, name: e.target.value });
+                                            setSavedNotice(false);
+                                        }}
+                                        className="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm"
                                         style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)', borderColor: 'var(--border-main)' }}
                                     />
                                 </div>
-                                <div className="space-y-3 md:space-y-4">
-                                    <label className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] ml-2 opacity-50" style={{ color: 'var(--text-main)' }}>Email Relay</label>
+
+                                <div className="space-y-2">
+                                    <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                                        Email Address
+                                    </label>
                                     <input
+                                        id="contact-email"
                                         type="email"
-                                        placeholder="contact@relay.io"
                                         required
+                                        placeholder="you@example.com"
                                         value={formData.email}
-                                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                        className="w-full px-4 md:px-8 py-3 md:py-5 border rounded-2xl md:rounded-3xl focus:outline-none focus:ring-2 focus:ring-primary-600 transition-all font-bold placeholder:text-zinc-500 text-sm md:text-base"
+                                        onChange={(e) => {
+                                            setFormData({ ...formData, email: e.target.value });
+                                            setSavedNotice(false);
+                                        }}
+                                        className="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm"
                                         style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)', borderColor: 'var(--border-main)' }}
                                     />
                                 </div>
                             </div>
 
-                            <div className="space-y-3 md:space-y-4">
-                                <label className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] ml-2 opacity-50" style={{ color: 'var(--text-main)' }}>Transmission Subject</label>
+                            <div className="space-y-2">
+                                <label htmlFor="contact-subject" className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                                    Subject
+                                </label>
                                 <input
+                                    id="contact-subject"
                                     type="text"
-                                    placeholder="Brief Description of Intel"
                                     required
+                                    placeholder="e.g. Business website or M-Pesa integration"
                                     value={formData.subject}
-                                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                    className="w-full px-4 md:px-8 py-3 md:py-5 border rounded-2xl md:rounded-3xl focus:outline-none focus:ring-2 focus:ring-primary-600 transition-all font-bold placeholder:text-zinc-500 text-sm md:text-base"
+                                    onChange={(e) => {
+                                        setFormData({ ...formData, subject: e.target.value });
+                                        setSavedNotice(false);
+                                    }}
+                                    className="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm"
                                     style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)', borderColor: 'var(--border-main)' }}
                                 />
                             </div>
 
-                            <div className="space-y-3 md:space-y-4">
-                                <label className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] ml-2 opacity-50" style={{ color: 'var(--text-main)' }}>Secure Message</label>
+                            <div className="space-y-2">
+                                <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                                    Project Details
+                                </label>
                                 <textarea
+                                    id="contact-message"
                                     rows={5}
                                     required
-                                    placeholder="Define your requirements, timeline and scope..."
+                                    placeholder="Share your goals, key features, and target timeline..."
                                     value={formData.message}
-                                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                    className="w-full px-4 md:px-8 py-4 md:py-6 border rounded-2xl md:rounded-[2.5rem] focus:outline-none focus:ring-2 focus:ring-primary-600 transition-all font-bold placeholder:text-zinc-500 resize-none text-sm md:text-base"
+                                    onChange={(e) => {
+                                        setFormData({ ...formData, message: e.target.value });
+                                        setSavedNotice(false);
+                                    }}
+                                    className="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-600 resize-none text-sm"
                                     style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)', borderColor: 'var(--border-main)' }}
-                                ></textarea>
+                                />
                             </div>
 
-                            <motion.button
-                                type="submit"
-                                className="w-full py-3.5 md:py-6 bg-primary-600 text-white font-black text-[9px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.4em] rounded-xl md:rounded-3xl flex items-center justify-center gap-2 md:gap-4 hover:bg-primary-700 shadow-2xl shadow-primary-600/20 transition-all active:scale-95 border border-primary-500/50"
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                            >
-                                Initiate Transmission
-                                <Send size={14} className="md:w-[18px] md:h-[18px] translate-y-[-1px]" />
-                            </motion.button>
+                            <div className="grid sm:grid-cols-2 gap-3 pt-1">
+                                <a
+                                    href={buildWhatsAppUrl(formattedMessage)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="py-3.5 bg-primary-600 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-primary-700 transition-colors"
+                                >
+                                    Send via WhatsApp <Send size={15} />
+                                </a>
+                                <a
+                                    href={buildMailtoUrl(formData.subject || 'New Project Inquiry', formattedMessage)}
+                                    className="py-3.5 border font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:border-primary-500 hover:text-primary-500 transition-colors"
+                                    style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-main)' }}
+                                >
+                                    Send via Email <Mail size={15} />
+                                </a>
+                            </div>
 
-                            <p className="text-center text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] pt-4 md:pt-6 flex items-center justify-center gap-3 md:gap-4 opacity-50" style={{ color: 'var(--text-main)' }}>
-                                <span className="w-8 md:w-10 h-px bg-current opacity-10" />
-                                Responses within 24H
-                                <span className="w-8 md:w-10 h-px bg-current opacity-10" />
-                            </p>
+                            <button
+                                type="submit"
+                                className="w-full py-2.5 text-xs font-bold uppercase tracking-wider hover:text-primary-500 transition-colors"
+                                style={{ color: 'var(--text-muted)' }}
+                            >
+                                Save draft for later
+                            </button>
+
+                            {savedNotice && (
+                                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-xs font-medium flex items-center gap-2">
+                                    <CheckCircle2 size={16} className="shrink-0" />
+                                    Draft saved in this browser. Click WhatsApp or Email above to send directly.
+                                </div>
+                            )}
                         </form>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>

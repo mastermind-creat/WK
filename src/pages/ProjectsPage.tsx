@@ -1,96 +1,123 @@
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { ExternalLink, Github, Search, Filter, ArrowRight, Layers, Cpu, Globe, X, Eye } from 'lucide-react';
-import { useState, useMemo, useRef } from 'react';
-import { projects } from '../data/portfolio';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import { ExternalLink, Github, Search, Filter, ArrowRight, Layers, Cpu, Globe, X, Lock, BookOpen } from 'lucide-react';
+import { useState, useMemo, useEffect } from 'react';
+import { projects, type Project } from '../data/portfolio';
+import { normalizeExternalUrl } from '../utils/contact';
 
-// Define the Project type locally since it's not exported from portfolio.ts
-interface Project {
-    title: string;
-    description: string;
-    image: string;
-    tags: string[];
-    liveUrl: string;
-    githubUrl: string;
-    category: string;
-}
+const ProjectDetailModal = ({
+    project,
+    onClose,
+}: {
+    project: Project | null;
+    onClose: () => void;
+}) => {
+    useEffect(() => {
+        if (!project) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [project, onClose]);
 
-const ProjectDetailModal = ({ project, isOpen, onClose }: { project: Project | null, isOpen: boolean, onClose: () => void }) => {
-    if (!project) return null;
+    const hasLive = project && project.liveUrl && project.liveUrl !== '#';
+    const hasGithub = project && project.githubUrl && project.githubUrl !== '#';
 
     return (
         <AnimatePresence>
-            {isOpen && (
+            {project && (
                 <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
-                        className="absolute inset-0 bg-zinc-950/90 backdrop-blur-xl"
+                        className="absolute inset-0 bg-black/75 backdrop-blur-md"
                     />
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                        initial={{ opacity: 0, scale: 0.94, y: 16 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                        className="relative w-full max-w-4xl bg-zinc-900 border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl z-10"
-                        style={{ backgroundColor: 'var(--bg-surface)' }}
+                        exit={{ opacity: 0, scale: 0.94, y: 16 }}
+                        className="relative w-full max-w-4xl border rounded-3xl overflow-hidden shadow-2xl z-10 max-h-[90vh] flex flex-col lg:flex-row"
+                        style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-main)' }}
                     >
                         <button
+                            type="button"
                             onClick={onClose}
-                            className="absolute top-6 right-6 p-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors z-20"
+                            aria-label="Close project preview"
+                            className="absolute top-4 right-4 w-10 h-10 rounded-full border bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:bg-primary-600 transition-colors z-20 border-white/20"
                         >
-                            <X size={20} />
+                            <X size={18} />
                         </button>
 
-                        <div className="flex flex-col lg:flex-row h-full max-h-[90vh] overflow-y-auto overflow-x-hidden">
-                            <div className="w-full lg:w-1/2 h-[250px] md:h-[400px] lg:h-auto sticky top-0 lg:relative">
-                                <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
+                        <div className="w-full lg:w-1/2 h-56 lg:h-auto shrink-0 relative bg-zinc-900">
+                            <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                        </div>
+
+                        <div className="w-full lg:w-1/2 p-6 md:p-9 space-y-5 overflow-y-auto custom-scrollbar">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-primary-500">
+                                    {project.status} · {project.year}
+                                </span>
                             </div>
 
-                            <div className="w-full lg:w-1/2 p-6 md:p-8 lg:p-12 space-y-6 md:space-y-8">
-                                <div>
-                                    <div className="flex items-center gap-2 mb-4">
-                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary-500">Project_Artifact</span>
-                                        <div className="h-px flex-1 bg-white/5" />
-                                    </div>
-                                    <h2 className="text-2xl md:text-3xl lg:text-5xl font-black italic tracking-tighter" style={{ color: 'var(--text-main)' }}>{project.title}</h2>
+                            <h2 className="text-2xl md:text-3xl font-black tracking-tight" style={{ color: 'var(--text-main)' }}>
+                                {project.title}
+                            </h2>
+
+                            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                                {project.description}
+                            </p>
+
+                            <div>
+                                <div className="text-[11px] font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+                                    Tech Stack
                                 </div>
-
-                                <p className="text-xs md:text-sm lg:text-base leading-relaxed opacity-70 font-medium" style={{ color: 'var(--text-main)' }}>
-                                    {project.description}
-                                </p>
-
-                                <div className="space-y-4">
-                                    <h4 className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Tech_Stack</h4>
-                                    <div className="flex flex-wrap gap-2">
-                                        {project.tags.map((tag: string) => (
-                                            <span key={tag} className="px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-white/5 border border-white/10 text-[8px] md:text-[10px] font-black uppercase tracking-widest text-primary-400">
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {project.tags.map((tag) => (
+                                        <span
+                                            key={tag}
+                                            className="px-3 py-1 rounded-full border text-xs font-medium"
+                                            style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-surface)' }}
+                                        >
+                                            {tag}
+                                        </span>
+                                    ))}
                                 </div>
+                            </div>
 
-                                <div className="flex flex-col sm:flex-row gap-4 pt-4 md:pt-8">
+                            <div className="flex flex-wrap gap-2.5 pt-2">
+                                <Link
+                                    to={`/projects/${project.slug}`}
+                                    onClick={onClose}
+                                    className="px-5 py-3 bg-primary-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 hover:bg-primary-700 transition-colors"
+                                >
+                                    <BookOpen size={14} /> Full Case Study
+                                </Link>
+                                {hasLive && (
                                     <a
-                                        href={project.liveUrl.startsWith('http://') || project.liveUrl.startsWith('https://') || project.liveUrl === '#' ? project.liveUrl : `https://${project.liveUrl}`}
+                                        href={normalizeExternalUrl(project.liveUrl)}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex-1 px-8 py-3.5 md:py-4 bg-primary-600 text-white rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-primary-700 transition-all shadow-xl shadow-primary-600/20 active:scale-95"
+                                        className="px-5 py-3 border rounded-xl font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 hover:border-primary-500 transition-colors"
+                                        style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-surface)' }}
                                     >
-                                        Live_Deployment <ExternalLink size={14} />
+                                        Live Site <ExternalLink size={14} />
                                     </a>
+                                )}
+                                {hasGithub && (
                                     <a
-                                        href={project.githubUrl}
+                                        href={normalizeExternalUrl(project.githubUrl)}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="px-8 py-3.5 md:py-4 bg-white/5 border border-white/10 text-white rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-white/10 transition-all active:scale-95"
-                                        style={{ color: 'var(--text-main)' }}
+                                        className="px-5 py-3 border rounded-xl font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 hover:border-primary-500 transition-colors"
+                                        style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-surface)' }}
                                     >
-                                        Source_Repo <Github size={14} />
+                                        Source <Github size={14} />
                                     </a>
-                                </div>
+                                )}
                             </div>
                         </div>
                     </motion.div>
@@ -101,271 +128,216 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: { project: Project | n
 };
 
 const ProjectsPage = () => {
-    const [filter, setFilter] = useState('all');
+    const [filter, setFilter] = useState<'all' | 'web' | 'software'>('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-    const containerRef = useRef<HTMLDivElement>(null);
-
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start center", "end center"]
-    });
-
-    const scaleY = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 30,
-        restDelta: 0.001
-    });
 
     const filteredProjects = useMemo(() => {
-        return projects.filter(project => {
+        const q = searchQuery.trim().toLowerCase();
+        return projects.filter((project) => {
             const matchesFilter = filter === 'all' || project.category === filter;
-            const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                project.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+            const matchesSearch =
+                !q ||
+                project.title.toLowerCase().includes(q) ||
+                project.description.toLowerCase().includes(q) ||
+                project.tags.some((tag) => tag.toLowerCase().includes(q));
             return matchesFilter && matchesSearch;
         });
     }, [filter, searchQuery]);
 
     const categories = [
-        { id: 'all', label: 'All Artifacts', icon: Filter },
-        { id: 'web', label: 'Web Systems', icon: Globe },
-        { id: 'software', label: 'Core Software', icon: Cpu },
+        { id: 'all' as const, label: 'All Projects', icon: Filter },
+        { id: 'web' as const, label: 'Web Apps', icon: Globe },
+        { id: 'software' as const, label: 'Software Systems', icon: Cpu },
     ];
 
     return (
-        <div className="min-h-screen pt-24 md:pt-32 pb-20 relative" style={{ backgroundColor: 'var(--bg-main)' }}>
-            <ProjectDetailModal
-                project={selectedProject}
-                isOpen={!!selectedProject}
-                onClose={() => setSelectedProject(null)}
-            />
+        <div className="min-h-screen pt-28 md:pt-36 pb-20 relative" style={{ backgroundColor: 'var(--bg-main)' }}>
+            <Helmet>
+                <title>Projects & Case Studies | Wambia Kennedy</title>
+                <meta name="description" content="Explore web applications, software systems, and full-stack case studies built by Wambia Kennedy." />
+            </Helmet>
 
-            {/* Background elements */}
-            <div className="fixed inset-0 pointer-events-none">
-                <div className="absolute top-0 right-0 w-[50%] h-[50%] bg-primary-600/5 rounded-full blur-[200px]" />
-                <div className="absolute bottom-0 left-0 w-[50%] h-[50%] bg-primary-900/5 rounded-full blur-[150px]" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-[0.03] pointer-events-none"
-                    style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, var(--primary-main) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
-            </div>
+            <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
 
             <div className="container-custom relative z-10">
-                {/* Header Section */}
-                <motion.div
-                    className="text-left md:text-center mb-12 md:mb-24"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                >
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-600/10 border border-primary-500/20 mb-4 md:mb-6 font-black text-[8px] md:text-[9px] uppercase tracking-[0.2em] text-primary-500">
-                        <Layers size={10} className="md:w-3" />
-                        <span>Registry_v2.0</span>
+                {/* Header */}
+                <motion.div className="text-center mb-12 md:mb-16" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-600/10 border border-primary-500/20 mb-4 font-bold text-[11px] uppercase tracking-wider text-primary-500">
+                        <Layers size={13} />
+                        <span>{projects.length} Shipped Projects</span>
                     </div>
-                    <h1 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-4 md:mb-6 tracking-tighter leading-[0.85] uppercase italic">
-                        The Project <span className="gradient-text">Docket</span>
+                    <h1 className="text-4xl md:text-6xl font-black mb-4 tracking-tight">
+                        Project <span className="gradient-text">Archive</span>
                     </h1>
-                    <p className="max-w-xl md:mx-auto text-[10px] md:text-lg font-medium opacity-60 leading-relaxed uppercase tracking-widest" style={{ color: 'var(--text-main)' }}>
-                        Clinical execution of technical architecture & creative protocol.
+                    <p className="max-w-xl mx-auto text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
+                        Filter by category or technology, preview quickly, or open a full case study.
                     </p>
                 </motion.div>
 
-                {/* Filter & Search Bar */}
-                <div className="mb-12 md:mb-24 space-y-6 md:space-y-8">
-                    <div className="flex flex-nowrap md:justify-center gap-2 overflow-x-auto pb-4 scrollbar-hide px-1">
-                        <div className="flex bg-white/5 dark:bg-white/5 bg-black/5 p-1 rounded-xl md:rounded-2xl border border-white/5 backdrop-blur-md">
-                            {categories.map((cat) => (
-                                <button
-                                    key={cat.id}
-                                    onClick={() => setFilter(cat.id)}
-                                    className={`relative px-3 md:px-8 py-2 md:py-3.5 rounded-lg md:rounded-xl font-black text-[7px] md:text-[10px] uppercase tracking-widest transition-all flex items-center gap-1.5 md:gap-2 whitespace-nowrap ${filter === cat.id ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
-                                        }`}
-                                >
-                                    {filter === cat.id && (
-                                        <motion.div
-                                            layoutId="activeTab"
-                                            className="absolute inset-0 bg-primary-600 rounded-lg md:rounded-xl shadow-lg shadow-primary-600/20"
-                                            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                                        />
-                                    )}
-                                    <cat.icon size={12} className="relative z-10 md:w-3.5" />
-                                    <span className="relative z-10">{cat.label}</span>
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="max-w-2xl mx-auto relative group px-4 md:px-0">
-                        <div className="absolute inset-x-4 md:inset-0 bg-primary-600/10 blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity" />
-                        <Search className="absolute left-10 md:left-6 top-1/2 -translate-y-1/2 text-primary-600 transition-transform group-focus-within:scale-110" size={16} />
-                        <input
-                            type="text"
-                            placeholder="SEARCH_REPOSITORY.EXE"
-                            className="w-full border-2 py-3 md:py-6 px-14 md:px-16 rounded-xl md:rounded-[2rem] font-black text-[10px] md:text-sm uppercase tracking-widest focus:outline-none focus:border-primary-600 transition-all placeholder:text-zinc-600 backdrop-blur-xl"
-                            style={{ backgroundColor: 'rgba(var(--bg-surface-rgb), 0.5)', borderColor: 'var(--border-main)', color: 'var(--text-main)' }}
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                        />
-                    </div>
-                </div>
-
-                {/* Mobile Grid Layout (3-columns) */}
-                <div className="block lg:hidden">
-                    <div className="grid grid-cols-3 gap-2 px-2">
-                        {filteredProjects.map((project, idx) => (
-                            <motion.div
-                                key={project.title}
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: (idx % 3) * 0.1 }}
-                                className="relative aspect-square group cursor-pointer"
-                                onClick={() => setSelectedProject(project)}
+                {/* Controls */}
+                <div className="mb-12 space-y-5">
+                    <div className="flex flex-wrap justify-center gap-2">
+                        {categories.map((cat) => (
+                            <button
+                                key={cat.id}
+                                type="button"
+                                onClick={() => setFilter(cat.id)}
+                                className={`px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider border inline-flex items-center gap-2 transition-colors ${
+                                    filter === cat.id
+                                        ? 'bg-primary-600 border-primary-600 text-white'
+                                        : 'hover:border-primary-500/50'
+                                }`}
+                                style={
+                                    filter === cat.id
+                                        ? undefined
+                                        : { backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)', color: 'var(--text-muted)' }
+                                }
                             >
-                                <div className="absolute inset-0 rounded-lg overflow-hidden border border-white/5 bg-zinc-900 shadow-xl">
-                                    <img src={project.image} alt={project.title} className="w-full h-full object-cover grayscale-[0.4] group-hover:grayscale-0 transition-all" />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-
-                                    {/* Mini Hover Label */}
-                                    <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-[2px]">
-                                        <Eye size={16} className="text-white mb-1" />
-                                        <span className="text-[6px] font-black text-white uppercase tracking-tighter">View_More</span>
-                                    </div>
-
-                                    {/* ID Tag */}
-                                    <div className="absolute bottom-1 right-1 px-1 bg-zinc-950 text-[5px] font-black text-white/40 border border-white/5 rounded">
-                                        ID_{String(idx + 1).padStart(2, '0')}
-                                    </div>
-                                </div>
-                            </motion.div>
+                                <cat.icon size={14} />
+                                {cat.label}
+                            </button>
                         ))}
                     </div>
-                </div>
 
-                {/* Desktop Alternating Narrative Grid */}
-                <div ref={containerRef} className="hidden lg:block relative py-12">
-                    {/* Cinematic Middle Line */}
-                    <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-white/5 overflow-hidden">
-                        <motion.div
-                            className="w-full bg-gradient-to-b from-transparent via-primary-500 to-transparent h-full origin-top"
-                            style={{ scaleY }}
+                    <div className="max-w-xl mx-auto relative">
+                        <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-primary-500" size={18} />
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            aria-label="Search projects"
+                            placeholder="Search by name, stack, or keyword..."
+                            className="w-full border py-3.5 pl-12 pr-5 rounded-2xl text-sm focus:outline-none focus:border-primary-500 transition-colors"
+                            style={{
+                                backgroundColor: 'rgba(var(--bg-surface-rgb), 0.9)',
+                                borderColor: 'var(--border-main)',
+                                color: 'var(--text-main)',
+                            }}
                         />
                     </div>
-
-                    <div className="space-y-0 relative">
-                        <AnimatePresence mode="popLayout">
-                            {filteredProjects.map((project, idx) => {
-                                const isEven = idx % 2 === 0;
-                                return (
-                                    <motion.div
-                                        key={project.title}
-                                        layout
-                                        initial={{ opacity: 0, x: isEven ? -50 : 50 }}
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        viewport={{ once: true, margin: "-100px" }}
-                                        transition={{ duration: 0.6, ease: "easeOut" }}
-                                        className={`flex flex-row items-center justify-between gap-0 min-h-[450px] ${isEven ? 'flex-row' : 'flex-row-reverse'}`}
-                                    >
-                                        {/* Project Content Column */}
-                                        <div className={`w-[45%] ${isEven ? 'pr-10 text-right' : 'pl-10 text-left'}`}>
-                                            <div className="space-y-4">
-                                                <div className={`flex flex-wrap gap-2 ${isEven ? 'justify-end' : 'justify-start'}`}>
-                                                    {project.tags.slice(0, 3).map(tag => (
-                                                        <span key={tag} className="text-[7px] font-black uppercase tracking-widest text-primary-400 bg-primary-600/5 px-2 py-0.5 rounded border border-primary-500/10">
-                                                            {tag}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                                <h2 className="text-4xl font-black uppercase italic tracking-tighter" style={{ color: 'var(--text-main)' }}>
-                                                    {project.title}
-                                                </h2>
-                                                <p className={`text-xs leading-relaxed font-medium opacity-60 line-clamp-3 ${isEven ? 'ml-auto' : 'mr-auto'} max-w-md`} style={{ color: 'var(--text-main)' }}>
-                                                    {project.description}
-                                                </p>
-                                                <div className={`flex items-center gap-3 pt-2 ${isEven ? 'justify-end' : 'justify-start'}`}>
-                                                    <button onClick={() => setSelectedProject(project)} className="px-6 py-2.5 bg-primary-600 text-white rounded-lg font-black text-[9px] uppercase tracking-widest flex items-center gap-2 hover:bg-primary-700 transition-all shadow-lg shadow-primary-600/20 active:scale-95">
-                                                        View_Artifact <Eye size={12} />
-                                                    </button>
-                                                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="p-2.5 bg-white/5 border border-white/10 text-white rounded-lg hover:bg-white/10 transition-all active:scale-95" style={{ color: 'var(--text-main)' }}>
-                                                        <Github size={16} />
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {/* Middle Cinematic Node */}
-                                        <div className="flex items-center justify-center w-0 z-20 relative">
-                                            <div className="w-4 h-4 rounded-full border-2 border-primary-600 shadow-[0_0_15px_#E11D48] relative flex items-center justify-center overflow-hidden" style={{ backgroundColor: 'var(--bg-main)' }}>
-                                                <motion.div
-                                                    className="w-full h-full bg-primary-600"
-                                                    initial={{ scale: 0 }}
-                                                    whileInView={{ scale: [0, 1.2, 0.8] }}
-                                                    transition={{ duration: 0.5, delay: 0.3 }}
-                                                />
-                                            </div>
-                                        </div>
-
-                                        {/* Project Visual Column */}
-                                        <div className={`w-[45%] ${isEven ? 'pl-10' : 'pr-10'}`}>
-                                            <motion.div
-                                                className="relative group overflow-hidden rounded-[2rem] border border-white/10 backdrop-blur-sm hover:border-primary-500/50 transition-colors shadow-xl cursor-pointer"
-                                                onClick={() => setSelectedProject(project)}
-                                                whileHover={{ scale: 1.02 }}
-                                                transition={{ duration: 0.4 }}
-                                            >
-                                                <div className="absolute top-4 left-4 z-20 px-2 py-0.5 bg-zinc-950/80 backdrop-blur-md text-white text-[7px] font-black uppercase tracking-widest border border-white/10 rounded">
-                                                    REF_{String(idx + 1).padStart(3, '0')}
-                                                </div>
-
-                                                <img
-                                                    src={project.image}
-                                                    alt={project.title}
-                                                    className="w-full aspect-[16/9] object-cover grayscale-[0.8] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                                                />
-                                                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/10 to-transparent" />
-
-                                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-sm">
-                                                    <div className="text-white text-[10px] font-black uppercase tracking-[0.3em] flex items-center gap-2">
-                                                        Initialize_Protocol <ArrowRight size={14} />
-                                                    </div>
-                                                </div>
-                                            </motion.div>
-                                        </div>
-                                    </motion.div>
-                                );
-                            })}
-                        </AnimatePresence>
-                    </div>
                 </div>
 
-                {/* Empty State */}
+                {/* Responsive Grid */}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {filteredProjects.map((project, idx) => {
+                        const hasLive = project.liveUrl && project.liveUrl !== '#';
+                        const hasGithub = project.githubUrl && project.githubUrl !== '#';
+                        return (
+                            <motion.article
+                                key={project.slug}
+                                initial={{ opacity: 0, y: 16 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: idx * 0.04 }}
+                                className="group rounded-3xl border overflow-hidden flex flex-col hover:border-primary-500/40 transition-all shadow-sm hover:shadow-xl"
+                                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
+                            >
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedProject(project)}
+                                    className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900 text-left"
+                                    aria-label={`Preview ${project.title}`}
+                                >
+                                    <img
+                                        src={project.image}
+                                        alt={project.title}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1">
+                                        {project.status === 'Private / Academic' && <Lock size={10} />}
+                                        {project.status}
+                                    </span>
+                                </button>
+
+                                <div className="p-6 flex flex-col flex-1">
+                                    <div className="text-[11px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                                        {project.year} · {project.category === 'web' ? 'Web App' : 'Software'}
+                                    </div>
+                                    <h2 className="text-xl font-black mb-2 group-hover:text-primary-500 transition-colors" style={{ color: 'var(--text-main)' }}>
+                                        <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+                                    </h2>
+                                    <p className="text-sm leading-relaxed mb-4 line-clamp-3 flex-1" style={{ color: 'var(--text-muted)' }}>
+                                        {project.description}
+                                    </p>
+
+                                    <div className="flex flex-wrap gap-1.5 mb-5">
+                                        {project.tags.slice(0, 3).map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="text-[11px] px-2.5 py-0.5 rounded-full border"
+                                                style={{ borderColor: 'var(--border-main)', color: 'var(--text-muted)', backgroundColor: 'var(--bg-main)' }}
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    <div className="flex items-center justify-between pt-4 border-t" style={{ borderColor: 'var(--border-main)' }}>
+                                        <Link
+                                            to={`/projects/${project.slug}`}
+                                            className="text-xs font-bold uppercase tracking-wider text-primary-500 hover:text-primary-400 inline-flex items-center gap-1.5"
+                                        >
+                                            Case Study <ArrowRight size={14} />
+                                        </Link>
+
+                                        <div className="flex items-center gap-2">
+                                            {hasGithub && (
+                                                <a
+                                                    href={normalizeExternalUrl(project.githubUrl)}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    aria-label={`${project.title} GitHub repository`}
+                                                    className="w-8 h-8 rounded-lg border flex items-center justify-center hover:border-primary-500 hover:text-primary-500 transition-colors"
+                                                    style={{ borderColor: 'var(--border-main)', color: 'var(--text-muted)' }}
+                                                >
+                                                    <Github size={15} />
+                                                </a>
+                                            )}
+                                            {hasLive && (
+                                                <a
+                                                    href={normalizeExternalUrl(project.liveUrl)}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    aria-label={`Open ${project.title} live site`}
+                                                    className="w-8 h-8 rounded-lg bg-primary-600 text-white flex items-center justify-center hover:bg-primary-700 transition-colors"
+                                                >
+                                                    <ExternalLink size={15} />
+                                                </a>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            </motion.article>
+                        );
+                    })}
+                </div>
+
                 {filteredProjects.length === 0 && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        className="py-20 text-center"
-                    >
-                        <div className="text-primary-600 font-black text-xl mb-4 italic tracking-widest">NULL_RESULT_FOUND</div>
-                        <p className="text-zinc-500 text-xs uppercase tracking-widest">Adjust search protocol or filters.</p>
-                    </motion.div>
+                    <div className="py-20 text-center">
+                        <h3 className="text-xl font-black mb-2" style={{ color: 'var(--text-main)' }}>No projects found</h3>
+                        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Try a different search term or category filter.</p>
+                    </div>
                 )}
 
-                {/* Footer Action */}
-                <motion.div
-                    className="mt-20 md:mt-48 text-center p-8 md:p-20 rounded-[2.5rem] md:rounded-[5rem] border relative overflow-hidden group shadow-2xl"
+                {/* CTA */}
+                <div
+                    className="mt-20 text-center p-10 md:p-16 rounded-3xl border"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
                 >
-                    <div className="absolute inset-0 bg-primary-600/5 opacity-0 group-hover:opacity-100 transition-opacity animate-pulse" />
-                    <h3 className="text-2xl md:text-5xl font-black uppercase italic tracking-tighter mb-6 md:mb-8 relative z-10 leading-none" style={{ color: 'var(--text-main)' }}>
-                        Execute <span className="text-primary-500">New Mission</span>?
+                    <h3 className="text-2xl md:text-4xl font-black mb-4" style={{ color: 'var(--text-main)' }}>
+                        Have a project in mind?
                     </h3>
-                    <a
-                        href="/#contact"
-                        className="px-8 md:px-10 py-4 md:py-5 bg-primary-600 text-white rounded-xl md:rounded-2xl font-black text-[10px] md:text-[12px] uppercase tracking-[0.3em] inline-flex items-center gap-3 md:gap-4 hover:bg-primary-700 transition-all shadow-xl shadow-primary-600/30 active:scale-95 relative z-10"
+                    <p className="text-sm md:text-base max-w-lg mx-auto mb-8" style={{ color: 'var(--text-muted)' }}>
+                        Let's talk scope, timeline, and the right stack for your goals.
+                    </p>
+                    <Link
+                        to="/#contact"
+                        className="px-8 py-4 bg-primary-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 hover:bg-primary-700 transition-colors"
                     >
-                        Initiate Connection <ArrowRight size={18} />
-                    </a>
-                </motion.div>
+                        Start a Conversation <ArrowRight size={16} />
+                    </Link>
+                </div>
             </div>
         </div>
     );

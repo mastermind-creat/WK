@@ -38,11 +38,10 @@ const AIChatbot = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages]);
 
-    // Focus input when chat opens & clear reminder
+    // Focus input when chat opens
     useEffect(() => {
         if (isOpen) {
             inputRef.current?.focus();
-            setShowReminder(false);
         }
     }, [isOpen]);
 
@@ -73,7 +72,7 @@ const AIChatbot = () => {
         synth.cancel();
 
         // sophisticated text cleaning for speech
-        let cleanText = text
+        const cleanText = text
             // Remove markdown buttons [[Label|URL]]
             .replace(/\[\[.*?\|.*?\]\]/g, '')
             // Remove markdown bold
@@ -112,9 +111,7 @@ const AIChatbot = () => {
 
     // Replace basic markdown with styled elements and ACTION BUTTONS
     const formatMessage = (content: string) => {
-        // More resilient regex that catches [[...]], [...], or raw Label|URL
-        // Looks for patterns like [[Name|Link]] or [Name|Link] or just Name|http...
-        const parts = content.split(/(\*\*.*?\*\*|\[\[.*?\|.*?\]\]|\[.*?\|.*?\])/g);
+        const parts = content.split(/(\*\*.*?\*\*|\[\[.*?\|.*?\]\]|\[[^\]]+\]\([^)]+\)|\[.*?\|.*?\])/g);
 
         return parts.map((part, index) => {
             if (part.startsWith('**') && part.endsWith('**')) {
@@ -125,7 +122,25 @@ const AIChatbot = () => {
                 );
             }
 
-            // Handle both [[Label|Link]] and [Label|Link]
+            // Standard markdown link [Label](URL)
+            const mdLinkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+            if (mdLinkMatch) {
+                const [, label, url] = mdLinkMatch;
+                const isMailto = url.startsWith('mailto:');
+                return (
+                    <a
+                        key={index}
+                        href={url}
+                        target={isMailto ? undefined : "_blank"}
+                        rel={isMailto ? undefined : "noopener noreferrer"}
+                        className="underline font-semibold text-primary-500 hover:text-primary-400"
+                    >
+                        {label}
+                    </a>
+                );
+            }
+
+            // Action button syntax [[Label|URL]] or [Label|URL]
             if ((part.startsWith('[[') && part.endsWith(']]')) || (part.startsWith('[') && part.endsWith(']'))) {
                 const inner = part.startsWith('[[') ? part.slice(2, -2) : part.slice(1, -1);
                 const [label, url] = inner.split('|').map(s => s.trim());
@@ -431,7 +446,7 @@ If the user says they want to "hire", "contact", "start a project", or "needs he
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         exit={{ opacity: 0, x: -20, scale: 0.9 }}
                         className="fixed bottom-20 left-4 md:left-6 z-40 cursor-pointer group pointer-events-auto"
-                        onClick={() => setIsOpen(true)}
+                        onClick={() => { setIsOpen(true); setShowReminder(false); }}
                     >
                         {/* Glow Layer */}
                         <div className="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-rose-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition-opacity" />
@@ -454,6 +469,7 @@ If the user says they want to "hire", "contact", "start a project", or "needs he
 
                             <button
                                 onClick={(e) => { e.stopPropagation(); setShowReminder(false); }}
+                                aria-label="Dismiss chat reminder"
                                 className="p-1 hover:bg-white/10 rounded-lg transition-colors"
                             >
                                 <X size={12} className="text-white/40" />
@@ -468,10 +484,11 @@ If the user says they want to "hire", "contact", "start a project", or "needs he
 
             {/* Floating Chat Button - Reduced size and premium feel */}
             <motion.button
-                className="fixed bottom-6 left-6 z-50 w-12 h-12 md:w-14 md:h-14 bg-zinc-900 text-white rounded-2xl shadow-2xl flex items-center justify-center group border border-white/10 overflow-hidden"
+                aria-label={isOpen ? 'Close AI assistant' : 'Open AI assistant'}
+                className="no-print fixed bottom-6 left-6 z-50 w-12 h-12 md:w-14 md:h-14 bg-zinc-900 text-white rounded-2xl shadow-2xl flex items-center justify-center group border border-white/10 overflow-hidden"
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => setIsOpen(!isOpen)}
+                onClick={() => { setIsOpen(!isOpen); setShowReminder(false); }}
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}

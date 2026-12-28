@@ -1,7 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Briefcase, Code, Award, ArrowRight, Sparkles, ShoppingBag } from 'lucide-react';
-import { profile } from '../data/portfolio';
+import { Link } from 'react-router-dom';
+import { Briefcase, Code, Award, ArrowRight, Sparkles, ShoppingBag, GraduationCap, UserPlus } from 'lucide-react';
+import { profile, projects } from '../data/portfolio';
 import { useRef } from 'react';
+import { downloadVCard } from '../utils/contact';
 
 const Hero = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -10,309 +12,230 @@ const Hero = () => {
         offset: ["start start", "end start"]
     });
 
-    const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+    const y = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
     const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+
+    const sokomtaa = projects[0];
+    const lms = projects[1];
 
     return (
         <section
             ref={containerRef}
             id="home"
-            className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+            className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16"
             style={{ backgroundColor: 'var(--bg-main)' }}
         >
             {/* Parallax Background Layers */}
-            <motion.div
-                className="absolute inset-0 z-0"
-                style={{ y }}
-            >
-                {/* Animated Gradient Orbs */}
+            <motion.div className="absolute inset-0 z-0 pointer-events-none" style={{ y }}>
                 <motion.div
-                    className="absolute top-20 left-10 w-96 h-96 bg-primary-600/20 rounded-full blur-[120px]"
-                    animate={{
-                        scale: [1, 1.2, 1],
-                        opacity: [0.3, 0.5, 0.3],
-                    }}
-                    transition={{
-                        duration: 8,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                    }}
+                    className="absolute top-20 left-10 w-96 h-96 bg-primary-600/15 rounded-full blur-[120px]"
+                    animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
+                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
                 />
                 <motion.div
-                    className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-rose-500/15 rounded-full blur-[140px]"
-                    animate={{
-                        scale: [1.2, 1, 1.2],
-                        opacity: [0.2, 0.4, 0.2],
-                    }}
-                    transition={{
-                        duration: 10,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: 1
-                    }}
+                    className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-rose-500/10 rounded-full blur-[140px]"
+                    animate={{ scale: [1.15, 1, 1.15], opacity: [0.2, 0.4, 0.2] }}
+                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                 />
-
-                {/* Grain Texture */}
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.015] dark:opacity-[0.03] pointer-events-none mix-blend-overlay" />
-
-                {/* Grid Pattern */}
-                <div className="absolute inset-0 bg-[linear-gradient(var(--border-subtle)_1px,transparent_1px),linear-gradient(90deg,var(--border-subtle)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-20" />
+                <div className="absolute inset-0 bg-[linear-gradient(var(--border-subtle)_1px,transparent_1px),linear-gradient(90deg,var(--border-subtle)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-30" />
             </motion.div>
 
-            <motion.div
-                className="container-custom relative z-10"
-                style={{ opacity }}
-            >
-                <div className="flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-24">
+            <motion.div className="container-custom relative z-10" style={{ opacity }}>
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-14 lg:gap-20">
                     {/* Content Column */}
                     <motion.div
                         className="flex-1 text-center lg:text-left max-w-3xl"
-                        initial={{ opacity: 0, y: 40 }}
+                        initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        {/* Status Badge */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: 0.3, duration: 0.5 }}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass border mb-8"
-                            style={{ borderColor: 'var(--primary-main)' }}
+                        {/* Availability Badge */}
+                        <div
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border mb-7"
+                            style={{ borderColor: 'var(--border-main)' }}
                         >
-                            <motion.div
-                                animate={{ scale: [1, 1.2, 1] }}
-                                transition={{ duration: 2, repeat: Infinity }}
-                                className="w-2 h-2 rounded-full bg-primary-500 shadow-glow"
-                            />
-                            <span className="text-xs font-black uppercase tracking-[0.2em] text-primary-500">
-                                Available for Projects
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="text-xs font-bold uppercase tracking-wider text-primary-500">
+                                Available for Projects & Roles
                             </span>
-                        </motion.div>
+                        </div>
 
-                        {/* Main Heading */}
-                        <motion.h1
-                            className="mb-6 md:mb-8"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.4, duration: 0.8 }}
-                        >
-                            <span className="block text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-black leading-[0.95] tracking-tighter mb-2 md:mb-4" style={{ color: 'var(--text-main)' }}>
+                        {/* Heading */}
+                        <h1 className="mb-6">
+                            <span
+                                className="block text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black leading-[0.98] tracking-tight mb-2"
+                                style={{ color: 'var(--text-main)' }}
+                            >
                                 Engineering
                             </span>
-                            <span className="block text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-black leading-[0.95] tracking-tighter gradient-text">
+                            <span className="block text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black leading-[0.98] tracking-tight gradient-text">
                                 Digital Excellence
                             </span>
-                        </motion.h1>
+                        </h1>
 
                         {/* Description */}
-                        <motion.p
-                            className="text-sm sm:text-base lg:text-xl mb-8 md:mb-12 max-w-xl mx-auto lg:mx-0 leading-relaxed px-2 md:px-0"
+                        <p
+                            className="text-sm sm:text-base lg:text-xl mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed"
                             style={{ color: 'var(--text-muted)' }}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.6, duration: 0.8 }}
                         >
-                            I'm <span className="font-bold text-primary-500">{profile.name}</span>, a high-performance{' '}
+                            I'm <span className="font-bold text-primary-500">{profile.name}</span>, a{' '}
                             <span className="font-semibold" style={{ color: 'var(--text-main)' }}>
-                                {profile.role.split('|')[0].trim()}
-                            </span>
-                            {' '}crafting award-worthy digital experiences with precision and artistry.
-                        </motion.p>
+                                full-stack web developer & graphic designer
+                            </span>{' '}
+                            in {profile.location} building fast web apps, custom software, and memorable brand identities.
+                        </p>
 
-                        {/* CTA Buttons */}
-                        <motion.div
-                            className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 md:gap-4"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.8, duration: 0.8 }}
-                        >
-                            <motion.a
+                        {/* CTAs */}
+                        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                            <a
                                 href="#contact"
-                                className="group relative px-6 md:px-8 py-3.5 md:py-4 bg-primary-600 text-white font-bold text-xs md:text-sm uppercase tracking-wider rounded-xl md:rounded-2xl overflow-hidden shadow-premium transition-smooth hover:shadow-glow w-full sm:w-auto"
-                                whileHover={{ scale: 1.02, y: -2 }}
-                                whileTap={{ scale: 0.98 }}
+                                className="group px-7 py-3.5 bg-primary-600 text-white font-bold text-xs md:text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-primary-600/20 hover:bg-primary-700 transition-colors w-full sm:w-auto inline-flex items-center justify-center gap-2"
                             >
-                                <span className="relative z-10 flex items-center justify-center gap-2">
-                                    Start a Project
-                                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                                </span>
-                                <div className="absolute inset-0 bg-gradient-to-r from-primary-700 to-rose-600 opacity-0 group-hover:opacity-100 transition-opacity" />
-                            </motion.a>
+                                Start a Project
+                                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                            </a>
 
-                            <motion.a
-                                href="#projects"
-                                className="group px-6 md:px-8 py-3.5 md:py-4 glass font-bold text-xs md:text-sm uppercase tracking-wider rounded-xl md:rounded-2xl transition-smooth hover:border-primary-500/50 w-full sm:w-auto"
+                            <Link
+                                to="/projects"
+                                className="group px-7 py-3.5 glass font-bold text-xs md:text-sm uppercase tracking-wider rounded-xl hover:border-primary-500/50 transition-colors w-full sm:w-auto inline-flex items-center justify-center gap-2"
                                 style={{ color: 'var(--text-main)' }}
-                                whileHover={{ scale: 1.02, y: -2 }}
-                                whileTap={{ scale: 0.98 }}
                             >
-                                <span className="flex items-center justify-center gap-2">
-                                    View Portfolio
-                                    <Sparkles size={16} className="group-hover:rotate-12 transition-transform" />
-                                </span>
-                            </motion.a>
-                        </motion.div>
+                                View Projects
+                                <Sparkles size={16} className="text-primary-500 group-hover:rotate-12 transition-transform" />
+                            </Link>
+
+                            <button
+                                type="button"
+                                onClick={downloadVCard}
+                                className="px-5 py-3.5 rounded-xl border font-bold text-xs uppercase tracking-wider hover:border-primary-500/50 transition-colors w-full sm:w-auto inline-flex items-center justify-center gap-2"
+                                style={{ borderColor: 'var(--border-main)', color: 'var(--text-muted)', backgroundColor: 'var(--bg-surface)' }}
+                            >
+                                <UserPlus size={15} /> Save Contact
+                            </button>
+                        </div>
 
                         {/* Stats Row */}
-                        <motion.div
-                            className="grid grid-cols-3 gap-3 md:gap-6 mt-12 md:mt-16 pt-8 md:pt-12 border-t"
+                        <div
+                            className="grid grid-cols-3 gap-4 md:gap-6 mt-12 pt-8 border-t"
                             style={{ borderColor: 'var(--border-main)' }}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 1, duration: 0.8 }}
                         >
                             {[
-                                { icon: Code, label: 'Projects', value: '50+' },
-                                { icon: Award, label: 'Awards', value: '5+' },
-                                { icon: Briefcase, label: 'Experience', value: '5Y+' },
-                            ].map((stat, idx) => (
-                                <motion.div
-                                    key={stat.label}
-                                    className="text-center"
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 1.2 + idx * 0.1 }}
-                                >
-                                    <stat.icon className="w-4 h-4 md:w-6 md:h-6 mx-auto mb-2 md:mb-3 text-primary-500" />
-                                    <div className="text-lg md:text-3xl font-black mb-0.5 md:mb-1" style={{ color: 'var(--text-main)' }}>
+                                { icon: Code, label: 'Shipped Systems', value: `${projects.length}+` },
+                                { icon: Award, label: 'Awards & Certs', value: `${profile.awards.length}` },
+                                { icon: Briefcase, label: 'Years Designing', value: '5+' },
+                            ].map((stat) => (
+                                <div key={stat.label} className="text-center lg:text-left">
+                                    <stat.icon className="w-5 h-5 mx-auto lg:mx-0 mb-2 text-primary-500" />
+                                    <div className="text-xl md:text-3xl font-black mb-0.5" style={{ color: 'var(--text-main)' }}>
                                         {stat.value}
                                     </div>
-                                    <div className="text-[8px] md:text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                                    <div className="text-[10px] md:text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                                         {stat.label}
                                     </div>
-                                </motion.div>
+                                </div>
                             ))}
-                        </motion.div>
+                        </div>
                     </motion.div>
 
-                    {/* Visual Column - Featured Systems Dashboard Collage */}
+                    {/* Visual Column - Real Featured Case Studies */}
                     <motion.div
-                        className="flex-1 block relative mt-20 lg:mt-0 scale-75 md:scale-90 lg:scale-100 origin-center"
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1 }}
+                        className="flex-1 w-full max-w-md lg:max-w-lg relative mt-6 lg:mt-0"
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.15 }}
                     >
-                        <div className="relative group">
-                            {/* Dashboard Background */}
-                            <div className="absolute inset-0 bg-primary-600/5 blur-[80px] rounded-full scale-110 pointer-events-none" />
+                        <div className="relative">
+                            <div className="absolute inset-0 bg-primary-600/10 blur-[80px] rounded-full pointer-events-none" />
 
-                            {/* Primary Featured: Sokomtaa */}
-                            <motion.div
-                                className="relative z-20 glass rounded-[2.3rem] p-7 md:p-9 shadow-premium border border-white/10 dark:border-white/10 border-black/5 overflow-hidden"
-                                style={{ backgroundColor: 'var(--bg-surface)' }}
-                                whileHover={{ y: -5, rotateY: 5 }}
+                            {/* Primary Featured Card: Sokomtaa */}
+                            <Link
+                                to={`/projects/${sokomtaa.slug}`}
+                                className="block relative z-20 glass rounded-[2rem] p-7 md:p-8 shadow-premium border transition-transform hover:-translate-y-1"
+                                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
                             >
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-primary-600/10 rounded-full blur-3xl pointer-events-none" />
-
-                                <div className="relative z-10">
-                                    <div className="flex items-center gap-4 mb-6">
-                                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-600 to-rose-600 flex items-center justify-center text-white shadow-glow">
-                                            <ShoppingBag size={28} />
+                                <div className="flex items-center justify-between gap-4 mb-5">
+                                    <div className="flex items-center gap-3.5">
+                                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-600 to-rose-600 flex items-center justify-center text-white shadow-lg">
+                                            <ShoppingBag size={24} />
                                         </div>
                                         <div>
-                                            <h3 className="text-xl md:text-2xl font-black tracking-tight" style={{ color: 'var(--text-main)' }}>Sokomtaa</h3>
-                                            <div className="flex items-center gap-2">
-                                                <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-                                                <span className="text-[8px] md:text-[10px] font-black uppercase" style={{ color: 'var(--text-muted)' }}>Neighborhood Marketplace</span>
+                                            <h3 className="text-xl font-black tracking-tight" style={{ color: 'var(--text-main)' }}>
+                                                {sokomtaa.title}
+                                            </h3>
+                                            <div className="flex items-center gap-1.5">
+                                                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
+                                                <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                                                    Live · Marketplace
+                                                </span>
                                             </div>
                                         </div>
                                     </div>
-
-                                    <p className="text-sm leading-relaxed mb-8 font-medium" style={{ color: 'var(--text-muted)' }}>
-                                        Discover local traders, browse fresh produce, reserve items instantly, and pay securely via M-Pesa. Your entire neighbourhood market in your pocket.
-                                    </p>
-
-                                    <div className="flex flex-wrap gap-2 mb-8">
-                                        {['Next.js', 'Laravel', 'Tailwind', 'M-Pesa'].map((tech) => (
-                                            <span key={tech} className="px-3 py-1 rounded-full text-[8px] md:text-[9px] font-black uppercase tracking-widest bg-white/5 dark:bg-white/5 bg-black/5 text-primary-400 border border-white/5">
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    <div className="flex items-center justify-between pt-6 border-t border-white/10 dark:border-white/10 border-black/5">
-                                        <div className="flex -space-x-3">
-                                            {[1, 2, 3].map((i) => (
-                                                <div key={i} className="w-7 h-7 md:w-8 md:h-8 rounded-full border-2 border-zinc-200 dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center overflow-hidden">
-                                                    <img src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="user" className="w-full h-full object-cover opacity-60 dark:opacity-60" />
-                                                </div>
-                                            ))}
-                                            <div className="w-7 h-7 md:w-8 md:h-8 rounded-full border-2 border-zinc-200 dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-[9px] md:text-[10px] font-bold" style={{ color: 'var(--text-muted)' }}>
-                                                +1k
-                                            </div>
-                                        </div>
-                                        <span className="text-[9px] font-black uppercase tracking-tighter" style={{ color: 'var(--text-muted)' }}>Active Vendors</span>
-                                    </div>
+                                    <ArrowRight size={18} className="text-primary-500 shrink-0" />
                                 </div>
-                            </motion.div>
 
-                            {/* Secondary Featured: Kodiero Business Center */}
-                            <motion.div
-                                className="absolute -bottom-8 -left-10 z-30 glass rounded-3xl p-5 md:p-6 shadow-2xl border border-white/10 dark:border-white/10 border-black/5 w-60 md:w-64"
-                                style={{ backgroundColor: 'var(--bg-surface)' }}
-                                animate={{ y: [0, -10, 0] }}
-                                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                                whileHover={{ scale: 1.05 }}
+                                <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--text-muted)' }}>
+                                    {sokomtaa.description}
+                                </p>
+
+                                <div className="flex flex-wrap gap-2 mb-6">
+                                    {sokomtaa.tags.map((tech) => (
+                                        <span
+                                            key={tech}
+                                            className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border"
+                                            style={{
+                                                backgroundColor: 'var(--bg-elevated)',
+                                                borderColor: 'var(--border-main)',
+                                                color: 'var(--text-main)',
+                                            }}
+                                        >
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <div
+                                    className="flex items-center justify-between pt-4 border-t text-xs font-bold"
+                                    style={{ borderColor: 'var(--border-main)' }}
+                                >
+                                    <span className="text-primary-500">Read Case Study</span>
+                                    <span style={{ color: 'var(--text-muted)' }}>2026 TVET Fair · 2nd Place</span>
+                                </div>
+                            </Link>
+
+                            {/* Secondary Featured Card: Masomo Bora LMS */}
+                            <Link
+                                to={`/projects/${lms.slug}`}
+                                className="block mt-4 sm:mt-0 sm:absolute sm:-bottom-10 sm:-left-8 z-30 glass rounded-2xl p-4 shadow-xl border sm:w-64 hover:-translate-y-1 transition-transform"
+                                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
                             >
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-primary-600 flex items-center justify-center text-white">
-                                        <Briefcase size={20} />
+                                <div className="flex items-center gap-3">
+                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-primary-600 flex items-center justify-center text-white shrink-0">
+                                        <GraduationCap size={20} />
                                     </div>
-                                    <div>
-                                        <h4 className="text-sm font-black" style={{ color: 'var(--text-main)' }}>Kodiero Center</h4>
-                                        <p className="text-[9px] font-bold" style={{ color: 'var(--text-muted)' }}>Corporate Architecture</p>
+                                    <div className="min-w-0">
+                                        <h4 className="text-sm font-black truncate" style={{ color: 'var(--text-main)' }}>
+                                            {lms.title}
+                                        </h4>
+                                        <p className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                                            React · Laravel · Live
+                                        </p>
                                     </div>
                                 </div>
-                                <div className="h-1.5 w-full bg-black/5 dark:bg-white/5 rounded-full overflow-hidden">
-                                    <motion.div
-                                        className="h-full bg-primary-500"
-                                        initial={{ width: 0 }}
-                                        animate={{ width: "94%" }}
-                                        transition={{ duration: 2, delay: 1 }}
-                                    />
-                                </div>
-                                <div className="mt-2 flex justify-between">
-                                    <span className="text-[8px] font-black" style={{ color: 'var(--text-muted)' }}>OPERATIONAL</span>
-                                    <span className="text-[8px] font-black text-primary-500 tracking-widest">94%</span>
-                                </div>
-                            </motion.div>
+                            </Link>
 
-                            {/* Status Badge */}
-                            <motion.div
-                                className="absolute -top-6 -right-6 z-30 glass rounded-2xl px-5 py-2.5 shadow-xl border border-primary-500/20"
-                                animate={{ scale: [1, 1.05, 1] }}
-                                transition={{ duration: 3, repeat: Infinity }}
+                            {/* Award Badge (High Contrast in Both Themes) */}
+                            <div
+                                className="hidden sm:flex items-center gap-2 absolute -top-5 -right-4 z-30 rounded-2xl px-4 py-2 shadow-xl border"
+                                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--primary-main)' }}
                             >
-                                <div className="flex items-center gap-2">
-                                    <Sparkles className="w-4 h-4 text-primary-500 animate-spin-slow" />
-                                    <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white">System Verified</span>
-                                </div>
-                            </motion.div>
+                                <Award className="w-4 h-4 text-primary-500" />
+                                <span className="text-[10px] font-black uppercase tracking-wider" style={{ color: 'var(--text-main)' }}>
+                                    TVET Fair Winner
+                                </span>
+                            </div>
                         </div>
                     </motion.div>
                 </div>
-            </motion.div>
-
-            {/* Scroll Indicator */}
-            <motion.div
-                className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.5, duration: 0.8 }}
-            >
-                <motion.div
-                    className="w-6 h-10 rounded-full border-2 flex items-start justify-center p-2"
-                    style={{ borderColor: 'var(--border-main)' }}
-                    animate={{ y: [0, 8, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                >
-                    <motion.div
-                        className="w-1.5 h-1.5 rounded-full bg-primary-500"
-                        animate={{ opacity: [1, 0.3, 1] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                    />
-                </motion.div>
             </motion.div>
         </section>
     );

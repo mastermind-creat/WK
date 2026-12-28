@@ -1,51 +1,47 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     User, Globe, Briefcase, Trophy, Users, Download, Award,
-    Quote, Lightbulb, GraduationCap
+    Quote, Lightbulb, GraduationCap, Printer, X, Mail, Phone, MapPin, UserPlus
 } from 'lucide-react';
-import { profile } from '../data/portfolio';
+import { profile, skills } from '../data/portfolio';
+import { downloadVCard } from '../utils/contact';
 
 const About = () => {
+    const [showCvModal, setShowCvModal] = useState(false);
+
+    useEffect(() => {
+        if (!showCvModal) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setShowCvModal(false);
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [showCvModal]);
+
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
             opacity: 1,
-            transition: { staggerChildren: 0.1 }
+            transition: { staggerChildren: 0.08 }
         }
     };
 
     const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 18 },
         visible: { opacity: 1, y: 0 }
     };
 
     return (
         <section id="about" className="section-padding relative overflow-hidden" style={{ backgroundColor: 'var(--bg-main)' }}>
-            {/* Background Layer */}
-            <div className="absolute inset-0 z-0">
-                {/* Dark Mode: Tech GIF */}
-                <div
-                    className="absolute inset-0 bg-cover bg-center opacity-[0.10] hidden dark:block pointer-events-none mix-blend-luminosity"
-                    style={{ backgroundImage: "url('https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aWNyYTYyemxwNDc3aTVtNTRqbWdhd3N4bmI5YmEwZTlxcXN1aGI4ciZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/lnfzT3k8g7wpG/giphy.gif')" }}
-                />
-
-                {/* Light Mode: Subtle Digital Grid */}
-                <div
-                    className="absolute inset-0 opacity-[0.03] dark:hidden block pointer-events-none"
-                    style={{
-                        backgroundImage: "url('https://www.transparenttextures.com/patterns/cubes.png')",
-                        backgroundSize: '40px'
-                    }}
-                />
-
-                {/* Theme-Adaptive Gradient Overlay */}
-                <div
-                    className="absolute inset-0 pointer-events-none"
-                    style={{
-                        background: 'linear-gradient(to bottom, var(--bg-main) 0%, rgba(var(--bg-main-rgb), 0.85) 50%, var(--bg-main) 100%)'
-                    }}
-                />
-            </div>
+            {/* Clean CSS-only subtle background */}
+            <div
+                className="no-print absolute inset-0 z-0 pointer-events-none opacity-40"
+                style={{
+                    backgroundImage:
+                        'radial-gradient(circle at 20% 20%, rgba(225, 29, 72, 0.06), transparent 45%), radial-gradient(circle at 80% 80%, rgba(225, 29, 72, 0.05), transparent 45%)',
+                }}
+            />
 
             <div className="container-custom relative z-10">
                 {/* Header */}
@@ -55,89 +51,122 @@ const About = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full glass border border-white/10 mb-4 md:mb-6">
+                    <div
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border mb-4"
+                        style={{ borderColor: 'var(--border-main)' }}
+                    >
                         <User className="w-3.5 h-3.5 text-primary-500" />
-                        <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-white/60" style={{ color: 'var(--text-muted)' }}>Profile & History</span>
+                        <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
+                            Profile & Background
+                        </span>
                     </div>
-                    <h2 className="text-3xl md:text-6xl font-black gradient-text tracking-tight">The Full Story</h2>
+                    <h2 className="text-3xl md:text-5xl font-black gradient-text tracking-tight">About Me</h2>
                 </motion.div>
 
                 {/* Bento Grid Layout */}
                 <motion.div
-                    className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-6 auto-rows-auto"
+                    className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5 md:gap-6"
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
                 >
-                    {/* [TILE A] Identity Core - Large (Spans 6 cols on LG) */}
+                    {/* Identity Card */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-6 lg:col-span-8 glass rounded-3xl md:rounded-[2.5rem] p-5 md:p-8 border hover:border-primary-500/30 transition-colors relative overflow-hidden group"
+                        className="md:col-span-6 lg:col-span-8 glass rounded-3xl p-6 md:p-8 border hover:border-primary-500/30 transition-colors relative overflow-hidden group"
                         style={{ borderColor: 'var(--border-main)' }}
                     >
-                        <div className="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-primary-600/10 rounded-full blur-[60px] md:blur-[80px] group-hover:bg-primary-600/20 transition-colors" />
-                        <div className="relative z-10 flex flex-col md:flex-row gap-5 md:gap-8 items-start">
-                            {/* Avatar */}
+                        <div className="relative z-10 flex flex-col sm:flex-row gap-6 items-start">
                             <div className="relative shrink-0">
-                                <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl md:rounded-3xl overflow-hidden border-2 shadow-2xl rotate-3 group-hover:rotate-0 transition-transform duration-500" style={{ borderColor: 'var(--border-main)' }}>
-                                    <img src={profile.avatar || "/images/profile.jpg"} alt={profile.name} className="w-full h-full object-cover" />
+                                <div
+                                    className="w-24 h-24 md:w-32 md:h-32 rounded-2xl overflow-hidden border-2 shadow-xl"
+                                    style={{ borderColor: 'var(--border-main)' }}
+                                >
+                                    <img
+                                        src={profile.avatar}
+                                        alt={profile.name}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover"
+                                    />
                                 </div>
-                                <div className="absolute -bottom-2 -right-2 bg-white text-black font-black text-[8px] md:text-xs px-2 md:px-3 py-0.5 md:py-1 rounded-full uppercase tracking-wider shadow-lg">
-                                    Designer
+                                <div className="absolute -bottom-2 -right-2 bg-primary-600 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow">
+                                    Kisumu, KE
                                 </div>
                             </div>
 
-                            {/* Bio */}
                             <div className="space-y-3 md:space-y-4">
                                 <div>
-                                    <h3 className="text-xl md:text-3xl font-black mb-1 md:mb-2" style={{ color: 'var(--text-main)' }}>{profile.name}</h3>
-                                    <p className="text-primary-500 font-bold uppercase tracking-wider text-[10px] md:text-sm">{profile.role}</p>
+                                    <h3 className="text-2xl md:text-3xl font-black mb-1" style={{ color: 'var(--text-main)' }}>
+                                        {profile.name}
+                                    </h3>
+                                    <p className="text-primary-500 font-bold uppercase tracking-wider text-xs">
+                                        {profile.role}
+                                    </p>
                                 </div>
-                                <p className="leading-relaxed text-sm md:text-lg" style={{ color: 'var(--text-muted)' }}>
+                                <p className="leading-relaxed text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
                                     {profile.about}
                                 </p>
-                                <motion.a
-                                    href={profile.resumeUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 text-[10px] md:text-sm font-bold border-b border-primary-500 text-primary-500 pb-0.5 hover:text-primary-400 transition-colors"
-                                    whileHover={{ x: 5 }}
-                                >
-                                    Download Full CV <Download size={12} className="md:w-[14px]" />
-                                </motion.a>
+                                <div className="flex flex-wrap items-center gap-3 pt-1">
+                                    <a
+                                        href={profile.resumeUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-primary-700 transition-colors"
+                                    >
+                                        <Download size={14} /> Download CV
+                                    </a>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowCvModal(true)}
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-bold uppercase tracking-wider hover:border-primary-500 transition-colors"
+                                        style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-surface)' }}
+                                    >
+                                        <Printer size={14} /> Printable CV
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={downloadVCard}
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-bold uppercase tracking-wider hover:border-primary-500 transition-colors"
+                                        style={{ borderColor: 'var(--border-main)', color: 'var(--text-muted)', backgroundColor: 'var(--bg-surface)' }}
+                                    >
+                                        <UserPlus size={14} /> Save Contact
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </motion.div>
 
-                    {/* [TILE B] Spec Sheet - Compact (Spans 4 cols on LG) */}
+                    {/* Quick Facts */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-6 lg:col-span-4 glass rounded-3xl md:rounded-[2.5rem] p-5 md:p-8 border flex flex-col justify-center"
+                        className="md:col-span-6 lg:col-span-4 glass rounded-3xl p-6 md:p-8 border flex flex-col justify-center"
                         style={{ borderColor: 'var(--border-main)' }}
                     >
-                        <h4 className="font-black uppercase tracking-widest text-[10px] mb-4 md:mb-6" style={{ color: 'var(--text-muted)' }}>System Specs</h4>
-                        <div className="space-y-4 md:space-y-6">
-                            <div className="flex items-start gap-3 md:gap-4">
-                                <Globe className="text-primary-500 shrink-0" size={18} />
+                        <h4 className="font-black uppercase tracking-widest text-xs mb-5" style={{ color: 'var(--text-muted)' }}>
+                            Quick Details
+                        </h4>
+                        <div className="space-y-4">
+                            <div className="flex items-start gap-3">
+                                <Globe className="text-primary-500 shrink-0 mt-0.5" size={18} />
                                 <div>
-                                    <div className="text-[8px] md:text-xs uppercase font-bold" style={{ color: 'var(--text-muted)' }}>Location</div>
-                                    <div className="text-xs md:text-base font-medium" style={{ color: 'var(--text-main)' }}>{profile.location}</div>
+                                    <div className="text-[11px] uppercase font-bold" style={{ color: 'var(--text-muted)' }}>Location</div>
+                                    <div className="text-sm md:text-base font-semibold" style={{ color: 'var(--text-main)' }}>{profile.location}</div>
                                 </div>
                             </div>
-                            <div className="flex items-start gap-3 md:gap-4">
-                                <Users className="text-primary-500 shrink-0" size={18} />
+                            <div className="flex items-start gap-3">
+                                <Users className="text-primary-500 shrink-0 mt-0.5" size={18} />
                                 <div>
-                                    <div className="text-[8px] md:text-xs uppercase font-bold" style={{ color: 'var(--text-muted)' }}>Languages</div>
-                                    <div className="text-xs md:text-base font-medium" style={{ color: 'var(--text-main)' }}>{profile.languages.join(" / ")}</div>
+                                    <div className="text-[11px] uppercase font-bold" style={{ color: 'var(--text-muted)' }}>Languages</div>
+                                    <div className="text-sm md:text-base font-semibold" style={{ color: 'var(--text-main)' }}>{profile.languages.join(" / ")}</div>
                                 </div>
                             </div>
-                            <div className="flex items-start gap-3 md:gap-4">
-                                <Briefcase className="text-primary-500 shrink-0" size={18} />
+                            <div className="flex items-start gap-3">
+                                <Briefcase className="text-primary-500 shrink-0 mt-0.5" size={18} />
                                 <div>
-                                    <div className="text-[8px] md:text-xs uppercase font-bold" style={{ color: 'var(--text-muted)' }}>Availability</div>
-                                    <div className="text-[10px] md:text-base text-green-500 font-medium flex items-center gap-1.5 md:gap-2">
-                                        <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-green-500 animate-pulse" />
+                                    <div className="text-[11px] uppercase font-bold" style={{ color: 'var(--text-muted)' }}>Availability</div>
+                                    <div className="text-sm md:text-base text-emerald-500 font-semibold flex items-center gap-2">
+                                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                                         Open for Work
                                     </div>
                                 </div>
@@ -145,25 +174,34 @@ const About = () => {
                         </div>
                     </motion.div>
 
-                    {/* [TILE C] Command Log - Experience (Vertical Timeline - Spans 4 cols, 2 rows height) */}
+                    {/* Experience Timeline */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-6 lg:col-span-4 lg:row-span-2 glass rounded-3xl md:rounded-[2.5rem] p-5 md:p-8 border relative overflow-hidden flex flex-col"
+                        className="md:col-span-6 lg:col-span-4 lg:row-span-2 glass rounded-3xl p-6 md:p-8 border flex flex-col"
                         style={{ borderColor: 'var(--border-main)' }}
                     >
-                        <div className="flex items-center gap-2 md:gap-3 mb-6 md:mb-8">
+                        <div className="flex items-center gap-2.5 mb-6">
                             <Briefcase className="text-primary-500" size={18} />
-                            <h3 className="text-base md:text-xl font-black" style={{ color: 'var(--text-main)' }}>Experience Log</h3>
+                            <h3 className="text-lg font-black" style={{ color: 'var(--text-main)' }}>Experience</h3>
                         </div>
 
-                        <div className="relative space-y-6 md:space-y-8 pl-6 md:pl-8 border-l ml-2" style={{ borderColor: 'var(--border-main)' }}>
-                            {profile.experience.map((job, idx) => (
-                                <div key={idx} className="relative group">
-                                    <div className="absolute -left-[29px] md:-left-[37px] top-1 w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-zinc-500/20 border md:border-2 border-primary-500 group-hover:scale-125 transition-transform" />
-                                    <h4 className="font-bold text-[11px] md:text-sm leading-tight group-hover:text-primary-500 transition-colors" style={{ color: 'var(--text-main)' }}>{job.title}</h4>
-                                    <div className="text-[9px] md:text-xs font-mono mb-0.5 md:mb-1" style={{ color: 'var(--text-muted)' }}>{job.period}</div>
-                                    <div className="text-[9px] md:text-xs uppercase tracking-wider mb-1 md:mb-2 opacity-80" style={{ color: 'var(--text-main)' }}>{job.company}</div>
-                                    <p className="text-[10px] md:text-xs leading-relaxed line-clamp-2 md:line-clamp-3 group-hover:line-clamp-none transition-all" style={{ color: 'var(--text-muted)' }}>
+                        <div className="relative space-y-6 pl-6 border-l ml-1.5" style={{ borderColor: 'var(--border-main)' }}>
+                            {profile.experience.map((job) => (
+                                <div key={`${job.title}-${job.company}`} className="relative group">
+                                    <div
+                                        className="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-primary-500 transition-transform group-hover:scale-125"
+                                        style={{ backgroundColor: 'var(--bg-main)' }}
+                                    />
+                                    <h4 className="font-bold text-sm leading-tight group-hover:text-primary-500 transition-colors" style={{ color: 'var(--text-main)' }}>
+                                        {job.title}
+                                    </h4>
+                                    <div className="text-[11px] font-mono mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                                        {job.period}
+                                    </div>
+                                    <div className="text-xs font-semibold text-primary-500/90 mb-1">
+                                        {job.company}
+                                    </div>
+                                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                                         {job.description}
                                     </p>
                                 </div>
@@ -171,101 +209,130 @@ const About = () => {
                         </div>
                     </motion.div>
 
-                    {/* [TILE D] Knowledge Base - Education (Spans 4 cols) */}
+                    {/* Education */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-3 lg:col-span-4 glass rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-8 border"
+                        className="md:col-span-3 lg:col-span-4 glass rounded-3xl p-6 md:p-8 border"
                         style={{ borderColor: 'var(--border-main)' }}
                     >
-                        <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-6">
+                        <div className="flex items-center gap-2.5 mb-5">
                             <GraduationCap className="text-primary-500" size={18} />
-                            <h3 className="text-sm md:text-lg font-black" style={{ color: 'var(--text-main)' }}>Academia</h3>
+                            <h3 className="text-lg font-black" style={{ color: 'var(--text-main)' }}>Education & Training</h3>
                         </div>
-                        <div className="space-y-3 md:space-y-4">
-                            {profile.education.map((edu, idx) => (
-                                <div key={idx} className="rounded-xl md:rounded-2xl p-3 md:p-4 border transition-colors hover:border-primary-500/30" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}>
-                                    <div className="font-bold text-[11px] md:text-sm mb-1" style={{ color: 'var(--text-main)' }}>{edu.degree}</div>
-                                    <div className="flex justify-between items-end">
-                                        <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{edu.institution}</div>
-                                        <div className="text-[8px] md:text-[10px] bg-primary-500/10 text-primary-500 px-1.5 md:px-2 py-0.5 rounded uppercase font-bold">{edu.period.split(' ')[0]}</div>
+                        <div className="space-y-3">
+                            {profile.education.map((edu) => (
+                                <div
+                                    key={edu.degree}
+                                    className="rounded-2xl p-3.5 border hover:border-primary-500/30 transition-colors"
+                                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
+                                >
+                                    <div className="font-bold text-xs md:text-sm mb-1" style={{ color: 'var(--text-main)' }}>
+                                        {edu.degree}
+                                    </div>
+                                    <div className="flex justify-between items-end gap-2">
+                                        <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                                            {edu.institution}
+                                        </div>
+                                        <div className="text-[10px] bg-primary-500/10 text-primary-500 px-2 py-0.5 rounded-md font-bold shrink-0">
+                                            {edu.period.split(' ')[0]}
+                                        </div>
                                     </div>
                                 </div>
                             ))}
                         </div>
                     </motion.div>
 
-                    {/* [TILE E] Achievements - Leadership & Awards (Spans 4 cols) */}
+                    {/* Awards & Leadership */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-3 lg:col-span-4 glass rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-8 border"
+                        className="md:col-span-3 lg:col-span-4 glass rounded-3xl p-6 md:p-8 border"
                         style={{ borderColor: 'var(--border-main)' }}
                     >
-                        <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-6">
+                        <div className="flex items-center gap-2.5 mb-5">
                             <Trophy className="text-primary-500" size={18} />
-                            <h3 className="text-sm md:text-lg font-black" style={{ color: 'var(--text-main)' }}>Trophies</h3>
+                            <h3 className="text-lg font-black" style={{ color: 'var(--text-main)' }}>Awards & Leadership</h3>
                         </div>
-                        <div className="space-y-3 md:space-y-4">
-                            {profile.awards.map((award, idx) => (
-                                <div key={idx} className="flex gap-2 md:gap-3 items-center">
-                                    <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500 shrink-0">
-                                        <Award size={12} className="md:w-[14px]" />
+                        <div className="space-y-3">
+                            {profile.awards.map((award) => (
+                                <div key={`${award.title}-${award.year}`} className="flex gap-3 items-start">
+                                    <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500 shrink-0">
+                                        <Award size={15} />
                                     </div>
                                     <div className="min-w-0">
-                                        <div className="font-bold text-[10px] md:text-xs truncate" style={{ color: 'var(--text-main)' }}>{award.title}</div>
-                                        <div className="text-[8px] md:text-[10px]" style={{ color: 'var(--text-muted)' }}>{award.year}</div>
+                                        <div className="font-bold text-xs leading-snug" style={{ color: 'var(--text-main)' }}>
+                                            {award.title}
+                                        </div>
+                                        <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                                            {award.subtitle} · {award.year}
+                                        </div>
                                     </div>
                                 </div>
                             ))}
-                            {profile.leadership.map((lead, idx) => (
-                                <div key={idx} className="flex gap-2 md:gap-3 items-center pt-2 md:pt-2 border-t" style={{ borderColor: 'var(--border-main)' }}>
-                                    <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500 shrink-0">
-                                        <Users size={12} className="md:w-[14px]" />
+                            {profile.leadership.map((lead) => (
+                                <div
+                                    key={lead.title}
+                                    className="flex gap-3 items-start pt-2.5 border-t"
+                                    style={{ borderColor: 'var(--border-main)' }}
+                                >
+                                    <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500 shrink-0">
+                                        <Users size={15} />
                                     </div>
                                     <div className="min-w-0">
-                                        <div className="font-bold text-[10px] md:text-xs truncate" style={{ color: 'var(--text-main)' }}>{lead.title}</div>
-                                        <div className="text-[8px] md:text-[10px]" style={{ color: 'var(--text-muted)' }}>Leadership</div>
+                                        <div className="font-bold text-xs leading-snug" style={{ color: 'var(--text-main)' }}>
+                                            {lead.title}
+                                        </div>
+                                        <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                                            {lead.period}
+                                        </div>
                                     </div>
                                 </div>
                             ))}
                         </div>
                     </motion.div>
 
-                    {/* [TILE F] Insights - Fun Fact (Spans 4 cols) */}
+                    {/* Fun Fact */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-6 lg:col-span-4 glass rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-8 border border-primary-500/30 bg-primary-500/5 relative overflow-hidden"
+                        className="md:col-span-6 lg:col-span-4 glass rounded-3xl p-6 md:p-8 border border-primary-500/30 bg-primary-500/5 relative overflow-hidden"
                     >
-                        <Lightbulb className="absolute top-3 md:top-4 right-3 md:right-4 text-primary-500/10 w-16 h-16 md:w-24 md:h-24 rotate-12" />
-                        <h4 className="text-primary-500 font-black uppercase tracking-widest text-[10px] mb-3 md:mb-4">Did You Know?</h4>
-                        <p className="font-medium text-[11px] md:text-lg italic leading-relaxed relative z-10" style={{ color: 'var(--text-main)' }}>
+                        <Lightbulb className="absolute top-4 right-4 text-primary-500/15 w-16 h-16 rotate-12" />
+                        <h4 className="text-primary-500 font-black uppercase tracking-widest text-xs mb-3">A Light Note</h4>
+                        <p className="font-medium text-sm md:text-base italic leading-relaxed relative z-10" style={{ color: 'var(--text-main)' }}>
                             "{profile.funFact}"
                         </p>
                     </motion.div>
 
-                    {/* [TILE G] Social Proof - Testimonials (Spans full width) */}
+                    {/* Verified Testimonial */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-6 lg:col-span-8 glass rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-8 border flex flex-col justify-center"
+                        className="md:col-span-6 lg:col-span-8 glass rounded-3xl p-6 md:p-8 border flex flex-col justify-center"
                         style={{ borderColor: 'var(--border-main)' }}
                     >
-                        <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-6">
+                        <div className="flex items-center gap-2.5 mb-5">
                             <Quote className="text-primary-500" size={18} />
-                            <h3 className="text-sm md:text-lg font-black" style={{ color: 'var(--text-main)' }}>Client Intel</h3>
+                            <h3 className="text-lg font-black" style={{ color: 'var(--text-main)' }}>Client Feedback</h3>
                         </div>
-                        <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-                            {profile.testimonials.map((testi, idx) => (
-                                <div key={idx} className="rounded-xl md:rounded-2xl p-4 md:p-5 border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}>
-                                    <p className="text-[10px] md:text-sm italic mb-3 md:mb-4" style={{ color: 'var(--text-muted)' }}>"{testi.content}"</p>
-                                    <div className="flex items-center gap-2 md:gap-3">
+                        <div className="grid gap-4">
+                            {profile.testimonials.map((testi) => (
+                                <div
+                                    key={testi.name}
+                                    className="rounded-2xl p-5 border"
+                                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
+                                >
+                                    <p className="text-sm md:text-base italic leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
+                                        "{testi.content}"
+                                    </p>
+                                    <div className="flex items-center gap-3">
                                         <img
                                             src={testi.image}
                                             alt={testi.name}
-                                            className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover bg-gray-200"
-                                            onError={(e) => (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${testi.name}`}
+                                            loading="lazy"
+                                            className="w-10 h-10 rounded-full object-cover border"
+                                            style={{ borderColor: 'var(--border-main)' }}
                                         />
                                         <div>
-                                            <div className="font-bold text-[10px] md:text-xs" style={{ color: 'var(--text-main)' }}>{testi.name}</div>
-                                            <div className="text-[8px] md:text-[10px] text-primary-500">{testi.role}</div>
+                                            <div className="font-bold text-sm" style={{ color: 'var(--text-main)' }}>{testi.name}</div>
+                                            <div className="text-xs text-primary-500 font-medium">{testi.role}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -274,6 +341,119 @@ const About = () => {
                     </motion.div>
                 </motion.div>
             </div>
+
+            {/* Printable CV Modal */}
+            <AnimatePresence>
+                {showCvModal && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="print-cv-overlay fixed inset-0 z-[120] bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+                        onClick={() => setShowCvModal(false)}
+                    >
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="print-cv-sheet w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border shadow-2xl p-6 md:p-10 custom-scrollbar"
+                            style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border-main)', color: 'var(--text-main)' }}
+                        >
+                            {/* Top Actions (Hidden when printing) */}
+                            <div className="no-print flex items-center justify-between gap-3 pb-6 mb-6 border-b" style={{ borderColor: 'var(--border-main)' }}>
+                                <span className="text-xs font-bold uppercase tracking-widest text-primary-500">Print-Friendly Resume</span>
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => window.print()}
+                                        className="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-primary-700"
+                                    >
+                                        <Printer size={14} /> Print / Save PDF
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowCvModal(false)}
+                                        aria-label="Close resume preview"
+                                        className="w-9 h-9 rounded-full border flex items-center justify-center hover:border-primary-500"
+                                        style={{ borderColor: 'var(--border-main)' }}
+                                    >
+                                        <X size={18} />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Resume Content */}
+                            <div className="space-y-6">
+                                <header className="border-b pb-5" style={{ borderColor: 'var(--border-main)' }}>
+                                    <h2 className="text-3xl font-black tracking-tight">{profile.name}</h2>
+                                    <p className="text-primary-500 font-bold text-sm mt-1">{profile.role}</p>
+                                    <div className="flex flex-wrap gap-4 mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>
+                                        <span className="inline-flex items-center gap-1.5"><MapPin size={13} /> {profile.location}</span>
+                                        <span className="inline-flex items-center gap-1.5"><Mail size={13} /> {profile.email}</span>
+                                        <span className="inline-flex items-center gap-1.5"><Phone size={13} /> {profile.phone}</span>
+                                    </div>
+                                </header>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Summary</h3>
+                                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{profile.about}</p>
+                                </section>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-3">Experience</h3>
+                                    <div className="space-y-3">
+                                        {profile.experience.map((job) => (
+                                            <div key={`${job.title}-${job.company}`}>
+                                                <div className="flex flex-wrap justify-between gap-2">
+                                                    <span className="font-bold text-sm">{job.title} — {job.company}</span>
+                                                    <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{job.period}</span>
+                                                </div>
+                                                <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>{job.description}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Technical Skills</h3>
+                                    <div className="grid sm:grid-cols-2 gap-3 text-xs">
+                                        {skills.map((group) => (
+                                            <div key={group.category}>
+                                                <div className="font-bold mb-0.5">{group.category}</div>
+                                                <div style={{ color: 'var(--text-muted)' }}>{group.items.map((i) => i.name).join(', ')}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Education & Training</h3>
+                                    <div className="space-y-1.5 text-xs">
+                                        {profile.education.map((edu) => (
+                                            <div key={edu.degree} className="flex justify-between gap-2">
+                                                <span><strong>{edu.degree}</strong> — {edu.institution}</span>
+                                                <span style={{ color: 'var(--text-muted)' }}>{edu.period}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+
+                                <section>
+                                    <h3 className="text-xs font-black uppercase tracking-widest text-primary-500 mb-2">Awards</h3>
+                                    <ul className="space-y-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+                                        {profile.awards.map((award) => (
+                                            <li key={`${award.title}-${award.year}`}>
+                                                <strong style={{ color: 'var(--text-main)' }}>{award.title}</strong> — {award.subtitle} ({award.year})
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </section>
     );
 };

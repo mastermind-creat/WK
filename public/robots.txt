@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wk-three.vercel.app/sitemap.xml
