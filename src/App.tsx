@@ -8,6 +8,7 @@ import ScrollProgress from './components/ScrollProgress';
 import { ThemeProvider } from './context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 import ErrorBoundary from './components/ErrorBoundary';
+import OfflineIndicator from './components/OfflineIndicator';
 import Home from './pages/Home';
 
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
@@ -67,6 +68,7 @@ function AppContent() {
         <AIChatbot />
       </Suspense>
       <Navbar />
+      <OfflineIndicator />
       <ScrollToTop />
     </div>
   );

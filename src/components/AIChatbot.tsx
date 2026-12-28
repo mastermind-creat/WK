@@ -246,11 +246,11 @@ If the user says they want to "hire", "contact", "start a project", or "needs he
                 `- 🔗 **Live Site**: sokomtaa.co.ke | GitHub: github.com/mastermind-creat/sokomtaa`;
         }
 
-        if (q.includes('project') || q.includes('portfolio') || q.includes('work') || q.includes('lms') || q.includes('techsafi')) {
+        if (q.includes('project') || q.includes('portfolio') || q.includes('work') || q.includes('chezadm') || q.includes('qrforge')) {
             return `Here are some of **Wambia Kennedy's key projects**:\n\n` +
-                `1. 🛒 **Sokomtaa**: Digital Neighborhood Marketplace (Next.js, Laravel, Tailwind, M-Pesa)\n` +
-                `2. 📚 **Masomo Bora LMS**: High-fidelity Learning Management System (React, Laravel, Tailwind)\n` +
-                `3. ⚡ **TechSafi**: Technology-driven service management platform (React, Laravel)\n` +
+                `1. 🛒 **Sokomtaa**: Digital Neighborhood Marketplace (Next.js, Laravel, FastAPI, Go, PostgreSQL, M-Pesa)\n` +
+                `2. 💬 **ChezaDM**: Real-time Chat & Calls Platform for Web & Android TWA (React, Express, WebSockets, LiveKit)\n` +
+                `3. 🔳 **QRForge**: Mobile-first QR Generator & Scanner PWA (React 19, Vite, Tailwind, jsQR)\n` +
                 `4. 🚀 **LaunchVerse**: Startup onboarding and product launch platform\n` +
                 `5. 💼 **Kodiero Business Center**: Corporate web portal\n\n` +
                 `Would you like to learn more about a specific project or discuss building your own?`;
@@ -258,20 +258,20 @@ If the user says they want to "hire", "contact", "start a project", or "needs he
 
         if (q.includes('skill') || q.includes('stack') || q.includes('technology') || q.includes('react') || q.includes('laravel') || q.includes('next')) {
             return `**Wambia Kennedy's Core Skills & Stack**:\n\n` +
-                `- 💻 **Frontend**: React, Next.js, TypeScript, Tailwind CSS, Framer Motion\n` +
-                `- ⚙️ **Backend**: PHP / Laravel, Node.js, C# (.NET Core)\n` +
-                `- 🛢️ **Databases**: MySQL, PostgreSQL\n` +
-                `- 🎨 **Design**: UI/UX Design, Graphic Design (Logos, Branding, Marketing)\n` +
-                `- 🎓 **Training**: Tech Mentorship & ICT Instructor (Trainer of Trainees at Seme TVC)`;
+                `- 💻 **Frontend & Mobile**: React, Next.js, TypeScript, Tailwind CSS, Android TWA (Bubblewrap), PWAs\n` +
+                `- ⚙️ **Backend**: PHP / Laravel (primary), Node.js (Express), Python (FastAPI), Go\n` +
+                `- 🛢️ **Databases**: MySQL, PostgreSQL, SQLite, Supabase\n` +
+                `- 🤖 **AI & Integrations**: Conversational AI, semantic search, workflow automation, M-Pesa Daraja API, WebSockets, LiveKit\n` +
+                `- 🎨 **Design & Data**: UI/UX, AutoCAD, Photoshop, Canva, 2D/3D Data Annotation (LiDARLite)`;
         }
 
-        if (q.includes('experience') || q.includes('job') || q.includes('seme') || q.includes('tot') || q.includes('intern')) {
+        if (q.includes('experience') || q.includes('job') || q.includes('seme') || q.includes('tot') || q.includes('dacp') || q.includes('elimutech')) {
             return `**Wambia Kennedy's Experience Log**:\n\n` +
-                `- 👨‍🏫 **Trainer of Trainees (ToT)** at **Seme TVC** (Jan 2026 – Present)\n` +
-                `- 💻 **Intern Frontend Developer** at **Elimu Tech** (Dec 2025 – Feb 2026)\n` +
-                `- 🌐 **Freelance Web & Software Developer** (2023 – Present)\n` +
-                `- 🎨 **Graphic Designer** (2019 – Present)\n` +
-                `- 🏥 **ICT Attachment** at Mariakani Sub County Hospital (Jan – Apr 2024)`;
+                `- 👨‍🏫 **Trainer, ICT (ToT) & Departmental Attachment Contact Person (DACP)** at **Seme TVC** (Jan 2026 – Present)\n` +
+                `- 💻 **Software Developer (LMS)** at **ElimuTech** (Dec 2025 – Present)\n` +
+                `- 🌐 **Freelance Web Developer & Systems Designer** (2022 – Present)\n` +
+                `- 🧑‍💻 **Web Development Trainer** at Ajira Digital Club / Full Stack Foundry (2025)\n` +
+                `- 🏥 **ICT Attachment** at Mariakani Sub-County Hospital (Sep – Dec 2024)`;
         }
 
         if (q.includes('service') || q.includes('price') || q.includes('cost') || q.includes('rate') || q.includes('build')) {

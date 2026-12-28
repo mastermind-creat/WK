@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Briefcase, Code, Award, ArrowRight, Sparkles, ShoppingBag, GraduationCap, UserPlus } from 'lucide-react';
+import { Briefcase, Code, Award, ArrowRight, Sparkles, ShoppingBag, MessageSquare, UserPlus } from 'lucide-react';
 import { profile, projects } from '../data/portfolio';
 import { useRef } from 'react';
 import { downloadVCard } from '../utils/contact';
@@ -14,8 +14,8 @@ const Hero = () => {
 
     const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
 
-    const sokomtaa = projects[0];
-    const lms = projects[1];
+    const sokomtaa = projects.find((p) => p.slug === 'sokomtaa') ?? projects[0];
+    const chezadm = projects.find((p) => p.slug === 'chezadm') ?? projects[1];
 
     return (
         <section
@@ -32,8 +32,8 @@ const Hero = () => {
                     transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
                 />
                 <motion.div
-                    className="absolute bottom-0 -right-16 w-80 sm:w-[460px] h-80 sm:h-[460px] bg-rose-500/10 rounded-full blur-[130px]"
-                    animate={{ scale: [1.1, 1, 1.1], opacity: [0.2, 0.38, 0.2] }}
+                    className="absolute bottom-0 -right-16 w-80 sm:w-[460px] h-80 sm:h-[460px] bg-accent-500/12 rounded-full blur-[130px]"
+                    animate={{ scale: [1.1, 1, 1.1], opacity: [0.22, 0.4, 0.22] }}
                     transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(var(--border-subtle)_1px,transparent_1px),linear-gradient(90deg,var(--border-subtle)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_55%_at_50%_45%,#000_65%,transparent_100%)] opacity-30" />
@@ -189,15 +189,8 @@ const Hero = () => {
                                         </div>
                                     </div>
 
-                                    <span
-                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border shrink-0 whitespace-nowrap"
-                                        style={{
-                                            backgroundColor: 'var(--bg-elevated)',
-                                            borderColor: 'var(--primary-main)',
-                                            color: 'var(--text-main)',
-                                        }}
-                                    >
-                                        <Award className="w-3 h-3 text-primary-500" />
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider badge-gold shrink-0 whitespace-nowrap">
+                                        <Award className="w-3 h-3 text-accent-500" />
                                         2nd Place
                                     </span>
                                 </div>
@@ -232,41 +225,41 @@ const Hero = () => {
                                     <span className="text-primary-500 inline-flex items-center gap-1.5">
                                         Read Case Study <ArrowRight size={14} />
                                     </span>
-                                    <span className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
+                                    <span className="text-[11px] font-bold text-accent-600 dark:text-accent-400 truncate">
                                         2026 TVET Fair
                                     </span>
                                 </div>
                             </Link>
 
-                            {/* Secondary Featured Card: Masomo Bora LMS */}
+                            {/* Secondary Featured Card: ChezaDM */}
                             <Link
-                                to={`/projects/${lms.slug}`}
-                                className="flex items-center justify-between gap-3 relative z-10 glass rounded-2xl p-4 sm:p-5 shadow-lg border transition-transform hover:-translate-y-0.5 xl:ml-5"
+                                to={`/projects/${chezadm.slug}`}
+                                className="flex items-center justify-between gap-3 relative z-10 glass rounded-2xl p-4 sm:p-5 shadow-lg border transition-transform hover:-translate-y-0.5 hover:border-accent-500/40 xl:ml-5"
                                 style={{
                                     backgroundColor: 'var(--bg-surface)',
                                     borderColor: 'var(--border-main)',
                                 }}
                             >
                                 <div className="flex items-center gap-3 min-w-0">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-primary-600 flex items-center justify-center text-white shrink-0">
-                                        <GraduationCap size={20} />
+                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-accent-500 flex items-center justify-center text-white shrink-0">
+                                        <MessageSquare size={19} />
                                     </div>
                                     <div className="min-w-0">
                                         <h4
                                             className="text-sm sm:text-base font-black truncate"
                                             style={{ color: 'var(--text-main)' }}
                                         >
-                                            {lms.title}
+                                            {chezadm.title}
                                         </h4>
                                         <p
                                             className="text-[11px] font-medium truncate"
                                             style={{ color: 'var(--text-muted)' }}
                                         >
-                                            React · Laravel · Live
+                                            React · LiveKit · Android TWA
                                         </p>
                                     </div>
                                 </div>
-                                <ArrowRight size={16} className="text-primary-500 shrink-0" />
+                                <ArrowRight size={16} className="text-accent-500 shrink-0" />
                             </Link>
                         </div>
                     </motion.div>

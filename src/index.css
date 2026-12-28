@@ -7,30 +7,32 @@
    ============================================ */
 
 :root {
-  /* Color System - Light Mode */
-  --bg-main: #ffffff;
-  --bg-main-rgb: 255, 255, 255;
-  --bg-surface: #fafafa;
-  --bg-surface-rgb: 250, 250, 250;
-  --bg-elevated: #f5f5f5;
-  --glass-main: rgba(255, 255, 255, 0.85);
+  /* Color System - Warm Ivory Light Mode */
+  --bg-main: #fbf9f5;
+  --bg-main-rgb: 251, 249, 245;
+  --bg-surface: #f5f1ea;
+  --bg-surface-rgb: 245, 241, 234;
+  --bg-elevated: #ece6dc;
+  --glass-main: rgba(251, 249, 245, 0.88);
 
-  --text-main: #0a0a0a;
-  --text-muted: #525252;
-  --text-subtle: #a3a3a3;
+  --text-main: #14110f;
+  --text-muted: #575049;
+  --text-subtle: #9c9286;
 
-  --border-main: #e5e5e5;
-  --border-subtle: #f5f5f5;
+  --border-main: #e2d9cb;
+  --border-subtle: #eee9e0;
 
   --primary-main: #e11d48;
-  --primary-glow: rgba(225, 29, 72, 0.15);
+  --primary-glow: rgba(225, 29, 72, 0.14);
+  --accent-main: #d97706;
+  --accent-glow: rgba(217, 119, 6, 0.14);
 
   /* Depth System */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 2px 0 rgba(20, 17, 15, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(20, 17, 15, 0.09);
+  --shadow-lg: 0 10px 15px -3px rgba(20, 17, 15, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(20, 17, 15, 0.12);
+  --shadow-2xl: 0 25px 50px -12px rgba(20, 17, 15, 0.22);
 
   /* Blur System */
   --blur-sm: 8px;
@@ -40,23 +42,25 @@
 }
 
 .dark {
-  /* Color System - Dark Mode */
-  --bg-main: #0a0a0a;
-  --bg-main-rgb: 10, 10, 10;
-  --bg-surface: #141414;
-  --bg-surface-rgb: 20, 20, 20;
-  --bg-elevated: #1a1a1a;
-  --glass-main: rgba(10, 10, 10, 0.85);
+  /* Color System - Warm Obsidian Dark Mode */
+  --bg-main: #0a0908;
+  --bg-main-rgb: 10, 9, 8;
+  --bg-surface: #141210;
+  --bg-surface-rgb: 20, 18, 16;
+  --bg-elevated: #1c1916;
+  --glass-main: rgba(16, 14, 12, 0.86);
 
-  --text-main: #fafafa;
-  --text-muted: #a3a3a3;
-  --text-subtle: #525252;
+  --text-main: #faf7f2;
+  --text-muted: #a89f94;
+  --text-subtle: #5c534a;
 
-  --border-main: #262626;
-  --border-subtle: #1a1a1a;
+  --border-main: #2a241f;
+  --border-subtle: #1c1814;
 
   --primary-main: #e11d48;
   --primary-glow: rgba(225, 29, 72, 0.2);
+  --accent-main: #f59e0b;
+  --accent-glow: rgba(245, 158, 11, 0.18);
 
   /* Enhanced shadows for dark mode */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
@@ -180,9 +184,13 @@
 
 @layer utilities {
 
-  /* Gradient Text */
+  /* Gradient Text - Signature Crimson to Burnished Amber */
   .gradient-text {
-    @apply bg-gradient-to-r from-primary-600 via-rose-500 to-pink-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary-600 via-rose-500 to-accent-500 bg-clip-text text-transparent;
+  }
+
+  .badge-gold {
+    @apply bg-accent-500/10 text-accent-600 dark:text-accent-400 border border-accent-500/30;
   }
 
   /* Glass Morphism */
@@ -218,13 +226,14 @@
     box-shadow:
       0 0 0 1px var(--border-main),
       0 10px 40px -10px rgba(0, 0, 0, 0.2),
-      0 0 60px -15px var(--primary-glow);
+      0 0 55px -18px var(--primary-glow),
+      0 0 45px -20px var(--accent-glow);
   }
 
   .shadow-glow {
     box-shadow:
       0 0 20px var(--primary-glow),
-      0 0 40px var(--primary-glow);
+      0 0 36px var(--accent-glow);
   }
 
   /* Smooth Transitions */

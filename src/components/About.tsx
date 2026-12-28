@@ -293,50 +293,68 @@ const About = () => {
                     {/* Fun Fact */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-6 lg:col-span-4 glass rounded-3xl p-6 md:p-8 border border-primary-500/30 bg-primary-500/5 relative overflow-hidden"
+                        className="md:col-span-6 lg:col-span-8 glass rounded-3xl p-6 md:p-8 border border-accent-500/30 bg-accent-500/5 relative overflow-hidden flex flex-col justify-center"
                     >
-                        <Lightbulb className="absolute top-4 right-4 text-primary-500/15 w-16 h-16 rotate-12" />
-                        <h4 className="text-primary-500 font-black uppercase tracking-widest text-xs mb-3">A Light Note</h4>
+                        <Lightbulb className="absolute top-4 right-4 text-accent-500/15 w-16 h-16 rotate-12" />
+                        <h4 className="text-accent-600 dark:text-accent-400 font-black uppercase tracking-widest text-xs mb-3">A Light Note</h4>
                         <p className="font-medium text-sm md:text-base italic leading-relaxed relative z-10" style={{ color: 'var(--text-main)' }}>
                             "{profile.funFact}"
                         </p>
                     </motion.div>
 
-                    {/* Verified Testimonial */}
+                    {/* Endorsements & Client Feedback */}
                     <motion.div
                         variants={itemVariants}
-                        className="md:col-span-6 lg:col-span-8 glass rounded-3xl p-6 md:p-8 border flex flex-col justify-center"
+                        className="md:col-span-6 lg:col-span-12 glass rounded-3xl p-6 md:p-8 border flex flex-col justify-center"
                         style={{ borderColor: 'var(--border-main)' }}
                     >
                         <div className="flex items-center gap-2.5 mb-5">
-                            <Quote className="text-primary-500" size={18} />
-                            <h3 className="text-lg font-black" style={{ color: 'var(--text-main)' }}>Client Feedback</h3>
+                            <Quote className="text-accent-500" size={18} />
+                            <h3 className="text-lg font-black" style={{ color: 'var(--text-main)' }}>Endorsements & Client Feedback</h3>
                         </div>
-                        <div className="grid gap-4">
-                            {profile.testimonials.map((testi) => (
-                                <div
-                                    key={testi.name}
-                                    className="rounded-2xl p-5 border"
-                                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
-                                >
-                                    <p className="text-sm md:text-base italic leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
-                                        "{testi.content}"
-                                    </p>
-                                    <div className="flex items-center gap-3">
-                                        <img
-                                            src={testi.image}
-                                            alt={testi.name}
-                                            loading="lazy"
-                                            className="w-10 h-10 rounded-full object-cover border"
-                                            style={{ borderColor: 'var(--border-main)' }}
-                                        />
-                                        <div>
-                                            <div className="font-bold text-sm" style={{ color: 'var(--text-main)' }}>{testi.name}</div>
-                                            <div className="text-xs text-primary-500 font-medium">{testi.role}</div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {profile.testimonials.map((testi) => {
+                                const initials = testi.name
+                                    .split(' ')
+                                    .filter((part) => !part.includes('.'))
+                                    .slice(0, 2)
+                                    .map((part) => part[0])
+                                    .join('')
+                                    .toUpperCase();
+                                return (
+                                    <div
+                                        key={testi.name}
+                                        className="rounded-2xl p-5 border flex flex-col justify-between hover:border-accent-500/40 transition-colors"
+                                        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
+                                    >
+                                        <p className="text-sm italic leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
+                                            "{testi.content}"
+                                        </p>
+                                        <div className="flex items-center gap-3 pt-2 border-t" style={{ borderColor: 'var(--border-main)' }}>
+                                            {testi.image ? (
+                                                <img
+                                                    src={testi.image}
+                                                    alt={testi.name}
+                                                    loading="lazy"
+                                                    className="w-10 h-10 rounded-full object-cover border shrink-0"
+                                                    style={{ borderColor: 'var(--accent-main)' }}
+                                                />
+                                            ) : (
+                                                <div
+                                                    aria-hidden="true"
+                                                    className="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-accent-500 text-white text-xs font-black flex items-center justify-center shrink-0"
+                                                >
+                                                    {initials}
+                                                </div>
+                                            )}
+                                            <div className="min-w-0">
+                                                <div className="font-bold text-sm truncate" style={{ color: 'var(--text-main)' }}>{testi.name}</div>
+                                                <div className="text-xs text-accent-600 dark:text-accent-400 font-medium leading-tight">{testi.role}</div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </motion.div>
                 </motion.div>

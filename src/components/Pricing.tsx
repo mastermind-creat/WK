@@ -54,13 +54,13 @@ const PricingCard = ({
             transition={{ duration: 0.45, delay: idx * 0.06 }}
             className={`relative p-6 md:p-8 rounded-3xl border flex flex-col h-full transition-all ${
                 tier.popular
-                    ? 'border-primary-600 shadow-[0_24px_48px_-12px_rgba(225,29,72,0.22)] lg:-translate-y-2'
+                    ? 'border-accent-500/70 shadow-[0_24px_48px_-12px_rgba(225,29,72,0.2),0_12px_30px_-10px_rgba(245,158,11,0.18)] lg:-translate-y-2'
                     : 'hover:border-primary-500/40'
             }`}
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: tier.popular ? undefined : 'var(--border-main)' }}
         >
             {tier.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-full shadow">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-600 to-accent-500 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-full shadow">
                     Most Popular
                 </div>
             )}
@@ -68,7 +68,7 @@ const PricingCard = ({
             <div className="mb-6">
                 <div
                     className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${
-                        tier.popular ? 'bg-primary-600 text-white shadow-md' : 'bg-primary-600/10 text-primary-500'
+                        tier.popular ? 'bg-gradient-to-br from-primary-600 to-accent-500 text-white shadow-md' : 'bg-primary-600/10 text-primary-500'
                     }`}
                 >
                     <Icon size={22} />

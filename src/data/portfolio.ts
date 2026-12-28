@@ -32,6 +32,7 @@ export interface TestimonialItem {
     role: string;
     content: string;
     image: string;
+    isDraft?: boolean;
 }
 
 export interface ReferenceItem {
@@ -338,6 +339,20 @@ export const profile = {
             role: "Welding Fabrication Engineer",
             content: "I am so grateful to Kennedy for the wonderful website he built for my business — clean work, great communication, and delivered on time.",
             image: "/images/clients/joseph.webp"
+        },
+        {
+            name: "Gideon O. Ayieko",
+            role: "Head of Department, Seme TVC",
+            content: "Kennedy combines strong technical mastery with dependable leadership as an ICT Trainer and Departmental Attachment Contact Person (DACP). His initiative in developing our department's CDACC e-portfolio of evidence system has greatly streamlined how we track learner progress.",
+            image: "",
+            isDraft: true
+        },
+        {
+            name: "Kevin Kinyanjui",
+            role: "CEO & Supervisor, ElimuTech.com",
+            content: "Working with Kennedy on the ElimuTech LMS has been consistently smooth. He led the React frontend transition from Laravel Blade views cleanly, collaborates closely with the backend team on API integration, and ships maintainable code on schedule.",
+            image: "",
+            isDraft: true
         }
     ] as TestimonialItem[]
 };
@@ -556,46 +571,6 @@ export const projects: Project[] = [
         ]
     },
     {
-        slug: "masomo-bora-lms",
-        title: "Masomo Bora LMS",
-        description: "A modern Learning Management System designed to streamline online education with structured courses, progress tracking, and intuitive dashboards.",
-        image: "/images/projects/elimutech.webp",
-        tags: ["React", "Tailwind CSS", "Laravel"],
-        liveUrl: "https://lms-z445.vercel.app/",
-        githubUrl: "https://github.com/mastermind-creat/Lms",
-        category: "web",
-        year: "2025",
-        role: "Frontend & Full-Stack Developer",
-        status: "Live",
-        challenge: "Learners and trainers needed a lightweight, uncluttered alternative to heavy legacy LMS portals that work poorly on low-bandwidth mobile connections.",
-        solution: "Designed a clean React interface connected to Laravel APIs with modular course flows, responsive lesson views, and clear instructor management screens.",
-        outcomes: [
-            "Deployed live preview on Vercel",
-            "Streamlined student onboarding and lesson navigation",
-            "Reusable UI component architecture for future modules"
-        ]
-    },
-    {
-        slug: "techsafi",
-        title: "TechSafi",
-        description: "A technology-driven platform built to showcase and manage digital services, focusing on performance, responsiveness, and crisp UI design.",
-        image: "/images/projects/techsafi.webp",
-        tags: ["React", "Tailwind CSS", "PHP/Laravel"],
-        liveUrl: "https://tech-safi-k21q.vercel.app/",
-        githubUrl: "https://github.com/mastermind-creat/tech.safi",
-        category: "web",
-        year: "2025",
-        role: "Lead Developer & UI Designer",
-        status: "Live",
-        challenge: "Presenting multiple technical services clearly without overwhelming prospective clients.",
-        solution: "Created a structured service showcase with responsive layouts, clear call-to-actions, and a modular React frontend paired with Laravel services.",
-        outcomes: [
-            "Live production site on Vercel",
-            "Consistent design system across desktop and mobile",
-            "Improved inquiry flow for service requests"
-        ]
-    },
-    {
         slug: "launchverse",
         title: "LaunchVerse",
         description: "A startup-oriented platform supporting product launches and digital onboarding workflows, built for speed and clean extensibility.",
@@ -631,25 +606,6 @@ export const projects: Project[] = [
         outcomes: [
             "Live client website deployed on Vercel",
             "Mobile-friendly corporate presentation"
-        ]
-    },
-    {
-        slug: "welding-fabrication-portal",
-        title: "Welding Fabrication Portal",
-        description: "A showcase and inquiry website for a welding fabrication engineer, featuring service galleries and direct consultation booking.",
-        image: "/images/projects/welding.webp",
-        tags: ["React", "Tailwind CSS", "Framer Motion"],
-        liveUrl: "https://welding-flax.vercel.app/",
-        githubUrl: "https://github.com/mastermind-creat/Welding",
-        category: "web",
-        year: "2025",
-        role: "Web Developer & Designer",
-        status: "Live",
-        challenge: "Showcasing hands-on fabrication work visually while making it effortless for local clients to request quotes.",
-        solution: "Built an animated gallery-first website with Framer Motion transitions and one-tap inquiry links tailored for mobile visitors.",
-        outcomes: [
-            "Delivered live client site with positive client endorsement",
-            "Streamlined quote requests via mobile"
         ]
     },
     {
@@ -823,25 +779,6 @@ export const projects: Project[] = [
         outcomes: [
             "Deployed live on Vercel with mobile-first PWA support",
             "Zero-backend instant scanning and generation"
-        ]
-    },
-    {
-        slug: "electronic-poll-station",
-        title: "Electronic Poll Station & Voting System",
-        description: "An offline touchscreen voting system for academic institutions featuring real-time turnout reports and a results dashboard powered by PHP and SQLite.",
-        image: "/images/graphics/digitalskills.webp",
-        tags: ["PHP", "SQLite", "Dashboard", "Offline"],
-        liveUrl: "#",
-        githubUrl: "#",
-        category: "software",
-        year: "2025",
-        role: "Full-Stack Developer",
-        status: "Private / Academic",
-        challenge: "Conducting transparent, reliable student elections on campuses with unreliable internet access.",
-        solution: "Created a self-contained offline touchscreen polling interface using PHP and SQLite with automated turnout tracking and live results dashboards.",
-        outcomes: [
-            "Works reliably completely offline on local institutional hardware",
-            "Accurate turnout reporting and instant results tallying"
         ]
     },
     {

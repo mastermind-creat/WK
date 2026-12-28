@@ -5,6 +5,7 @@ import { Settings, MessageCircle, Briefcase, Mail, MessageSquare, X, Sun, Moon, 
 import { useTheme } from '../context/ThemeContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { buildWhatsAppUrl } from '../utils/contact';
+import PWAInstallButton from './PWAInstallButton';
 
 const FloatingActions = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -134,6 +135,8 @@ const FloatingActions = () => {
                                     </button>
                                 ))}
                             </div>
+
+                            <PWAInstallButton className="w-full inline-flex items-center justify-center gap-2 py-2 rounded-xl bg-gradient-to-r from-primary-600 to-accent-600 text-white text-[10px] font-bold uppercase tracking-wider shadow-md hover:opacity-90 transition-opacity" />
 
                             <div className="grid grid-cols-1 gap-1.5 pt-1">
                                 {actions.map((action) =>

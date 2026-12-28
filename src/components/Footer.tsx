@@ -7,6 +7,7 @@ import {
 import { motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { buildWhatsAppUrl, downloadVCard } from '../utils/contact';
+import PWAInstallButton from './PWAInstallButton';
 
 const Footer = () => {
     const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -52,11 +53,11 @@ const Footer = () => {
                     {/* Brand Column */}
                     <div className="col-span-2 lg:col-span-2">
                         <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
-                            <div className="w-10 h-10 md:w-12 md:h-12 bg-primary-600 rounded-xl md:rounded-2xl flex items-center justify-center text-white font-black text-xl md:text-2xl shadow-lg shadow-primary-600/20">
+                            <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-primary-600 to-accent-500 rounded-xl md:rounded-2xl flex items-center justify-center text-white font-black text-xl md:text-2xl shadow-lg shadow-primary-600/20">
                                 W
                             </div>
                             <span className="text-xl md:text-2xl font-black uppercase tracking-tight" style={{ color: 'var(--text-main)' }}>
-                                Wambia.<span className="text-primary-600">K</span>
+                                Wambia.<span className="text-accent-500">K</span>
                             </span>
                         </div>
                         <p className="mb-6 max-w-sm leading-relaxed text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
@@ -219,8 +220,11 @@ const Footer = () => {
                     style={{ borderColor: 'var(--border-main)', color: 'var(--text-muted)' }}
                 >
                     <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-                    <div className="flex items-center gap-1.5">
-                        Built with <Heart size={13} className="text-primary-600 fill-primary-600" /> in Kisumu, Kenya
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                        <PWAInstallButton label="Install Portfolio" />
+                        <div className="flex items-center gap-1.5">
+                            Built with <Heart size={13} className="text-primary-600 fill-primary-600" /> in Kisumu, Kenya
+                        </div>
                     </div>
                 </div>
             </div>
