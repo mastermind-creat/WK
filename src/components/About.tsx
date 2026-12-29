@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { profile, skills } from '../data/portfolio';
 import { downloadVCard } from '../utils/contact';
+import IDBadge from './IDBadge';
 
 const About = () => {
     const [showCvModal, setShowCvModal] = useState(false);
@@ -62,6 +63,11 @@ const About = () => {
                     </div>
                     <h2 className="text-3xl md:text-5xl font-black gradient-text tracking-tight">About Me</h2>
                 </motion.div>
+
+                {/* Interactive 3D Developer ID Badge */}
+                <div className="flex justify-center mb-10 md:mb-14">
+                    <IDBadge />
+                </div>
 
                 {/* Bento Grid Layout */}
                 <motion.div

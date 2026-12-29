@@ -428,3 +428,104 @@ a:focus-visible {
     color: #0a0a0a !important;
   }
 }
+
+/* ============================================
+   HERO LIVE ANIMATIONS (transform & opacity only)
+   ============================================ */
+
+@keyframes hero-ring-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes hero-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes hero-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes hero-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.hero-ring-pulse {
+  animation: hero-ring-pulse 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-ring-spin {
+  animation: hero-ring-spin 16s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee-track {
+  animation: hero-marquee 18s linear infinite;
+  will-change: transform;
+}
+
+.hero-float-a {
+  animation: hero-float-a 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-float-b {
+  animation: hero-float-b 6.4s ease-in-out infinite 0.7s;
+  will-change: transform;
+}
+
+.hero-float-c {
+  animation: hero-float-c 5.9s ease-in-out infinite 1.3s;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring-pulse,
+  .hero-ring-spin,
+  .hero-marquee-track,
+  .hero-float-a,
+  .hero-float-b,
+  .hero-float-c {
+    animation: none !important;
+  }
+}
