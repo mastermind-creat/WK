@@ -97,7 +97,7 @@ const Navbar = () => {
                 {/* Tablet / Desktop Branding */}
                 <Link to="/" className="hidden md:flex items-center gap-2.5 lg:gap-3 group shrink-0" aria-label="Wambia Kennedy Home">
                     <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-full border-2 border-primary-600 p-0.5 overflow-hidden group-hover:scale-105 transition-transform shrink-0">
-                        <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-full" />
+                        <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover object-top rounded-full" />
                     </div>
                     <div className="hidden lg:flex flex-col">
                         <span className="text-[11px] font-black uppercase tracking-tight leading-none text-white">Wambia</span>

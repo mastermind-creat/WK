@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Briefcase, Code, Award, ArrowRight, Sparkles, UserPlus } from 'lucide-react';
-import { profile, projects } from '../data/portfolio';
+import { profile } from '../data/portfolio';
 import { useRef } from 'react';
 import { downloadVCard } from '../utils/contact';
 import IDBadge from './IDBadge';
@@ -121,7 +121,7 @@ const Hero = () => {
                             style={{ borderColor: 'var(--border-main)' }}
                         >
                             {[
-                                { icon: Code, label: 'Shipped Systems', value: `${projects.length}+` },
+                                { icon: Code, label: 'Shipped Systems', value: '101+' },
                                 { icon: Award, label: 'Awards & Certs', value: `${profile.awards.length}` },
                                 { icon: Briefcase, label: 'Years Designing', value: '5+' },
                             ].map((stat) => (

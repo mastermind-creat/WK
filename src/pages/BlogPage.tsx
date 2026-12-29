@@ -218,7 +218,7 @@ const BlogPage = () => {
 
                                     <div className="pt-4 border-t flex items-center justify-between" style={{ borderColor: 'var(--border-main)' }}>
                                         <div className="flex items-center gap-2">
-                                            <img src={profile.avatar} alt={profile.name} className="w-7 h-7 rounded-full object-cover" />
+                                            <img src={profile.avatar} alt={profile.name} className="w-7 h-7 rounded-full object-cover object-top" />
                                             <span className="text-xs font-bold" style={{ color: 'var(--text-main)' }}>{profile.name}</span>
                                         </div>
                                         <span className="inline-flex items-center gap-1 text-xs font-bold text-primary-500">
@@ -279,7 +279,7 @@ const BlogPage = () => {
                                 <div className="p-6 md:p-10">
                                     <div className="flex flex-wrap items-center gap-5 pb-6 mb-6 border-b text-xs" style={{ borderColor: 'var(--border-main)', color: 'var(--text-muted)' }}>
                                         <span className="inline-flex items-center gap-2 font-bold" style={{ color: 'var(--text-main)' }}>
-                                            <img src={profile.avatar} alt={profile.name} className="w-7 h-7 rounded-full object-cover" />
+                                            <img src={profile.avatar} alt={profile.name} className="w-7 h-7 rounded-full object-cover object-top" />
                                             {profile.name}
                                         </span>
                                         <span className="inline-flex items-center gap-1.5"><Calendar size={14} className="text-primary-500" /> {selectedPost.date}</span>

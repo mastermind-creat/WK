@@ -482,14 +482,18 @@ const IDBadge = () => {
                                 <div className="relative z-10 px-5 flex flex-col items-center text-center my-auto py-2">
                                     <div className="p-1 rounded-full bg-gradient-to-br from-primary-600 via-rose-500 to-accent-500 shadow-lg mb-4">
                                         <div
-                                            className="w-[116px] h-[116px] rounded-full overflow-hidden border-2"
-                                            style={{ borderColor: 'var(--bg-surface)' }}
+                                            className="w-[116px] h-[116px] rounded-full overflow-hidden border-2 flex items-end justify-center"
+                                            style={{
+                                                borderColor: 'var(--bg-surface)',
+                                                background: 'radial-gradient(circle at 50% 35%, rgba(245,158,11,0.16), rgba(225,29,72,0.14) 65%, var(--bg-elevated) 100%)',
+                                            }}
                                         >
                                             <img
-                                                src={profile.avatar}
+                                                src="/images/profile-cutout.webp"
                                                 alt={profile.name}
                                                 draggable={false}
-                                                className="w-full h-full object-cover pointer-events-none"
+                                                referrerPolicy="no-referrer"
+                                                className="w-full h-full object-cover object-top scale-105 pointer-events-none"
                                             />
                                         </div>
                                     </div>

@@ -118,7 +118,8 @@ export const profile = {
     phone: "+254 743 394 373",
     location: "Kisumu, Kenya",
     githubUsername: "mastermind-creat",
-    avatar: "/images/profile.webp",
+    totalRepos: 122,
+    avatar: "/images/profile-v2.webp",
     resumeUrl: "/resume.pdf",
     skills: ["PHP/Laravel", "React/Next.js", "Android / PWA", "AI & Automation", "FastAPI / Go", "PostgreSQL / MySQL", "M-Pesa Daraja API", "UI/UX Design"],
     languages: ["English", "Kiswahili"],
@@ -158,7 +159,7 @@ export const profile = {
         },
         {
             name: "Kevin Kinyanjui",
-            title: "CEO & Supervisor",
+            title: "Founder",
             organization: "Elimutech.com",
             email: "elimutech1@gmail.com",
             phone: "+254 758 258170"
@@ -349,9 +350,9 @@ export const profile = {
         },
         {
             name: "Kevin Kinyanjui",
-            role: "CEO & Supervisor, ElimuTech.com",
+            role: "Founder, ElimuTech.com",
             content: "Working with Kennedy on the ElimuTech LMS has been consistently smooth. He led the React frontend transition from Laravel Blade views cleanly, collaborates closely with the backend team on API integration, and ships maintainable code on schedule.",
-            image: "",
+            image: "/images/clients/kevin.webp",
             isDraft: true
         }
     ] as TestimonialItem[]

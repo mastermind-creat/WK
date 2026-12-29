@@ -76,11 +76,13 @@ const ActivityFeeds = () => {
 
     const recentRepos = repos.slice(0, 4);
 
+    const totalReposCount = user ? Math.max(profile.totalRepos, user.public_repos) : profile.totalRepos;
+
     const stats = [
-        { icon: BookMarked, label: 'Public Repos', value: user ? String(user.public_repos) : '—' },
-        { icon: Star, label: 'GitHub Stars', value: user ? String(totalStars) : '—' },
-        { icon: GitFork, label: 'Forks', value: user ? String(totalForks) : '—' },
-        { icon: Users, label: 'Followers', value: user ? String(user.followers) : '—' },
+        { icon: BookMarked, label: 'Total Repos', value: String(totalReposCount), alwaysReady: true },
+        { icon: Star, label: 'GitHub Stars', value: user ? String(totalStars) : '—', alwaysReady: false },
+        { icon: GitFork, label: 'Forks', value: user ? String(totalForks) : '—', alwaysReady: false },
+        { icon: Users, label: 'Followers', value: user ? String(user.followers) : '—', alwaysReady: false },
     ];
 
     return (
@@ -104,7 +106,7 @@ const ActivityFeeds = () => {
 
                     <h2 className="text-3xl md:text-5xl font-black mb-3 gradient-text">Open Source Activity</h2>
                     <p className="max-w-xl mx-auto text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
-                        Public repository stats and recent updates from @{profile.githubUsername}.
+                        {profile.totalRepos} total repositories (public &amp; private) and recent public activity from @{profile.githubUsername}.
                     </p>
                 </motion.div>
 
@@ -173,7 +175,7 @@ const ActivityFeeds = () => {
                                     <stat.icon size={20} />
                                 </div>
                                 <div className="text-2xl md:text-3xl font-black mb-1" style={{ color: 'var(--text-main)' }}>
-                                    {loading ? '...' : stat.value}
+                                    {loading && !stat.alwaysReady ? '...' : stat.value}
                                 </div>
                                 <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                                     {stat.label}

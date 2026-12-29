@@ -41,6 +41,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         globPatterns: ['**/*.{js,css,html,ico,webp,svg,woff,woff2}'],
         globIgnores: ['**/assets/aistudio/**', '**/*.pdf'],
         runtimeCaching: [
@@ -70,7 +73,7 @@ export default defineConfig({
           },
           {
             urlPattern: /\/images\/.*\.webp$/i,
-            handler: 'CacheFirst',
+            handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'portfolio-images-cache',
               expiration: {

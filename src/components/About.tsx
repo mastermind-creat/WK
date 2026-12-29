@@ -87,7 +87,7 @@ const About = () => {
                                         src={profile.avatar}
                                         alt={profile.name}
                                         loading="lazy"
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-full object-cover object-top"
                                     />
                                 </div>
                                 <div className="absolute -bottom-2 -right-2 bg-primary-600 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow">
