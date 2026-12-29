@@ -159,7 +159,7 @@ export const profile = {
             phone: "+254 708 060810"
         },
         {
-            name: "Kevin Kinyanjui",
+            name: "Mwalimu Mkuu",
             title: "Founder",
             organization: "Elimutech.com",
             email: "elimutech1@gmail.com",
@@ -192,7 +192,7 @@ export const profile = {
         {
             degree: ".NET Core (C#) Training",
             institution: "Microsoft",
-            period: "2025 – Present (Ongoing)",
+            period: "2025 – 2026",
             icon: "code"
         },
         {
@@ -350,7 +350,7 @@ export const profile = {
             isDraft: true
         },
         {
-            name: "Kevin Kinyanjui",
+            name: "Mwalimu Mkuu",
             role: "Founder, ElimuTech.com",
             content: "Working with Kennedy on the ElimuTech LMS has been consistently smooth. He led the React frontend transition from Laravel Blade views cleanly, collaborates closely with the backend team on API integration, and ships maintainable code on schedule.",
             image: "/images/clients/kevin.webp",
@@ -374,7 +374,7 @@ export const skills = [
         category: "Frontend & Mobile",
         icon: "code",
         items: [
-            { name: "React & Next.js", level: 94, color: "from-purple-500 to-blue-500" },
+            { name: "React & Next.js", level: 95, color: "from-purple-500 to-blue-500" },
             { name: "TypeScript & JavaScript (ES6+)", level: 88, color: "from-blue-600 to-blue-400" },
             { name: "Tailwind CSS & Bootstrap", level: 94, color: "from-cyan-500 to-blue-500" },
             { name: "Android (TWA / Bubblewrap) & PWAs", level: 84, color: "from-green-500 to-emerald-400" }
@@ -384,7 +384,7 @@ export const skills = [
         category: "Database, AI & Cloud",
         icon: "database",
         items: [
-            { name: "MySQL, PostgreSQL, SQLite & Supabase", level: 92, color: "from-blue-500 to-cyan-500" },
+            { name: "MySQL, PostgreSQL, SQLite & Supabase", level: 95, color: "from-blue-500 to-cyan-500" },
             { name: "M-Pesa Daraja, WebSockets & LiveKit", level: 88, color: "from-green-500 to-emerald-600" },
             { name: "Conversational AI, NLP & Automation", level: 86, color: "from-orange-600 to-orange-400" },
             { name: "Vercel, Render, Docker & GitHub Actions", level: 84, color: "from-blue-600 to-indigo-600" }
@@ -433,7 +433,7 @@ export const services: Service[] = [
         title: "Software Development",
         description: "Custom web applications, dashboards, and database-driven systems built around your exact workflow.",
         icon: "project-diagram",
-        price: "Ksh 5,000+",
+        price: "Ksh 2,000+",
         category: "engineering",
         features: ["Full-Stack Apps", "APIs & M-Pesa", "Database Design"],
         detailedFeatures: [
@@ -457,7 +457,7 @@ export const services: Service[] = [
             { name: "Event Posters & Flyers", price: "Ksh 500+" },
             { name: "Birthday / Wedding Cards", price: "Ksh 300" }
         ],
-        whatsappMsg: "Hi Wambia! I need some graphic design work done."
+        whatsappMsg: "Hi Wambia. I need some graphic design work done."
     },
     {
         title: "Deployment & Hosting",
@@ -472,7 +472,7 @@ export const services: Service[] = [
             { name: "CI/CD Pipeline Setup", price: "Ksh 3,000" },
             { name: "Code Debugging & Fixes", price: "Ksh 500/hr" }
         ],
-        whatsappMsg: "Hi Wambia! I need help deploying or hosting my application."
+        whatsappMsg: "Hi Wambia. I need help deploying or hosting my application."
     },
     {
         title: "Training & Mentorship",
@@ -487,13 +487,13 @@ export const services: Service[] = [
             { name: "Project-Based Coding", price: "Ksh 5,000" },
             { name: "Advanced Frameworks", price: "Quote" }
         ],
-        whatsappMsg: "Hi Wambia! I'm interested in coding training or mentorship."
+        whatsappMsg: "Hi Wambia. I'm interested in coding training or mentorship."
     },
     {
         title: "Virtual Assistance",
         description: "Reliable remote admin, social media coordination, and onsite event tech support.",
         icon: "user-tie",
-        price: "Ksh 1,000+",
+        price: "Ksh 500+",
         category: "local",
         features: ["Admin Support", "Email Management", "Social Media"],
         detailedFeatures: [
@@ -502,13 +502,13 @@ export const services: Service[] = [
             { name: "Email & Calendar Management", price: "Ksh 500/day" },
             { name: "Onsite Event Coverage", price: "Quote" }
         ],
-        whatsappMsg: "Hi Wambia! I'm looking for virtual assistance services."
+        whatsappMsg: "Hi Wambia. I'm looking for virtual assistance services."
     },
     {
         title: "Computer Maintenance",
         description: "Hardware cleaning, OS installation, driver configuration, and performance tuning for PCs and laptops.",
         icon: "laptop-code",
-        price: "Ksh 500+",
+        price: "Ksh 300+",
         category: "local",
         features: ["OS Installation", "Software Setup", "Optimization"],
         detailedFeatures: [
@@ -523,7 +523,7 @@ export const services: Service[] = [
         title: "KRA & iTax Services",
         description: "Fast tax PIN registration, returns filing, and compliance certificate assistance in Kenya.",
         icon: "file-invoice-dollar",
-        price: "Ksh 200+",
+        price: "Ksh 100+",
         category: "local",
         features: ["KRA PIN Registration", "Returns Filing", "TCC"],
         detailedFeatures: [
@@ -583,7 +583,7 @@ export const projects: Project[] = [
         githubUrl: "https://github.com/mastermind-creat/LaunchVerse",
         category: "prototypes",
         priority: 8,
-        year: "2025",
+        year: "2026",
         role: "Full-Stack Developer",
         status: "Prototype",
         challenge: "Early-stage teams needed a single place to manage onboarding steps and launch checklists without complex enterprise overhead.",
