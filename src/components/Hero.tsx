@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowDown, Rocket, Palette, Award } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { useRef } from 'react';
+import MatrixHaloCanvas from './MatrixHaloCanvas';
 
 const SPARK_DOTS = [
     { top: '14%', left: '16%', size: 'w-1.5 h-1.5', opacity: 'opacity-70' },
@@ -176,11 +177,13 @@ const Hero = () => {
                                 }}
                             />
 
-                            {/* Crisp Glowing Circular Halo Ring Behind the Head */}
+                            {/* Crisp Glowing Circular Halo Ring Behind the Head with On-Brand Matrix Rain */}
                             <div
                                 aria-hidden="true"
-                                className="absolute top-[2%] left-1/2 -translate-x-1/2 w-[82%] aspect-square rounded-full border-[2px] border-[#FF7A45]/75 shadow-[0_0_45px_rgba(255,98,46,0.36)] pointer-events-none"
-                            />
+                                className="absolute top-[2%] left-1/2 -translate-x-1/2 w-[82%] aspect-square rounded-full overflow-hidden border-[2px] border-[#FF7A45]/75 shadow-[0_0_45px_rgba(255,98,46,0.36)] pointer-events-none"
+                            >
+                                <MatrixHaloCanvas />
+                            </div>
 
                             {/* Subtle Inner Secondary Glow Ring */}
                             <div
