@@ -68,7 +68,7 @@ const ProjectDetailPage = () => {
                                 {project.status}
                             </span>
                             <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-                                {project.category === 'web' ? 'Web Application' : 'Software System'}
+                                {project.category === 'systems' ? 'Live System' : project.category === 'websites' ? 'Website' : 'Prototype'}
                             </span>
                         </div>
 

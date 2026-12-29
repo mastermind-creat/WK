@@ -128,28 +128,31 @@ const ProjectDetailModal = ({
 };
 
 const ProjectsPage = () => {
-    const [filter, setFilter] = useState<'all' | 'web' | 'software'>('all');
+    const [filter, setFilter] = useState<'all' | 'systems' | 'websites' | 'prototypes'>('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
     const filteredProjects = useMemo(() => {
         const q = searchQuery.trim().toLowerCase();
-        return projects.filter((project) => {
-            const matchesFilter = filter === 'all' || project.category === filter;
-            const matchesSearch =
-                !q ||
-                project.title.toLowerCase().includes(q) ||
-                project.description.toLowerCase().includes(q) ||
-                project.tags.some((tag) => tag.toLowerCase().includes(q));
-            return matchesFilter && matchesSearch;
-        });
+        return [...projects]
+            .sort((a, b) => a.priority - b.priority || Number(b.year) - Number(a.year))
+            .filter((project) => {
+                const matchesFilter = filter === 'all' || project.category === filter;
+                const matchesSearch =
+                    !q ||
+                    project.title.toLowerCase().includes(q) ||
+                    project.description.toLowerCase().includes(q) ||
+                    project.tags.some((tag) => tag.toLowerCase().includes(q));
+                return matchesFilter && matchesSearch;
+            });
     }, [filter, searchQuery]);
 
     const categories = [
         { id: 'all' as const, label: 'All Projects', icon: Filter },
-        { id: 'web' as const, label: 'Web Apps', icon: Globe },
-        { id: 'software' as const, label: 'Software Systems', icon: Cpu },
-    ];
+        { id: 'systems' as const, label: 'Systems', icon: Cpu },
+        { id: 'websites' as const, label: 'Websites', icon: Globe },
+        { id: 'prototypes' as const, label: 'Prototypes', icon: Layers },
+    ].filter((cat) => cat.id === 'all' || projects.some((p) => p.category === cat.id));
 
     return (
         <div className="min-h-screen pt-28 md:pt-36 pb-20 relative" style={{ backgroundColor: 'var(--bg-main)' }}>
@@ -252,7 +255,7 @@ const ProjectsPage = () => {
 
                                 <div className="p-6 flex flex-col flex-1">
                                     <div className="text-[11px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                                        {project.year} · {project.category === 'web' ? 'Web App' : 'Software'}
+                                        {project.year} · {project.category === 'systems' ? 'System' : project.category === 'websites' ? 'Website' : 'Prototype'}
                                     </div>
                                     <h2 className="text-xl font-black mb-2 group-hover:text-primary-500 transition-colors" style={{ color: 'var(--text-main)' }}>
                                         <Link to={`/projects/${project.slug}`}>{project.title}</Link>
