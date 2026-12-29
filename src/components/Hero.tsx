@@ -1,9 +1,10 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Briefcase, Code, Award, ArrowRight, Sparkles, ShoppingBag, MessageSquare, UserPlus } from 'lucide-react';
+import { Briefcase, Code, Award, ArrowRight, Sparkles, UserPlus } from 'lucide-react';
 import { profile, projects } from '../data/portfolio';
 import { useRef } from 'react';
 import { downloadVCard } from '../utils/contact';
+import IDBadge from './IDBadge';
 
 const Hero = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -13,9 +14,6 @@ const Hero = () => {
     });
 
     const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
-
-    const sokomtaa = projects.find((p) => p.slug === 'sokomtaa') ?? projects[0];
-    const chezadm = projects.find((p) => p.slug === 'chezadm') ?? projects[1];
 
     return (
         <section
@@ -146,121 +144,18 @@ const Hero = () => {
                         </div>
                     </motion.div>
 
-                    {/* Visual Column - Contained, Non-Overlapping Featured Case Studies */}
+                    {/* Visual Column - Swinging 3D Developer ID Badge */}
                     <motion.div
-                        className="lg:col-span-5 w-full max-w-lg mx-auto lg:max-w-none relative"
-                        initial={{ opacity: 0, y: 24 }}
+                        className="lg:col-span-5 w-full flex justify-center items-start relative pt-2 lg:pt-0"
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.75, delay: 0.12 }}
+                        transition={{ duration: 0.7, delay: 0.12 }}
                     >
-                        <div className="relative space-y-4">
-                            <div className="absolute -inset-4 bg-primary-600/10 blur-[70px] rounded-full pointer-events-none" />
-
-                            {/* Primary Featured Card: Sokomtaa */}
-                            <Link
-                                to={`/projects/${sokomtaa.slug}`}
-                                className="block relative z-10 glass rounded-3xl p-5 sm:p-6 xl:p-7 shadow-premium border transition-transform hover:-translate-y-1"
-                                style={{
-                                    backgroundColor: 'var(--bg-surface)',
-                                    borderColor: 'var(--border-main)',
-                                }}
-                            >
-                                <div className="flex items-start justify-between gap-3 mb-4">
-                                    <div className="flex items-center gap-3 min-w-0">
-                                        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary-600 to-rose-600 flex items-center justify-center text-white shadow-lg shrink-0">
-                                            <ShoppingBag size={22} />
-                                        </div>
-                                        <div className="min-w-0">
-                                            <h3
-                                                className="text-lg sm:text-xl font-black tracking-tight truncate"
-                                                style={{ color: 'var(--text-main)' }}
-                                            >
-                                                {sokomtaa.title}
-                                            </h3>
-                                            <div className="flex items-center gap-1.5">
-                                                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full shrink-0" />
-                                                <span
-                                                    className="text-[11px] font-bold uppercase tracking-wider truncate"
-                                                    style={{ color: 'var(--text-muted)' }}
-                                                >
-                                                    Live · Marketplace
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider badge-gold shrink-0 whitespace-nowrap">
-                                        <Award className="w-3 h-3 text-accent-500" />
-                                        2nd Place
-                                    </span>
-                                </div>
-
-                                <p
-                                    className="text-xs sm:text-sm leading-relaxed mb-4"
-                                    style={{ color: 'var(--text-muted)' }}
-                                >
-                                    {sokomtaa.description}
-                                </p>
-
-                                <div className="flex flex-wrap gap-1.5 mb-5">
-                                    {sokomtaa.tags.map((tech) => (
-                                        <span
-                                            key={tech}
-                                            className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border"
-                                            style={{
-                                                backgroundColor: 'var(--bg-elevated)',
-                                                borderColor: 'var(--border-main)',
-                                                color: 'var(--text-main)',
-                                            }}
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-
-                                <div
-                                    className="flex items-center justify-between gap-2 pt-3.5 border-t text-xs font-bold"
-                                    style={{ borderColor: 'var(--border-main)' }}
-                                >
-                                    <span className="text-primary-500 inline-flex items-center gap-1.5">
-                                        Read Case Study <ArrowRight size={14} />
-                                    </span>
-                                    <span className="text-[11px] font-bold text-accent-600 dark:text-accent-400 truncate">
-                                        2026 TVET Fair
-                                    </span>
-                                </div>
-                            </Link>
-
-                            {/* Secondary Featured Card: ChezaDM */}
-                            <Link
-                                to={`/projects/${chezadm.slug}`}
-                                className="flex items-center justify-between gap-3 relative z-10 glass rounded-2xl p-4 sm:p-5 shadow-lg border transition-transform hover:-translate-y-0.5 hover:border-accent-500/40 xl:ml-5"
-                                style={{
-                                    backgroundColor: 'var(--bg-surface)',
-                                    borderColor: 'var(--border-main)',
-                                }}
-                            >
-                                <div className="flex items-center gap-3 min-w-0">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-accent-500 flex items-center justify-center text-white shrink-0">
-                                        <MessageSquare size={19} />
-                                    </div>
-                                    <div className="min-w-0">
-                                        <h4
-                                            className="text-sm sm:text-base font-black truncate"
-                                            style={{ color: 'var(--text-main)' }}
-                                        >
-                                            {chezadm.title}
-                                        </h4>
-                                        <p
-                                            className="text-[11px] font-medium truncate"
-                                            style={{ color: 'var(--text-muted)' }}
-                                        >
-                                            React · LiveKit · Android TWA
-                                        </p>
-                                    </div>
-                                </div>
-                                <ArrowRight size={16} className="text-accent-500 shrink-0" />
-                            </Link>
+                        <div className="relative">
+                            <div className="absolute -inset-6 bg-primary-600/10 blur-[70px] rounded-full pointer-events-none" />
+                            <div className="relative z-10">
+                                <IDBadge />
+                            </div>
                         </div>
                     </motion.div>
                 </div>
