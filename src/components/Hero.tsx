@@ -213,19 +213,19 @@ const Hero = () => {
                                 }}
                             />
 
-                            {/* Faceless 3D Bust (gentle floating animation + bottom fade mask) */}
+                            {/* Hero Portrait Card Cutout (gentle floating animation + subtle bottom fade) */}
                             <div
-                                className="hero-float-a relative z-10 w-[86%] h-[96%] flex items-end justify-center pointer-events-none select-none"
+                                className="hero-float-a relative z-10 w-[88%] h-[98%] flex items-end justify-center pointer-events-none select-none"
                                 style={{
                                     maskImage:
-                                        'linear-gradient(to bottom, black 78%, transparent 100%)',
+                                        'linear-gradient(to bottom, black 91%, transparent 100%)',
                                     WebkitMaskImage:
-                                        'linear-gradient(to bottom, black 78%, transparent 100%)',
+                                        'linear-gradient(to bottom, black 91%, transparent 100%)',
                                 }}
                             >
                                 <img
-                                    src="/images/hero-3d-bust.webp"
-                                    alt="Stylized faceless 3D developer bust wearing a dark hoodie under a tailored blazer"
+                                    src="/images/hero-portrait-card.webp"
+                                    alt="Wambia Kennedy holding a glowing profile card for @mastermind_creat"
                                     draggable={false}
                                     referrerPolicy="no-referrer"
                                     className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.55)]"
