@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     User, Globe, Briefcase, Trophy, Users, Download, Award,
-    Quote, Lightbulb, GraduationCap, Printer, X, Mail, Phone, MapPin, UserPlus
+    Quote, Lightbulb, GraduationCap, Printer, X, Mail, Phone, MapPin, UserPlus,
+    Github, Linkedin, Twitter, Instagram, Youtube, Facebook
 } from 'lucide-react';
 import { profile, skills } from '../data/portfolio';
 import { downloadVCard } from '../utils/contact';
@@ -83,34 +84,57 @@ const About = () => {
                         className="md:col-span-6 lg:col-span-8 glass rounded-3xl p-6 md:p-8 border hover:border-primary-500/30 transition-colors relative overflow-hidden group"
                         style={{ borderColor: 'var(--border-main)' }}
                     >
-                        <div className="relative z-10 flex flex-col sm:flex-row gap-6 items-start">
-                            <div className="relative shrink-0">
-                                <div
-                                    className="w-24 h-24 md:w-32 md:h-32 rounded-2xl overflow-hidden border-2 shadow-xl"
-                                    style={{ borderColor: 'var(--border-main)' }}
-                                >
-                                    <img
-                                        src={profile.avatar}
-                                        alt={profile.name}
-                                        loading="lazy"
-                                        className="w-full h-full object-cover object-top"
-                                    />
-                                </div>
-                                <div className="absolute -bottom-2 -right-2 bg-primary-600 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow">
-                                    Kisumu, KE
-                                </div>
-                            </div>
+                        <div className="relative z-10 flex flex-col sm:flex-row gap-5 sm:gap-6 items-start">
+                            {/* Vertical Social Media Links Rail */}
+                            <nav
+                                aria-label="Social media profiles"
+                                className="flex flex-row flex-wrap sm:flex-col items-center gap-2.5 shrink-0 sm:pr-6 sm:border-r w-full sm:w-auto pb-4 sm:pb-0 border-b sm:border-b-0"
+                                style={{ borderColor: 'var(--border-main)' }}
+                            >
+                                {[
+                                    { label: 'GitHub', href: profile.socials.github, icon: Github },
+                                    { label: 'LinkedIn', href: profile.socials.linkedin, icon: Linkedin },
+                                    { label: 'X / Twitter', href: profile.socials.twitter, icon: Twitter },
+                                    { label: 'Instagram', href: profile.socials.instagram, icon: Instagram },
+                                    { label: 'YouTube', href: profile.socials.youtube, icon: Youtube },
+                                    { label: 'Facebook', href: profile.socials.facebook, icon: Facebook },
+                                ].map((social) => (
+                                    <a
+                                        key={social.label}
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={social.label}
+                                        title={social.label}
+                                        className="group/social relative w-10 h-10 rounded-xl border flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 sm:hover:translate-y-0 sm:hover:translate-x-1 hover:border-transparent hover:bg-gradient-to-br hover:from-[#FF5A36] hover:to-[#FF8C42] hover:text-white hover:shadow-[0_0_18px_rgba(255,90,54,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8C42]"
+                                        style={{
+                                            borderColor: 'var(--border-main)',
+                                            backgroundColor: 'var(--bg-surface)',
+                                            color: 'var(--text-muted)',
+                                        }}
+                                    >
+                                        <social.icon
+                                            size={17}
+                                            className="transition-transform duration-300 group-hover/social:scale-110"
+                                        />
+                                    </a>
+                                ))}
+                            </nav>
 
-                            <div className="space-y-3 md:space-y-4">
+                            <div className="space-y-4 flex-1 min-w-0">
                                 <div>
-                                    <h3 className="text-2xl md:text-3xl font-black mb-1" style={{ color: 'var(--text-main)' }}>
+                                    <h3
+                                        data-text={profile.name}
+                                        className="glitch-name text-2xl sm:text-3xl md:text-4xl font-black tracking-tight cursor-default"
+                                        style={{ color: 'var(--text-main)' }}
+                                    >
                                         {profile.name}
                                     </h3>
-                                    <p className="text-primary-500 font-bold uppercase tracking-wider text-xs">
-                                        {profile.role}
-                                    </p>
                                 </div>
-                                <p className="leading-relaxed text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
+                                <p
+                                    className="leading-relaxed text-sm md:text-base text-justify"
+                                    style={{ color: 'var(--text-muted)' }}
+                                >
                                     {profile.about}
                                 </p>
                                 <div className="flex flex-wrap items-center gap-3 pt-1">

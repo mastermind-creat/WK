@@ -165,27 +165,27 @@ const Hero = () => {
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        <div className="relative w-full max-w-[340px] sm:max-w-[430px] lg:max-w-[480px] xl:max-w-[520px] aspect-[4/4.3] flex items-end justify-center">
-                            {/* Wide Ambient Radial Glow Anchored Behind the 3D Bust */}
+                        <div className="relative w-full max-w-[320px] sm:max-w-[370px] lg:max-w-[390px] xl:max-w-[420px] flex flex-col items-center justify-end">
+                            {/* Wide Ambient Radial Glow Anchored Behind the Portrait & Halo */}
                             <div
                                 aria-hidden="true"
-                                className="hero-ring-pulse absolute inset-[-18%] rounded-full pointer-events-none opacity-65 dark:opacity-100"
+                                className="hero-ring-pulse absolute -top-[8%] left-1/2 -translate-x-1/2 w-[135%] aspect-square rounded-full pointer-events-none opacity-65 dark:opacity-100"
                                 style={{
                                     background:
-                                        'radial-gradient(circle, rgba(255,98,46,0.24) 0%, rgba(255,140,66,0.08) 40%, transparent 68%)',
+                                        'radial-gradient(circle, rgba(255,98,46,0.26) 0%, rgba(255,140,66,0.09) 40%, transparent 68%)',
                                 }}
                             />
 
-                            {/* Crisp Glowing Circular Halo Ring */}
+                            {/* Crisp Glowing Circular Halo Ring Behind the Head */}
                             <div
                                 aria-hidden="true"
-                                className="absolute top-[11%] left-1/2 -translate-x-1/2 w-[74%] aspect-square rounded-full border-[2px] border-[#FF7A45]/75 shadow-[0_0_45px_rgba(255,98,46,0.38)] pointer-events-none"
+                                className="absolute top-[2%] left-1/2 -translate-x-1/2 w-[82%] aspect-square rounded-full border-[2px] border-[#FF7A45]/75 shadow-[0_0_45px_rgba(255,98,46,0.36)] pointer-events-none"
                             />
 
                             {/* Subtle Inner Secondary Glow Ring */}
                             <div
                                 aria-hidden="true"
-                                className="absolute top-[15%] left-1/2 -translate-x-1/2 w-[66%] aspect-square rounded-full border border-[#FF8C42]/25 pointer-events-none"
+                                className="absolute top-[6%] left-1/2 -translate-x-1/2 w-[72%] aspect-square rounded-full border border-[#FF8C42]/25 pointer-events-none"
                             />
 
                             {/* Tasteful Floating Amber Spark Dots */}
@@ -203,51 +203,54 @@ const Hero = () => {
                                 />
                             ))}
 
-                            {/* Angled Translucent Amber Base Frame */}
-                            <div
-                                aria-hidden="true"
-                                className="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[84%] h-[22%] rounded-[28px] border border-[#FF7A45]/35 bg-gradient-to-t from-[#FF5A36]/12 via-[#FF8C42]/5 to-transparent pointer-events-none"
-                                style={{
-                                    transform: 'translateX(-50%) perspective(700px) rotateX(62deg)',
-                                    boxShadow: '0 14px 40px -10px rgba(255, 98, 46, 0.35)',
-                                }}
-                            />
+                            {/* Pop-Out Studio Portrait Stage (exact 780:1125 aspect ratio for zero edge gaps) */}
+                            <div className="hero-float-a relative z-10 w-[86%] aspect-[780/1125] select-none pointer-events-none">
+                                {/* Sleek Rounded Obsidian Frame Behind Lower Body (head pops cleanly out top!) */}
+                                <div
+                                    aria-hidden="true"
+                                    className="absolute inset-x-0 bottom-0 top-[38.5%] rounded-[28px] sm:rounded-[32px] border border-[#FF7A45]/30 dark:border-white/12 shadow-[0_26px_60px_-18px_rgba(20,17,15,0.42)] dark:shadow-[0_26px_68px_-14px_rgba(0,0,0,0.85)] overflow-hidden"
+                                    style={{
+                                        background:
+                                            'radial-gradient(circle at 22% 18%, rgba(255,112,56,0.22) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(34,211,238,0.18) 0%, transparent 46%), linear-gradient(180deg, #17110f 0%, #0d0908 42%, #050404 100%)',
+                                    }}
+                                />
 
-                            {/* Hero Portrait Card Cutout (gentle floating animation + subtle bottom fade) */}
-                            <div
-                                className="hero-float-a relative z-10 w-[88%] h-[98%] flex items-end justify-center pointer-events-none select-none"
-                                style={{
-                                    maskImage:
-                                        'linear-gradient(to bottom, black 91%, transparent 100%)',
-                                    WebkitMaskImage:
-                                        'linear-gradient(to bottom, black 91%, transparent 100%)',
-                                }}
-                            >
+                                {/* Portrait Image (bottom corners cleanly clipped to match frame, no rectangular drop-shadow!) */}
                                 <img
-                                    src="/images/hero-portrait-card.webp"
+                                    src="/images/hero-portrait-card-v2.webp"
                                     alt="Wambia Kennedy holding a glowing profile card for @mastermind_creat"
                                     draggable={false}
                                     referrerPolicy="no-referrer"
-                                    className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.55)]"
+                                    className="relative z-10 w-full h-full object-contain object-bottom rounded-b-[28px] sm:rounded-b-[32px]"
+                                />
+
+                                {/* Subtle Glass Rim Highlight Locking All Edges Together */}
+                                <div
+                                    aria-hidden="true"
+                                    className="absolute inset-x-0 bottom-0 top-[38.5%] z-20 rounded-[28px] sm:rounded-[32px] border border-white/10 pointer-events-none"
+                                    style={{
+                                        boxShadow:
+                                            'inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(255,122,69,0.22)',
+                                    }}
                                 />
                             </div>
 
-                            {/* Strictly 2 Minimal Floating Role Tags (Desktop & Tablet) */}
-                            <div className="hidden sm:block hero-float-b absolute z-20 top-[24%] right-[-2%] lg:right-[-4%] bg-white/85 dark:bg-[#141416]/80 backdrop-blur-md border border-black/10 dark:border-white/15 rounded-xl px-4 py-2 text-xs font-medium text-[#14110f] dark:text-zinc-200 shadow-lg whitespace-nowrap pointer-events-none">
+                            {/* Strictly 2 Minimal Floating Role Tags (Positioned Completely Clear of Card & Face) */}
+                            <div className="hidden sm:block hero-float-b absolute z-30 top-[15%] right-[-10%] lg:right-[-16%] bg-white/90 dark:bg-[#141416]/85 backdrop-blur-md border border-black/10 dark:border-white/15 rounded-xl px-4 py-2 text-xs font-medium text-[#14110f] dark:text-zinc-200 shadow-lg whitespace-nowrap pointer-events-none">
                                 Full-Stack Developer
                             </div>
 
-                            <div className="hidden sm:block hero-float-c absolute z-20 bottom-[22%] right-[-1%] lg:right-[-2%] bg-white/85 dark:bg-[#141416]/80 backdrop-blur-md border border-black/10 dark:border-white/15 rounded-xl px-4 py-2 text-xs font-medium text-[#14110f] dark:text-zinc-200 shadow-lg whitespace-nowrap pointer-events-none">
+                            <div className="hidden sm:block hero-float-c absolute z-30 bottom-[7%] right-[-10%] lg:right-[-16%] bg-white/90 dark:bg-[#141416]/85 backdrop-blur-md border border-black/10 dark:border-white/15 rounded-xl px-4 py-2 text-xs font-medium text-[#14110f] dark:text-zinc-200 shadow-lg whitespace-nowrap pointer-events-none">
                                 ICT Trainer &amp; Brand Designer
                             </div>
                         </div>
 
-                        {/* Mobile Role Tags (cleanly stacked below figure, never clipped) */}
-                        <div className="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-3">
-                            <span className="bg-white/85 dark:bg-[#141416]/80 backdrop-blur-md border border-black/10 dark:border-white/15 rounded-xl px-3.5 py-1.5 text-xs font-medium text-[#14110f] dark:text-zinc-200 shadow-md">
+                        {/* Mobile Role Tags (cleanly stacked below card, never clipped) */}
+                        <div className="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-4">
+                            <span className="bg-white/90 dark:bg-[#141416]/85 backdrop-blur-md border border-black/10 dark:border-white/15 rounded-xl px-3.5 py-1.5 text-xs font-medium text-[#14110f] dark:text-zinc-200 shadow-md">
                                 Full-Stack Developer
                             </span>
-                            <span className="bg-white/85 dark:bg-[#141416]/80 backdrop-blur-md border border-black/10 dark:border-white/15 rounded-xl px-3.5 py-1.5 text-xs font-medium text-[#14110f] dark:text-zinc-200 shadow-md">
+                            <span className="bg-white/90 dark:bg-[#141416]/85 backdrop-blur-md border border-black/10 dark:border-white/15 rounded-xl px-3.5 py-1.5 text-xs font-medium text-[#14110f] dark:text-zinc-200 shadow-md">
                                 ICT Trainer &amp; Brand Designer
                             </span>
                         </div>
