@@ -33,7 +33,7 @@ const About = () => {
     };
 
     return (
-        <section id="about" className="section-padding relative overflow-hidden" style={{ backgroundColor: 'var(--bg-main)' }}>
+        <section id="about" className="section-padding pt-6 sm:pt-10 md:pt-32 lg:pt-40 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-main)' }}>
             {/* Clean CSS-only subtle background */}
             <div
                 className="no-print absolute inset-0 z-0 pointer-events-none opacity-40"

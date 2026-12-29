@@ -335,29 +335,24 @@ const IDBadge = () => {
 
     return (
         <div className="flex flex-col items-center w-full select-none">
-            {/* Top Anchor Pin (stays cleanly below navbar) */}
+            {/* Pendulum Container (stays cleanly below navbar) */}
             <div className="relative flex flex-col items-center">
-                <div
-                    aria-hidden="true"
-                    className="w-12 h-2.5 rounded-full border shadow-sm z-20"
-                    style={{
-                        backgroundColor: 'var(--bg-elevated)',
-                        borderColor: 'var(--border-main)',
-                    }}
-                />
-
                 {/* Pendulum Wrapper */}
                 <div
                     ref={pendulumRef}
-                    className="flex flex-col items-center -mt-1 origin-top will-change-transform"
+                    className="flex flex-col items-center origin-top will-change-transform"
                 >
-                    {/* Lanyard Strap with Name Printed Vertically */}
+                    {/* Lanyard Strap with Soft Top Fade & Name Printed Vertically */}
                     <div
                         aria-hidden="true"
-                        className="relative w-9 h-28 sm:h-[120px] rounded-b-sm overflow-hidden shadow-lg border-x border-accent-500/35 flex items-center justify-center"
+                        className="relative w-9 h-32 sm:h-[132px] pt-6 rounded-b-sm overflow-hidden shadow-lg border-x border-accent-500/35 flex items-center justify-center"
                         style={{
                             background:
                                 'repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 5px), linear-gradient(180deg, #881337 0%, #e11d48 52%, #b45309 100%)',
+                            maskImage:
+                                'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 14%, black 34%, black 100%)',
+                            WebkitMaskImage:
+                                'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 14%, black 34%, black 100%)',
                         }}
                     >
                         <div className="absolute inset-y-0 left-[3px] w-px bg-white/20" />
@@ -645,8 +640,7 @@ const IDBadge = () => {
             </div>
 
             <p
-                className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.18em]"
-                style={{ color: 'var(--text-muted)' }}
+                className="mt-5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#3a342e] dark:text-[#dcd5cb]"
             >
                 Drag to spin · Tap to flip
             </p>

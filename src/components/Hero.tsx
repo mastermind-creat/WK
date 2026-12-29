@@ -19,7 +19,7 @@ const Hero = () => {
         <section
             ref={containerRef}
             id="home"
-            className="relative lg:min-h-[min(100svh,880px)] xl:min-h-[min(100svh,920px)] flex items-start lg:items-center overflow-x-clip pt-28 sm:pt-32 md:pt-36 lg:pt-36 pb-14 sm:pb-20 lg:pb-16"
+            className="relative lg:min-h-[min(100svh,880px)] xl:min-h-[min(100svh,920px)] flex items-start lg:items-center overflow-x-clip pt-28 sm:pt-32 md:pt-36 lg:pt-36 pb-7 sm:pb-10 md:pb-20 lg:pb-16"
             style={{ backgroundColor: 'var(--bg-main)' }}
         >
             {/* Subtle Parallax Background Layers */}
