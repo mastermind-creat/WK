@@ -32,31 +32,24 @@ const Hero = () => {
         <section
             ref={containerRef}
             id="home"
-            className="relative min-h-[calc(100svh-74px)] flex flex-col justify-between overflow-x-clip pt-24 sm:pt-28 lg:pt-24 pb-6 sm:pb-8 bg-[var(--bg-main)] dark:bg-[#0a0908]"
+            className="relative h-auto min-h-fit flex flex-col justify-start items-stretch overflow-x-clip pt-[76px] sm:pt-[82px] md:pt-[94px] lg:pt-[98px] pb-10 sm:pb-14 lg:pb-16 bg-[var(--bg-main)] dark:bg-[#0a0908]"
         >
-            {/* Ambient Background Glow (transform & opacity only) */}
+            {/* Subtle Ambient Background Layers (bottom seamless dissolve + subtle left tint) */}
             <motion.div
                 aria-hidden="true"
                 className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
                 style={{ y: bgY }}
             >
                 <div
-                    className="hero-ring-pulse absolute top-[8%] right-[-8%] sm:right-[2%] w-[420px] sm:w-[620px] h-[420px] sm:h-[620px] rounded-full opacity-60 dark:opacity-100"
+                    className="absolute top-[12%] left-[-12%] w-[280px] sm:w-[420px] h-[280px] sm:h-[420px] rounded-full opacity-20 dark:opacity-35"
                     style={{
                         background:
-                            'radial-gradient(circle, rgba(255,98,46,0.2) 0%, rgba(255,140,66,0.06) 42%, transparent 68%)',
-                    }}
-                />
-                <div
-                    className="absolute top-[22%] left-[-12%] w-[320px] sm:w-[460px] h-[320px] sm:h-[460px] rounded-full opacity-25 dark:opacity-45"
-                    style={{
-                        background:
-                            'radial-gradient(circle, rgba(255,90,54,0.16) 0%, transparent 70%)',
+                            'radial-gradient(circle, rgba(255,90,54,0.14) 0%, transparent 70%)',
                     }}
                 />
                 {/* Seamless bottom dissolve into About Me (zero hard edge) */}
                 <div
-                    className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
+                    className="absolute inset-x-0 bottom-0 h-20 pointer-events-none"
                     style={{
                         background:
                             'linear-gradient(to bottom, transparent 0%, var(--bg-main) 100%)',
@@ -64,8 +57,8 @@ const Hero = () => {
                 />
             </motion.div>
 
-            {/* Optional Subtle Availability Indicator Centered Below Navbar */}
-            <div className="container-custom relative z-10 w-full flex justify-center mb-4 sm:mb-6 lg:mb-2">
+            {/* Subtle Availability Indicator Centered Directly Below Navbar */}
+            <div className="container-custom relative z-10 w-full flex justify-center mb-3 sm:mb-4">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 backdrop-blur-md">
                     <span className="relative flex h-2 w-2 shrink-0">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -78,8 +71,8 @@ const Hero = () => {
             </div>
 
             {/* Main 2-Column Asymmetric Split */}
-            <div className="container-custom relative z-10 w-full flex-1 flex items-center">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center w-full py-2 sm:py-4">
+            <div className="container-custom relative z-10 w-full">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-start lg:items-center w-full">
                     {/* 1. Left Column — Copy, CTAs & Metrics */}
                     <motion.div
                         className="lg:col-span-6 xl:col-span-6 text-center lg:text-left"
@@ -173,10 +166,10 @@ const Hero = () => {
                         transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                     >
                         <div className="relative w-full max-w-[340px] sm:max-w-[430px] lg:max-w-[480px] xl:max-w-[520px] aspect-[4/4.3] flex items-end justify-center">
-                            {/* Soft Ambient Radial Glow */}
+                            {/* Wide Ambient Radial Glow Anchored Behind the 3D Bust */}
                             <div
                                 aria-hidden="true"
-                                className="hero-ring-pulse absolute inset-[-4%] rounded-full pointer-events-none"
+                                className="hero-ring-pulse absolute inset-[-18%] rounded-full pointer-events-none opacity-65 dark:opacity-100"
                                 style={{
                                     background:
                                         'radial-gradient(circle, rgba(255,98,46,0.24) 0%, rgba(255,140,66,0.08) 40%, transparent 68%)',
@@ -263,7 +256,7 @@ const Hero = () => {
             </div>
 
             {/* 3. Subtle Bottom Edge Transition Cue */}
-            <div className="container-custom relative z-10 w-full flex justify-center lg:justify-start pt-4 sm:pt-6">
+            <div className="container-custom relative z-10 w-full flex justify-center lg:justify-start pt-5 sm:pt-6">
                 <a
                     href="#about"
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-[#FF7A45] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8C42] rounded-md"
