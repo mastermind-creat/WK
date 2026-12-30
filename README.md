@@ -99,4 +99,4 @@ This project is optimized for deployment on **Vercel**.
 
 ---
 
-© 2025 Wambia Kennedy. All Rights Reserved.
+© 2026 Wambia Kennedy. All Rights Reserved.
